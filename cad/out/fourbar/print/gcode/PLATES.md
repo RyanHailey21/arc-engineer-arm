@@ -24,13 +24,17 @@ Each plate's `*_preview/` folder holds the slicer's first-layer, top and isometr
 | `plate10_towerL_S1Pro_PLA.gcode` | `Tower_L_CF3` (152 x 141 x 3.0 mm, flat) | 15 / 3.0 mm | 3h 51m | 48.2 g | **Printed** on `saed` 11-27 |
 | `plate11_towerR_S1Pro_PLA.gcode` | `Tower_R_CF3` (152 x 126 x 3.0 mm, flat) | 15 / 3.0 mm | 3h 37m | 45.1 g | **Printed** on `kate` 11-27 |
 | `plate12_final_K1SE_PLA.gcode` | `Forearm_R_CF3_A` (diagonal), `Pad_L`, `Pad_R` (rigid, standing upright, no supports needed), `Shim_A`, `Shim_Ev1`, `Spacer_B`, `Spacer_G1`, `Sleeve_E_outer`, `Washer_Dv2_head`, `Washer_Ev2_head`, `Washer_PTFE_Dv2`, `Washer_PTFE_E` (12) | 287 / 46.0 mm | 2h 12m | 47.3 g | **Printed** on `k1se-home` 11-27 (0.16mm Optimal @K1 SE, Generic PLA @K1 SE-all, 3 walls, 25% gyroid, 7/5 shells, 5 mm brim; the last 12 STLs). Two of the small round parts came out with slight layer separation; reprint those two when needed |
+| `plate13_standoffs_vert_S1Pro_PLA.gcode` | `Standoff_D6_L0/L1/R0/R1` (4, vertical, 8 mm merged outer brim) | 230 / 46.0 mm | 58m | 5.3 g | **Printed** on `steve` 11-28 (0.24 mm L1, 65 C L1 bed, fan off first 3 layers, `M420 S1 Z10`) |
+| `plate14_roll_hub_S1Pro_PLA.gcode` | `Roll_Hub` (1, flange down, 5 mm outer brim) | 80 / 16.0 mm | 37m | 5.1 g | **Printed** on `saed` 11-28 (0.24 mm L1, 65 C L1 bed, fan off first 3 layers, `M420 S1 Z10`) |
 
-## Bambu Lab Plates (2026-11-26 / 2026-11-27, PLA 220 C / 60-65 C Textured PEI, 3 walls, 25% gyroid)
+## Bambu Lab Plates (2026-11-26 to 2026-11-28, PLA 220 C / 45-65 C PEI/CryoGrip, 3 walls, 25% gyroid)
 - **Printed on `p1s-2` (11-26):** `Roll_Housing`, `Wrist_Servo_Cradle`, `J2_Output_Hub_Journal`, `Elbow_Shaft_D10x101`, `Wrist_Shaft_D10x70`, `FA_Standoff_D8_0/1`, `UA_Standoff_D8_0/1` (9 parts, tree auto supports, 3h 55m, 112.7 g)
 - **Printed on `a1` (11-27):** `a1_plate7_drive_frame_R_spacers_PLA.gcode.3mf` (`Drive_Frame_R` reworked + `Spacer_DF_L0-2` + `Spacer_DF_R0-2`, tree(auto) supports, 3h 03m, 79.7 g)
-- **Failed on `p1s-1` (11-27, needs reprint in standard PLA):** `p1s_plateC_gripper_rigid_PLA.gcode.3mf` (`Gripper_Palm`, `Jaw_Block_L`, `Jaw_Block_R`, `Roll_Hub`, `Standoff_D6_L0/L1/R0/R1`, 8 parts, full tree(auto) supports, 4h 46m, 131.0 g; printed on wood PLA spool and stringed out / lost bed adhesion)
 - **Printed on `p1s-2` (11-27):** `p1s_plateD_base_plate_PLA.gcode.3mf` (`Base_Plate_AL5`, 1h 58m, 64.4 g)
-- **Queued next:** reprint `p1s_plateC_gripper_rigid_PLA.gcode.3mf` in standard PLA (plus the 2 small round parts from plate 12 if needed). **Re-slice it first (2026-11-28):** `Jaw_Block_L/R` STLs changed (two thin blades across the pocket and the clevis slot removed, outer-ear teardrop; mates unchanged). Lay each jaw block on its flat outer face (the side away from the pad); it then needs no supports (block supports off on the jaw blocks if the palm/hub keep tree(auto)). Ream the D4 pin bores 4.1 after printing.
+- **Printing on `a1` (11-28):** `a1_plate8_drive_frame_L_PLA.gcode.3mf` (`Drive_Frame_L` reworked reprint with full tree(auto) supports replacing unsupported plate 8 frame, 2h 49m, 74.5 g)
+- **Printing on `p1s-2` (11-28):** `p1s2_plateC1_gripper_palm_PLA.gcode.3mf` (`Gripper_Palm` solo, 5 mm brim, full tree(auto) supports, 2h 27m, 69.0 g)
+- **Printing on `p1s-1` (11-28):** `p1s1_plateC2_jaws_v2_cryo_PLA.gcode.3mf` (`Jaw_Block_L`, `Jaw_Block_R` v4 commit `2f80c87`, outer face down, zero supports, 5 mm brim, 45 C CryoGrip bed, 2h 00m, 52.3 g; ream D4 pin bores 4.1 after printing)
+- **Superseded:** `p1s_plateC_gripper_rigid_PLA.gcode.3mf` failed on `p1s-1` 11-27 (wood PLA) and was split across `p1s-2` (C1), `p1s-1` (C2 v2), `steve` (plate 13), and `saed` (plate 14).
 
 ## Remaining Un-Sliced Parts
 None: every STL is on a plate. `Forearm_R_CF3_A`, `Pad_L/R` and the 9 small parts printed on plate 12 (`k1se-home`); two small round parts separated slightly and need a quick reprint. Bond 1.6 mm (1/16 in) solid neoprene (3M 300LSE transfer tape or CA) on each pad's R50 arc and both V flanks after printing (`Grip_Rubber_L/R` in the BOM).
