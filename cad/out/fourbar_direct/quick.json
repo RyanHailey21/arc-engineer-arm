@@ -858,11 +858,11 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1347.7,
-  "past_wrist_g": 564.5,
-  "head_g": 353.2,
+  "arm_g": 1347.4,
+  "past_wrist_g": 564.2,
+  "head_g": 352.9,
   "worst_static_Nm": {
-   "J1": 3.4,
+   "J1": 3.39,
    "J2": 2.91,
    "J3": 0.88,
    "J4": 0.04
@@ -938,7 +938,7 @@
     "pose": "DONUT_PLACE",
     "payload_g": 300.0,
     "tau": [
-     3.4,
+     3.39,
      0.45,
      0.88,
      0.03
@@ -1044,7 +1044,10 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [],
+  "parts": [
+   "JAW_L/Jaw_Block_L",
+   "JAW_R/Jaw_Block_R"
+  ],
   "fails": []
  },
  "summary": [
@@ -1052,25 +1055,25 @@
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 0.8
+   "s": 1.1
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "16 sides",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 4.7
+   "s": 9.5
   },
   {
    "check": "mass/torque",
    "ok": true,
-   "note": "past wrist 564 g (head 353 g); worst static J1 3.40 J2 2.91 J3 0.88 N*m",
-   "s": 1.5
+   "note": "past wrist 564 g (head 353 g); worst static J1 3.39 J2 2.91 J3 0.88 N*m",
+   "s": 2.8
   },
   {
    "check": "catalogue",
@@ -1082,32 +1085,32 @@
    "check": "level-keep",
    "ok": true,
    "note": "closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "check": "seating",
    "ok": true,
    "note": "127 fasteners, 0 FAIL",
-   "s": 2.9
+   "s": 5.7
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "0 findings (none), 56 kept",
-   "s": 1.6
+   "note": "0 findings (none), 55 kept",
+   "s": 2.9
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "MATCH",
-   "s": 35.9
+   "note": "CHANGED (31 differences; re-record if intended)",
+   "s": 67.1
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "no changed parts",
-   "s": 0.0
+   "note": "2 changed parts (2 made): 14 holes, 0 tapped holes; 0 FAIL",
+   "s": 4.4
   }
  ],
- "elapsed_s": 71.2
+ "elapsed_s": 133.9
 }

@@ -2,7 +2,7 @@
 
 Regenerate with `cad/tools/make_map.py` (once per variant).  Search here first: every part links to the
 file:line that builds it; parameters, interfaces and keep-outs are data files.  Active variant comes from
-`params/variant.toml` (override with GRIP and BASE_DRIVE).  Inputs hash at generation: `c2a315f4d5eb8713`.
+`params/variant.toml` (override with GRIP and BASE_DRIVE).  Inputs hash at generation: `54e08a49af5a2a5e`.
 
 ## Model modules (`cad/arm/`)
 
@@ -12,7 +12,7 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 | [arm/bodies.py](arm/bodies.py) | Body registry: the arm bodies plus the active gripper variant's bodies (GRIPPERS[GRIP]), and build_bodies(). | `build_bodies` :33 |
 | [arm/core.py](arm/core.py) | Shared core of the arm model: frames and global parameters (K, Y, T), jaw/pad geometry shared by every gripper, actuators (STS_R, BASE_R) and base-drive interfaces, purchased-part catalogue (CAT), materials (MAT), the Part_ record and the geometry helpers (box, ycyl, plate, at, to_z, ...). Every other arm module star-imports this one. | `u` :83, `add` :88, `ycyl` :92, `ring` :97, `box` :101, `hexhole` :106, `plate` :135, `link_pockets` :190, `fillet_z` :209, `at` :218, `to_z` :227, `P` :238, `mirror_y` :242, `csk` :251, `sts_place` :275, `sts_xz` :287, `sts_pocket` :295, `sts_case_screws` :311 |
 | [arm/forearm.py](arm/forearm.py) | Forearm: FOREARM, ROCKER, ROD2 and the level-keeping hubs. | `level_hub` :15, `v2_pin` :29, `body_rod2` :48, `body_forearm` :62, `body_rocker` :97 |
-| [arm/grippers/fourbar.py](arm/grippers/fourbar.py) | Gripper variant FOURBAR (concept): gear-synchronised parallel four-bar, STS3215 direct drive, torsion-spring release. API: fourbar_bodies(), fb_placements(Hd, jaw). Parameters in FB. | `fb_theta` :21, `zc` :30, `zprism` :35, `zlink` :40, `stadium` :48, `fb_pivots` :62, `body_fb_palm` :70, `body_fb_link` :165, `body_fb_jaw` :230, `fb_placements` :351, `fourbar_bodies` :370 |
+| [arm/grippers/fourbar.py](arm/grippers/fourbar.py) | Gripper variant FOURBAR (concept): gear-synchronised parallel four-bar, STS3215 direct drive, torsion-spring release. API: fourbar_bodies(), fb_placements(Hd, jaw). Parameters in FB. | `fb_theta` :21, `zc` :30, `zprism` :35, `zlink` :40, `stadium` :48, `fb_pivots` :62, `body_fb_palm` :70, `body_fb_link` :165, `body_fb_jaw` :230, `fb_placements` :372, `fourbar_bodies` :391 |
 | [arm/kinematics.py](arm/kinematics.py) | Kinematics and poses: joints, ik, placements (arm + active gripper), placed, part_mass_g, static_torques, POSES / SEQUENCES / pose_q. | `joints` :11, `ik` :21, `placements` :41, `placed` :55, `part_mass_g` :67, `static_torques` :76, `torques_from_coms` :92, `pose_q` :139 |
 | [arm/upper_arm.py](arm/upper_arm.py) | Upper arm: UPPER (J1-driven upper-arm plates), CRANK (J2-driven crank) and the parallel rods (body_rod). | `body_upper` :13, `body_crank` :49, `body_rod` :69 |
 | [arm/wrist.py](arm/wrist.py) | Wrist: LEVEL (level member + J3 pitch STS3215 in its printed cradle), GRIPPER (pitch frame: shaft, clevis plates, roll housing with the J4 roll STS3215, 6805 bearing) and the roll hub shared by every gripper variant (roll_hub_parts, built from interfaces/roll_*.toml). Roll-stage constants: HX, ROLL_Z, ROLL_XS. | `j3_cradle` :26, `body_level` :46, `xcyl` :86, `roll_hub_parts` :106, `body_gripper` :126 |
@@ -182,30 +182,30 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 | HEAD | Pin_D4x30_ground_RD | CAT | PIN-D4x30 | 3.0 | [arm/grippers/fourbar.py:153](arm/grippers/fourbar.py#L153) body_fb_palm |
 | HEAD | Pin_D4x8_ground_bot_LD (x4) | CAT | PIN-D4x8 | 3.2 | [arm/grippers/fourbar.py:157](arm/grippers/fourbar.py#L157) body_fb_palm |
 | HEAD | Torsion_Spring_Open | CAT | 9271K56 | 3.5 | [arm/grippers/fourbar.py:160](arm/grippers/fourbar.py#L160) body_fb_palm |
-| JAW_L | Jaw_Block_L | PRINT | custom: PETG-CF print (concept) | 30.7 | [arm/grippers/fourbar.py:309](arm/grippers/fourbar.py#L309) body_fb_jaw |
-| JAW_L | Finger_L_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 6.9 | [arm/grippers/fourbar.py:317](arm/grippers/fourbar.py#L317) body_fb_jaw |
-| JAW_L | Pad_L | PRINT | custom: PLA/PETG print, R50 arc + 90 deg V, faces 1.6 mm under the rubber | 13.6 | [arm/grippers/fourbar.py:328](arm/grippers/fourbar.py#L328) body_fb_jaw |
-| JAW_L | Grip_Rubber_L | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA), strips on the  | 4.8 | [arm/grippers/fourbar.py:331](arm/grippers/fourbar.py#L331) body_fb_jaw |
-| JAW_L | Standoff_D6_L0 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:336](arm/grippers/fourbar.py#L336) body_fb_jaw |
-| JAW_L | Standoff_D6_L1 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:336](arm/grippers/fourbar.py#L336) body_fb_jaw |
-| JAW_L | Insert_M3_wall_L (x3) | CAT | INSERT | 0.9 | [arm/grippers/fourbar.py:319](arm/grippers/fourbar.py#L319) body_fb_jaw |
-| JAW_L | BHCS_M3x6_wall_L (x3) | CAT | BHCS | 3.0 | [arm/grippers/fourbar.py:321](arm/grippers/fourbar.py#L321) body_fb_jaw |
-| JAW_L | BHCS_M3x6_fingtopL (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:338](arm/grippers/fourbar.py#L338) body_fb_jaw |
-| JAW_L | BHCS_M3x6_fingbotL (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:339](arm/grippers/fourbar.py#L339) body_fb_jaw |
-| JAW_L | Pin_D4x14_coupler_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:343](arm/grippers/fourbar.py#L343) body_fb_jaw |
-| JAW_L | Pin_D4x14_coupler_bot_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:346](arm/grippers/fourbar.py#L346) body_fb_jaw |
-| JAW_R | Jaw_Block_R | PRINT | custom: PETG-CF print (concept) | 30.7 | [arm/grippers/fourbar.py:309](arm/grippers/fourbar.py#L309) body_fb_jaw |
-| JAW_R | Finger_R_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 6.9 | [arm/grippers/fourbar.py:317](arm/grippers/fourbar.py#L317) body_fb_jaw |
-| JAW_R | Pad_R | PRINT | custom: PLA/PETG print, R50 arc + 90 deg V, faces 1.6 mm under the rubber | 13.6 | [arm/grippers/fourbar.py:328](arm/grippers/fourbar.py#L328) body_fb_jaw |
-| JAW_R | Grip_Rubber_R | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA), strips on the  | 4.8 | [arm/grippers/fourbar.py:331](arm/grippers/fourbar.py#L331) body_fb_jaw |
-| JAW_R | Standoff_D6_R0 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:336](arm/grippers/fourbar.py#L336) body_fb_jaw |
-| JAW_R | Standoff_D6_R1 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:336](arm/grippers/fourbar.py#L336) body_fb_jaw |
-| JAW_R | Insert_M3_wall_R (x3) | CAT | INSERT | 0.9 | [arm/grippers/fourbar.py:319](arm/grippers/fourbar.py#L319) body_fb_jaw |
-| JAW_R | BHCS_M3x6_wall_R (x3) | CAT | BHCS | 3.0 | [arm/grippers/fourbar.py:321](arm/grippers/fourbar.py#L321) body_fb_jaw |
-| JAW_R | BHCS_M3x6_fingtopR (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:338](arm/grippers/fourbar.py#L338) body_fb_jaw |
-| JAW_R | BHCS_M3x6_fingbotR (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:339](arm/grippers/fourbar.py#L339) body_fb_jaw |
-| JAW_R | Pin_D4x14_coupler_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:343](arm/grippers/fourbar.py#L343) body_fb_jaw |
-| JAW_R | Pin_D4x14_coupler_bot_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:346](arm/grippers/fourbar.py#L346) body_fb_jaw |
+| JAW_L | Jaw_Block_L | PRINT | custom: PETG-CF print (concept) | 30.6 | [arm/grippers/fourbar.py:329](arm/grippers/fourbar.py#L329) body_fb_jaw |
+| JAW_L | Finger_L_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 6.9 | [arm/grippers/fourbar.py:338](arm/grippers/fourbar.py#L338) body_fb_jaw |
+| JAW_L | Pad_L | PRINT | custom: PLA/PETG print, R50 arc + 90 deg V, faces 1.6 mm under the rubber | 13.6 | [arm/grippers/fourbar.py:349](arm/grippers/fourbar.py#L349) body_fb_jaw |
+| JAW_L | Grip_Rubber_L | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA), strips on the  | 4.8 | [arm/grippers/fourbar.py:352](arm/grippers/fourbar.py#L352) body_fb_jaw |
+| JAW_L | Standoff_D6_L0 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:357](arm/grippers/fourbar.py#L357) body_fb_jaw |
+| JAW_L | Standoff_D6_L1 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:357](arm/grippers/fourbar.py#L357) body_fb_jaw |
+| JAW_L | Insert_M3_wall_L (x3) | CAT | INSERT | 0.9 | [arm/grippers/fourbar.py:340](arm/grippers/fourbar.py#L340) body_fb_jaw |
+| JAW_L | BHCS_M3x6_wall_L (x3) | CAT | BHCS | 3.0 | [arm/grippers/fourbar.py:342](arm/grippers/fourbar.py#L342) body_fb_jaw |
+| JAW_L | BHCS_M3x6_fingtopL (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:359](arm/grippers/fourbar.py#L359) body_fb_jaw |
+| JAW_L | BHCS_M3x6_fingbotL (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:360](arm/grippers/fourbar.py#L360) body_fb_jaw |
+| JAW_L | Pin_D4x14_coupler_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:364](arm/grippers/fourbar.py#L364) body_fb_jaw |
+| JAW_L | Pin_D4x14_coupler_bot_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:367](arm/grippers/fourbar.py#L367) body_fb_jaw |
+| JAW_R | Jaw_Block_R | PRINT | custom: PETG-CF print (concept) | 30.6 | [arm/grippers/fourbar.py:329](arm/grippers/fourbar.py#L329) body_fb_jaw |
+| JAW_R | Finger_R_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 6.9 | [arm/grippers/fourbar.py:338](arm/grippers/fourbar.py#L338) body_fb_jaw |
+| JAW_R | Pad_R | PRINT | custom: PLA/PETG print, R50 arc + 90 deg V, faces 1.6 mm under the rubber | 13.6 | [arm/grippers/fourbar.py:349](arm/grippers/fourbar.py#L349) body_fb_jaw |
+| JAW_R | Grip_Rubber_R | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA), strips on the  | 4.8 | [arm/grippers/fourbar.py:352](arm/grippers/fourbar.py#L352) body_fb_jaw |
+| JAW_R | Standoff_D6_R0 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:357](arm/grippers/fourbar.py#L357) body_fb_jaw |
+| JAW_R | Standoff_D6_R1 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:357](arm/grippers/fourbar.py#L357) body_fb_jaw |
+| JAW_R | Insert_M3_wall_R (x3) | CAT | INSERT | 0.9 | [arm/grippers/fourbar.py:340](arm/grippers/fourbar.py#L340) body_fb_jaw |
+| JAW_R | BHCS_M3x6_wall_R (x3) | CAT | BHCS | 3.0 | [arm/grippers/fourbar.py:342](arm/grippers/fourbar.py#L342) body_fb_jaw |
+| JAW_R | BHCS_M3x6_fingtopR (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:359](arm/grippers/fourbar.py#L359) body_fb_jaw |
+| JAW_R | BHCS_M3x6_fingbotR (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:360](arm/grippers/fourbar.py#L360) body_fb_jaw |
+| JAW_R | Pin_D4x14_coupler_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:364](arm/grippers/fourbar.py#L364) body_fb_jaw |
+| JAW_R | Pin_D4x14_coupler_bot_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:367](arm/grippers/fourbar.py#L367) body_fb_jaw |
 | LK_LD | Link_LD_lo_CF3 | CF | custom: 3 mm CF plate (concept) | 2.4 | [arm/grippers/fourbar.py:174](arm/grippers/fourbar.py#L174) body_fb_link |
 | LK_LD | Link_LD_hi_CF3 | CF | custom: 3 mm CF plate (concept) | 2.4 | [arm/grippers/fourbar.py:174](arm/grippers/fourbar.py#L174) body_fb_link |
 | LK_LD | Link_LD_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 2.4 | [arm/grippers/fourbar.py:174](arm/grippers/fourbar.py#L174) body_fb_link |

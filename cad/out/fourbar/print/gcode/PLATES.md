@@ -30,7 +30,7 @@ Each plate's `*_preview/` folder holds the slicer's first-layer, top and isometr
 - **Printed on `a1` (11-27):** `a1_plate7_drive_frame_R_spacers_PLA.gcode.3mf` (`Drive_Frame_R` reworked + `Spacer_DF_L0-2` + `Spacer_DF_R0-2`, tree(auto) supports, 3h 03m, 79.7 g)
 - **Failed on `p1s-1` (11-27, needs reprint in standard PLA):** `p1s_plateC_gripper_rigid_PLA.gcode.3mf` (`Gripper_Palm`, `Jaw_Block_L`, `Jaw_Block_R`, `Roll_Hub`, `Standoff_D6_L0/L1/R0/R1`, 8 parts, full tree(auto) supports, 4h 46m, 131.0 g; printed on wood PLA spool and stringed out / lost bed adhesion)
 - **Printed on `p1s-2` (11-27):** `p1s_plateD_base_plate_PLA.gcode.3mf` (`Base_Plate_AL5`, 1h 58m, 64.4 g)
-- **Queued next:** reprint `p1s_plateC_gripper_rigid_PLA.gcode.3mf` in standard PLA (plus the 2 small round parts from plate 12 if needed)
+- **Queued next:** reprint `p1s_plateC_gripper_rigid_PLA.gcode.3mf` in standard PLA (plus the 2 small round parts from plate 12 if needed). **Re-slice it first (2026-11-28):** `Jaw_Block_L/R` STLs changed (two thin blades across the pocket and the clevis slot removed, outer-ear teardrop; mates unchanged). Lay each jaw block on its flat outer face (the side away from the pad); it then needs no supports (block supports off on the jaw blocks if the palm/hub keep tree(auto)). Ream the D4 pin bores 4.1 after printing.
 
 ## Remaining Un-Sliced Parts
 None: every STL is on a plate. `Forearm_R_CF3_A`, `Pad_L/R` and the 9 small parts printed on plate 12 (`k1se-home`); two small round parts separated slightly and need a quick reprint. Bond 1.6 mm (1/16 in) solid neoprene (3M 300LSE transfer tape or CA) on each pad's R50 arc and both V flanks after printing (`Grip_Rubber_L/R` in the BOM).

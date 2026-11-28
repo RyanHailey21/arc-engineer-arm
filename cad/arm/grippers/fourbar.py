@@ -245,11 +245,19 @@ def body_fb_jaw(s):
     post = []          # the rear D6 post is gone: the C-frame wall holds the pad's back (wall inserts replace it)
     ins = [(XT + dx, o + dy) for dx, dy in FB["WALL_INSERTS"]]
 
-    def outline(z0, z1):
+    def outline(z0, z1, block=False):
         """The jaw's one plan outline, shared by the printed block and the CF bottom finger: the finger plate,
         pin ears round both coupler pivots, and a tangent flank from the lower ear to the finger's rear corner
-        (a convex, continuous outline: no steps between the ears and the finger)."""
+        (a convex, continuous outline: no steps between the ears and the finger).
+        block=True: the printed block's version, printed on its flat outer face (+y, left jaw) with no supports
+        (2026-11-28): the outer ear gets a 45 deg teardrop down to the outer face instead of its quarter round
+        (within 0.6 mm of the ear, in z layers no link uses). The front-outer flank stays at 38 deg from the bed, above
+        the slicers' 30 deg support threshold, so the block keeps the finger's outline."""
         f = zprism(poly, z0, z1).fuse(stadium(cd, ci, r_ear, z0, z1))
+        if block:
+            q = math.sqrt(0.5) * r_ear
+            t0 = (ci[0] - q, ci[1] + q)                                   # tangent point at 135 deg
+            f = f.fuse(zprism([ci, t0, (t0[0] + (top_y - t0[1]), top_y), (ci[0], top_y)], z0, z1))
         ax, ay = poly[0]
         dx, dy = ax - cd[0], ay - cd[1]
         d = math.hypot(dx, dy)
@@ -285,18 +293,30 @@ def body_fb_jaw(s):
     #     above the block;
     #   pipe clearance, pin bores, heat-set insert bores.
     zb0, zb1 = FB["ZFB"][1], g1
-    blk = outline(zb0, zb1)
+    blk = outline(zb0, zb1, block=True)
     pz = _pad_zone(o, zb0 - 1, FB["ZPAD"][1], FB["WALL_GAP"]).cut(zc(cd[0], cd[1], zb0 - 2, zb1 + 2, r_ear))
     blk = blk.cut(pz)
+    xs = cd[0] + 5.6
     ft1 = FB["ZFT"][1]
     # R0.5 only: the M3 button heads on the top finger at x 139 seat 0.75 mm beyond XMAX
     blk = blk.cut(rounded_cutter(FB["XMAX"], 300, ft1, zb1 + 10, [(FB["XMAX"], ft1)], r=0.5))
-    xs = cd[0] + 5.6
     # behind the wall, between the lower pin plate and the top coupler layer, the block is cut back to the wall (no
     # added mass): one opening for the top-lower links, its inside corners blended (R4 into the lower pin plate)
     z_lp, z_tl = FB["ZLUG"][1], FB["ZL0"][1] + 0.5
     blk = blk.cut(rounded_cutter(0, xs, z_lp, z_tl, [(xs, z_lp, 4.0), (xs, z_tl, 1.5)]))
     blk = blk.cut(rounded_cutter(0, xs, zb0 - 1, FB["ZLB"][1] + 0.5, [(xs, FB["ZLB"][1] + 0.5)]))
+    # Printed on its outer face, two vestigial blades ran the whole pocket height and down across the bottom-link slot
+    # (unprintable, fragile, no load path): the drive-pin ear's nose beyond the clevis cut (x xs .. cd + r_ear, 0.4 mm)
+    # and a sliver of inner rear wall between the pad pocket's rear edge and the object-space cut (y 4 .. 8.3, up to
+    # 1.5 mm); with them gone, the two slot blends ended in feather edges where no wall is behind them (y < y_w, where
+    # the pad pocket's arc crosses x = xs). One cut removes all of it above and below the lower pin plate (ZLUG), which
+    # keeps its full outline; the lug plates join the outer wall, which carries the pad. (2026-11-28; Fusion: same cut.)
+    y_w = o - PAD_R + math.sqrt((PAD_R + 16.0 + FB["WALL_GAP"]) ** 2 - (XT - xs) ** 2)
+    zp0, zp1 = zb0 - 1, FB["ZFT"][0]
+    for za, zz in ((zp0, FB["ZLUG"][0]), (FB["ZLUG"][1], zp1)):
+        cut = box(xs - 4.6, -10.0, za, xs + 3.0, cd[1] - r_ear - 1.0, zz).fuse(box(xs - 4.6, -10.0, za, xs, y_w, zz))
+        cut = cut.fuse(zc(cd[0], cd[1], za, zz, r_ear + 0.05).common(box(xs, -200, za - 1, 300, 200, zz + 1)))
+        blk = blk.cut(cut)
     blk = blk.cut(zc(XT, 0.0, -60, 60, PIPE_R + 1.5))                                    # pipe clearance
     for p in (cd, ci):
         blk = blk.cut(zc(p[0], p[1], g0 - 1, g1 + 1, FB["PIN_R"] + 0.05))
@@ -306,7 +326,8 @@ def body_fb_jaw(s):
     for (x, y) in ins:
         blk = blk.cut(zc(x, y, zb0 - 1, zb0 + 4.0, 2.0))                                  # heat-set insert bores
     blk = blk.removeSplitter()
-    out.append(Part_("Jaw_Block_" + nm, blk, blk, "PRINT", "custom: PETG-CF print (concept)", "pla"))
+    out.append(Part_("Jaw_Block_" + nm, blk, blk, "PRINT", "custom: PETG-CF print (concept)", "pla",
+                     "print lying on its flat outer face (the side away from the pad), no supports; ream the D4 pin bores 4.1"))
     # CF bottom finger: the same outline, so the plate and the block above it line up edge for edge; the lower
     # coupler pins press in here (double shear with the block above the bottom link)
     fb = outline(*FB["ZFB"])

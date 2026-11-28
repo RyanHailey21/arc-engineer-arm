@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "bloat",
   "status": "pass",
-  "reason": "WARN: BLOAT 1 findings (orphan-param 1), 56 kept",
-  "scope": "BLOAT 1 findings (orphan-param 1), 56 kept",
+  "reason": "WARN: BLOAT 1 findings (scratch 1), 55 kept",
+  "scope": "BLOAT 1 findings (scratch 1), 55 kept",
   "versions": {
    "python": "3.14.10",
    "platform": "Windows"
@@ -22,7 +22,7 @@
   "artifacts": [],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-28T07:14:40",
+   "time": "2026-11-28T07:28:44",
    "inputs_hash": "c2a315f4d5eb8713",
    "external_copies": [
     "out/bloat_report.md",
