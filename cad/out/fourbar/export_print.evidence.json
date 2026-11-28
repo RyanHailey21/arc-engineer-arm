@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "export_print",
   "status": "pass",
-  "reason": "PASS: 90 STL (83 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1158 cm3; failed: none",
-  "scope": "90 STL (83 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1158 cm3; failed: none",
+  "reason": "PASS: 92 STL (85 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1142 cm3; failed: none",
+  "scope": "92 STL (85 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1142 cm3; failed: none",
   "versions": {
    "python": "3.11.14",
    "platform": "Windows",
@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/export_print.inputs.json",
-    "sha256": "ec1e8a08011ee920e40c7e9cc69f2f423cf739e12c642d020f03bc153ff5a45d"
+    "sha256": "ebb5f0406de92665e163f8a704710c8b1f4157ac873da3269e34255f96eab42d"
    }
   ],
   "artifacts": [
    {
     "id": "print_list.csv",
     "path": "print/print_list.csv",
-    "sha256": "0dfa66f79e6c92dff298122869191874e28f0007cef7f23940dcfacdf2ce2966"
+    "sha256": "f3c1b145ce14f71cc9d683696f58bde1c6f921335cb16f90562c923e2c90b48d"
    }
   ],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-28T14:53:54",
-   "inputs_hash": "5850bb29abff2908",
+   "time": "2026-11-28T16:13:51",
+   "inputs_hash": "226d48fc38c4715f",
    "external_copies": []
   }
  }

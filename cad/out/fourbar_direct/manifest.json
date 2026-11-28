@@ -46,10 +46,10 @@
   "files": [
    "quick.json"
   ],
-  "inputs_hash": "5850bb29abff2908",
-  "note": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 564 g (head 353 g); worst static J1 3.40 J2 2.91 J3 0.88 N*m; catalogue 26 keys, 189 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 127 fasteners, 0 FAIL; bloat 0 findings (none), 55 kept; fingerprint CHANGED (43 differences; re-record if intended); holes/eng 4 changed parts (2 made): 2 holes, 0 tapped holes; 0 FAIL; print-step 2 changed printed parts -> out/fourbar_direct/changed_step (verify skill: build123d analyze_printability)",
+  "inputs_hash": "f152f724351bdc0e",
+  "note": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 555 g (head 353 g); worst static J1 3.37 J2 2.88 J3 0.87 N*m; catalogue 26 keys, 189 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 127 fasteners, 0 FAIL; bloat 0 findings (none), 55 kept; fingerprint MATCH; holes/eng no changed parts; print-step 0 changed printed parts -> out/fourbar_direct/changed_step (verify skill: build123d analyze_printability)",
   "status": "PASS",
-  "time": "2026-11-28T14:49:23"
+  "time": "2026-11-28T15:40:39"
  },
  "seated": {
   "evidence": "seated.evidence.json",

@@ -224,8 +224,6 @@ servo model.
   4$\times$M4 into the 150$\times$160\,mm base plate.
   \item Through the 3:1 stage the J1 and J2 task ranges need more than one servo turn (Appendix~\ref{sec:servo}). Test the
   STS3215 multi-turn mode on the bench, or trim the task poses to one turn.
-  \item The model has no screws that fix the gripper servo's disc horn to the lower drive link, and none that hold the
-  gripper servo in its palm pocket. Add them to the model and the BOM, or confirm on the prototype that nothing is needed.
 \end{enumerate}
 
 \paragraph{Reproducibility.} The CAD model, checks, FEA and simulation are in the project repository. This document
@@ -364,8 +362,9 @@ the 5\,mm screw and 1.0\,mm of 5$\times$9 shims under the nut.
 
 \step{Clevises, roll housing and the J4 roll servo (bench)}{roll_housing}
 Fix the \texttt{\_L} clevis to the roll housing with the countersunk screws, and the \texttt{\_R} clevis with button
-heads. Both go into the housing's inserts. Press the 6805 into the housing. Then fix the J4 servo (ID~4) in the housing
-with four M2 self-tapping screws.
+heads. Both go into the housing's inserts. Press the 6805 into the housing. Then fit the J4 servo (ID~4) with its horn
+on: hold it 3.3\,mm forward of its seat, lower it in through the open top with the lead out of the rear, slide it
+back 3.3\,mm onto the bosses, and fix it with four M2 self-tapping screws.
 \steplater
 
 \step{Wrist level member and the J3 pitch servo (bench)}{level_member}
@@ -394,11 +393,13 @@ into the jaw block. They run in the links.
 
 \step{Gripper head: palm, servo, links, spring (bench)}{head}
 \begin{enumerate}\itemsep0pt
-  \item \textbf{Servo.} Seat the gripper servo (ID~5) in its palm pocket, and press the disc horn onto its spline.
+  \item \textbf{Servo.} Leave the jaws and ground pins off. Fix the disc horn to the gripper servo's (ID~5) spline
+  with its M3$\times$6 screw, at the 30\,mm jaw setting, and screw the lower left drive link to the horn with two
+  countersunk M3$\times$6 in opposite holes. Plug in the lead and point it down. Start 40\,mm in front of the palm
+  pocket and slide the servo straight back into it, the lead through the open floor slot. Fix it with four M2$\times$12
+  pan heads from below.
   \item \textbf{Links.} Build the four link stacks with the jaws, using the ground pins in the stack orders below. The
   D4$\times$8 pins press into the palm from below. Fit the thrust washers either side of the ground layer.
-  \item \textbf{Horn.} Screw the disc horn to the lower drive link. The model has no screws for this (open item): use
-  four M3 button heads from the M3 kit, at a length that doesn't bottom in the horn.
   \item \textbf{Spring.} Fit the torsion spring on the right drive pivot, and bend and trim its legs so it opens the jaws.
 \end{enumerate}
 Then check by hand: the two jaws move together through the sector gears and stay parallel, the spring opens them fully,

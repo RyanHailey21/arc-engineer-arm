@@ -5,10 +5,10 @@
    "out/bloat_report.md",
    "out/bloat_report.json"
   ],
-  "inputs_hash": "c2a315f4d5eb8713",
-  "note": "BLOAT 1 findings (scratch 1), 55 kept",
+  "inputs_hash": "226d48fc38c4715f",
+  "note": "BLOAT 3 findings (dead-def 2, orphan-param 1), 55 kept",
   "status": "WARN",
-  "time": "2026-11-28T07:28:44"
+  "time": "2026-11-28T16:20:49"
  },
  "bom": {
   "evidence": "bom.evidence.json",
@@ -28,10 +28,10 @@
    "build/steps.json",
    "docs/paper/build/steps.tex"
   ],
-  "inputs_hash": "c2a315f4d5eb8713",
+  "inputs_hash": "226d48fc38c4715f",
   "note": "16 steps; 0 problems",
   "status": "PASS",
-  "time": "2026-11-28T07:25:57"
+  "time": "2026-11-28T16:10:43"
  },
  "engagement": {
   "evidence": "engagement.evidence.json",
@@ -49,10 +49,10 @@
   "files": [
    "print/print_list.csv"
   ],
-  "inputs_hash": "5850bb29abff2908",
-  "note": "90 STL (83 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1158 cm3; failed: none",
+  "inputs_hash": "226d48fc38c4715f",
+  "note": "92 STL (85 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1142 cm3; failed: none",
   "status": "PASS",
-  "time": "2026-11-28T14:53:54"
+  "time": "2026-11-28T16:13:51"
  },
  "fea_fourbar": {
   "evidence": "fea_fourbar.evidence.json",
@@ -123,10 +123,10 @@
   "files": [
    "quick.json"
   ],
-  "inputs_hash": "5850bb29abff2908",
-  "note": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 564 g (head 353 g); worst static J1 3.40 J2 2.91 J3 0.88 N*m; catalogue 25 keys, 191 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 119 fasteners, 0 FAIL; bloat 0 findings (none), 55 kept; fingerprint CHANGED (43 differences; re-record if intended); holes/eng 4 changed parts (2 made): 2 holes, 0 tapped holes; 0 FAIL; print-step 2 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+  "inputs_hash": "226d48fc38c4715f",
+  "note": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 555 g (head 353 g); worst static J1 3.37 J2 2.88 J3 0.87 N*m; catalogue 25 keys, 196 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 124 fasteners, 0 FAIL; bloat 3 findings (dead-def 2, orphan-param 1), 55 kept; fingerprint MATCH; holes/eng no changed parts; print-step 0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
   "status": "PASS",
-  "time": "2026-11-28T14:46:16"
+  "time": "2026-11-28T16:20:12"
  },
  "seated": {
   "evidence": "seated.evidence.json",

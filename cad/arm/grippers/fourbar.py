@@ -15,6 +15,8 @@ from arm.wrist import _xscrew  # noqa: F401
 # jaws; a torsion spring on the right drive pivot biases them OPEN, back-driving the servo when unpowered.
 FB = dict(params.load("gripper_fourbar")["FB"])   # params/gripper_fourbar.toml (units, reasons)
 SPRING = dict(params.load("gripper_fourbar")["SPRING"])
+SERVO_MOUNT = params.load("gripper_fourbar")["servo_mount"]
+HORN_LINK = params.load("gripper_fourbar")["horn_link"]
 SERVO = dict(params.load("actuators")["STS3215"])   # the jaw servo: same STS3215 as the joints
 
 
@@ -80,10 +82,12 @@ def body_fb_palm():
     seat, YO = FB["SEAT_Z"], FB["Y_OUT"]
     m = App.Matrix(0, 0, 1, XG, 1, 0, 0, YG, 0, 1, 0, seat, 0, 0, 0, 1)
     svv, sv = (s_.transformGeometry(m) for s_ in H.sts3215(0.0, -1))
+    # The lightweight check solid omits the output shaft's axial M3 pilot.
+    sv = sv.cut(zc(XG, YG, seat + HORN_LINK["pilot_bottom"], seat + H.STS["horn_t"], HORN_LINK["pilot_d"] / 2))
     out.append(Part_("Grip_Servo_STS3215", svv, sv, "CAT", "STS3215", "motor", "direct drive on the left drive link (disc horn)"))
     St, c_ = H.STS, IF_STS["pocket"]["clearance"]
     pk = box(XG - St["w"] - c_, YG + St["x0"] - c_, seat + St["bottom"] - 0.05,
-             XG + St["w"] + c_, YG + St["x1"] + c_, 20.0)                     # servo pocket (open top)
+             XG + 16, YG + St["x1"] + c_, 20.0)  # open the forward face so the servo slides in along -X
     # palm: mount plate on the hub flange, servo cradle, ground layer, spring boss
     # corners: every block that runs out from the mount plate ends at x = XG + 15; its two free vertical corners there
     # get the same R3 (blocks sharing a footprint stay flush), while its corners on the mount plate (x = 69) stay
@@ -140,6 +144,28 @@ def body_fb_palm():
                                   and any(abs(e.BoundBox.YMin - y) < 1e-6 for y in round_y)])
     palm = palm.cut(_rounded_cutter(-38.0, -28.0, (-38.0, -28.0)))   # slot over rod 2's plane only (y -35..-31)
     palm = palm.cut(_rounded_cutter(54.0, YO + 1.0, (54.0,), 19.0))   # down to the cradle top: no ledge above it
+    floor = seat + St["bottom"] - 0.05
+    support = seat + St["boss_y"] - SERVO_MOUNT["cap_seat_allowance"]
+    seat_head = b0 + SERVO_MOUNT["head_recess"]
+    rear = XG - St["w"] - c_
+    # Support the cap along its screw rows. The connector and idler pass between rows.
+    for sy in sorted({p[0] for p in St["screws"]}):
+        half = SERVO_MOUNT["rail_half_width"]
+        palm = palm.fuse(box(rear, YG + sy - half, floor, XE, YG + sy + half, support))
+    wy0, wy1 = SERVO_MOUNT["lead_slot_y"]
+    palm = palm.cut(box(XG + SERVO_MOUNT["lead_slot_back"], YG + wy0, b0 - 1, XE + 1, YG + wy1, support))
+    # Open the underside outboard of the wire slot so the two outer screw seats
+    # share one flat service recess without a fragile lip beside the connector.
+    palm = palm.cut(box(rear, YG + wy0, b0 - 1, XE + 1, YO + 1, seat_head))
+    screw = IF_STS["case_screw"]
+    for i, (sy, sx) in enumerate(St["screws"]):
+        x, y = XG + sx, YG + sy
+        palm = palm.cut(zc(x, y, b0 - 1, support + 1, screw["clearance_d"] / 2))
+        if y < YG + wy0:
+            palm = palm.cut(zc(x, y, b0 - 1, seat_head, SERVO_MOUNT["head_clearance_d"] / 2))
+        out.append(P("PAN_M2x12_grip_%d" % i, to_z(H.pan_screw(screw["size"], screw["length"], 0, 1),
+                     x, y, seat_head), "CAT", "PAN-M2x12", "plastic-compatible replacement bottom-cap screw"))
+    palm = palm.removeSplitter()
     out.append(Part_("Gripper_Palm", palm, palm, "PRINT", "custom: PETG-CF print (concept)", "pla"))
     for i, (y, z) in enumerate(front):
         # M3x8 (stock ISO 7380): 4 mm mount plate + full 3 mm of the hub flange thread; tip 1 mm clear of the roll housing
@@ -169,8 +195,23 @@ def body_fb_link(s, drive):
     g, c = (gd, cd) if drive else (gi, ci)
     nm = ("L" if s > 0 else "R") + ("D" if drive else "I")
     out = []
+    angle = math.radians(FB_TREF - fb_theta(HORN_LINK["assembly_gap"]))
+    pitch_r = IF_STS["horn"]["pcd"] / 2
+    holes = [(g[0] + pitch_r * math.cos(angle + i * math.pi / 2),
+              g[1] + pitch_r * math.sin(angle + i * math.pi / 2)) for i in range(4)]
     for lv, (z0, z1) in (("lo", FB["ZL0"]), ("hi", FB["ZL1"]), ("bot", FB["ZLB"])):
         lk = zlink(g, c, 5.0, z0, z1, FB["PIN_R"] + 0.05)
+        if nm == "LD" and lv == "lo":
+            lk = lk.fuse(stadium(holes[0], holes[2], HORN_LINK["ear_radius"], z0, z1))
+            lk = lk.cut(zc(*g, z0 - 1, z1 + 1, FB["PIN_R"] + 0.05))
+            lk = lk.cut(zc(*g, z0 - 1, z0 + HORN_LINK["head_pocket_depth"], HORN_LINK["head_pocket_d"] / 2))
+            r, rh = HORN_LINK["through_d"] / 2, HORN_LINK["countersink_d"] / 2
+            for i, (x, y) in enumerate(holes[::2]):
+                lk = lk.cut(zc(x, y, z0 - 1, z1 + 1, r)).cut(
+                    Part.makeCone(rh, r, rh - r, V(x, y, z1), V(0, 0, -1)))
+                out.append(P("CSK_M3x6_grip_horn_%d" % i, to_z(csk(3, HORN_LINK["fastener_length"], 0, -1, HORN_LINK["head_rim"]),
+                             x, y, z1), "CAT", "CSK", "steel"))
+            lk = lk.removeSplitter()
         out.append(Part_("Link_%s_%s_CF3" % (nm, lv), lk, lk, "CF", "custom: 3 mm CF plate (concept)", "cf"))
     if drive:
         za, zb = FB["ZSEC"]
@@ -196,10 +237,15 @@ def body_fb_link(s, drive):
             St, z0 = H.STS, FB["SEAT_Z"]                            # supplied horn: D9 hub on the spline, D19.95 disc on top
             zd = z0 + St["horn_t"] - St["horn_disc_t"]
             horn = zc(g[0], g[1], z0, zd, St["horn_hub_d"] / 2).fuse(zc(g[0], g[1], zd, z0 + St["horn_t"], St["horn_d"] / 2))
-            horn = horn.cut(zc(g[0], g[1], z0 - 1, z0 + St["horn_t"] + 1, 2.6))
+            horn = horn.cut(zc(*g, z0 - 1, z0 + St["horn_t"] + 1, 1.6))
+            horn = horn.cut(zc(*g, z0 - 1, z0 + St["horn_t"] - 0.9, 2.6))
+            for x, y in holes:
+                horn = horn.cut(zc(x, y, zd - 1, z0 + St["horn_t"] + 1, 1.25))
             out.append(Part_("Servo_Horn_STS_disc", horn, horn, "CAT", "HORN-25T", "alu", "STS3215 disc horn, screwed to the lower drive link"))
-            pin = zc(g[0], g[1], FB["ZSEC"][1] + 0.5 - 20.0, FB["ZSEC"][1] + 0.5, FB["PIN_R"])
-            out.append(Part_("Pin_D4x20_ground_LD", pin, pin, "CAT", "PIN-D4x20", "steel", "turns with the drive link, bushed in the palm"))
+            out.append(P("BHCS_M3x6_grip_spline", to_z(H.screw("BHCS", 3, HORN_LINK["fastener_length"], 0, -1),
+                         *g, z0 + St["horn_t"]), "CAT", "BHCS", "steel"))
+            pin = zc(*g, FB["ZSEC"][1] + 0.5 - HORN_LINK["pin_length"], FB["ZSEC"][1] + 0.5, FB["PIN_R"])
+            out.append(Part_("Pin_D4x17_ground_LD", pin, pin, "CAT", "PIN-D4x17", "steel", "cut from D4 stock; clears the spline screw"))
     return out
 
 

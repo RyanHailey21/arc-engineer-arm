@@ -33,6 +33,8 @@ UA_HUB_SCREWS = _ARM["j1_hub"]["UA_HUB_SCREWS"]
 HUB_R = _ARM["j1_hub"]["HUB_R"]
 BASE_PLATE = dict(_ARM["base_plate"])   # Base_Plate_AL5 outline, chassis holes, window, cable clips
 
+TOWER_BRACKET = _ARM["tower_bracket"]
+
 # actuators: every joint and the gripper run Feetech STS3215 servos (params/actuators.toml)
 _ACT = params.load("actuators")
 STS_R = dict(_ACT["STS3215"])                         # servo ratings (N*m, s/60deg)
@@ -248,13 +250,16 @@ def mirror_y(parts):
     return parts
 
 
-def csk(d, L, y_face, direction):
+def csk(d, L, y_face, direction, rim=0.0):
     """ISO 10642 countersunk screw, head flush at y_face, shank in 'direction'."""
     dk = 2 * d
     k = (dk - d) / 2                         # 90 deg included head (ISO 10642); 0.6d gave 79.6 deg
-    ya, yb = sorted((y_face, y_face + direction * k))
+    cone_face = y_face + direction * rim
+    ya, yb = sorted((cone_face, cone_face + direction * k))
     r0, r1 = (dk / 2, d / 2) if direction > 0 else (d / 2, dk / 2)
     head = Part.makeCone(r0, r1, k, V(0, ya, 0), V(0, 1, 0))
+    if rim:
+        head = head.fuse(H._ycyl(dk / 2, *sorted((y_face, cone_face))))
     sa, sb = sorted((y_face, y_face + direction * L))
     s = head.fuse(H._ycyl(0.41 * d, sa, sb))
     return s, s

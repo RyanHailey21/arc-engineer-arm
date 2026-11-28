@@ -45,7 +45,7 @@ FASTENERS = {"BHCS", "SHCS", "CSK", "PAN-M2x12", "INSERT", "NYLOC", "WASHER"}
 # view: direction from the target to the camera (world frame: x forward, y left, z up).
 STEPS = [
     dict(key="base", title="Base frame", parts=[r"^Base_Plate", r"^Tower_Bracket", r"^BHCS_M3x8_bracketbase", r"^Tower_[LR]_CF3",
-                                                 r"^BHCS_M3x10_bracket", r"^Nyloc_M3_bracket", r"^Cable_Clip"], view=(1.0, -1.1, 0.8)),
+                                                 r"^BHCS_M3x12_bracket", r"^Nyloc_M3_bracket", r"^Cable_Clip"], view=(1.0, -1.1, 0.8)),
     dict(key="drive_frames", title="Drive frames with the J1 and J2 servos", bench=True,
          parts=[r"^Drive_Frame", r"^Brg_6804", r"^J[12]_Servo", r"^PAN_M2x12_J[12]_", r"^Servo_Horn_STS_J[12]", r"^Pinion_",
                 r"^BHCS_M3x8_pinion"], view=(0.6, -1.4, 0.7)),
@@ -56,7 +56,7 @@ STEPS = [
          parts=[r"^J1_Output_Hub", r"^BHCS_M3x6_UA_hub", r"^J2_Output_Hub_Journal", r"^Crank_CF3", r"^Washer_M4_crank", r"^SHCS_M4x8_crank"],
          view=(0.9, -1.2, 0.9)),
     dict(key="base_drive", title="Base drive: gears, drive frames and end screws", mount=["drive_frames"],
-         parts=[r"^Drive_Gear_m2_54T", r"^Spacer_DF", r"^BHCS_M3x30_frame", r"^Nyloc_M3_frame", r"^Washer_M5_hub", r"^SHCS_M5x10_hub"],
+         parts=[r"^Drive_Gear_m2_54T", r"^Spacer_DF", r"^BHCS_M3x30_frame", r"^Nyloc_M3_frame", r"^Spacer_6804", r"^SHCS_M4x8_hub"],
          axes=[("shoulder", "Brg_6804_J1", "y", 24.0, 150.0)], view=(0.7, -1.3, 0.6)),
     dict(key="forearm", title="Forearm", bench=True,
          parts=[r"^Forearm_[LR]", r"^FA_Standoff", r"^BHCS_M3x6_FA_st", r"^Brg_6700_Wrist_FA"], view=(0.5, -1.3, 1.1)),
@@ -86,9 +86,9 @@ STEPS = [
          parts=[r"^Jaw_Block", r"^Finger_", r"^Insert_M3_wall", r"^BHCS_M3x6_wall", r"^Pad_", r"^Grip_Rubber", r"^Standoff_D6",
                 r"^BHCS_M3x6_fing", r"^Pin_D4x14_coupler"], view=(1.0, -0.9, 1.0)),
     dict(key="head", title="Gripper head: palm, servo, links, spring", bench=True, mount=["jaws"],
-         parts=[r"^Gripper_Palm", r"^Grip_Servo", r"^Pin_D4x14_ground", r"^Pin_D4x30", r"^Pin_D4x8", r"^Pin_D4x20", r"^Torsion_Spring",
+         parts=[r"^Gripper_Palm", r"^Grip_Servo", r"^PAN_M2x12_grip", r"^CSK_M3x6_grip", r"^BHCS_M3x6_grip", r"^Pin_D4x14_ground", r"^Pin_D4x30", r"^Pin_D4x8", r"^Pin_D4x17", r"^Torsion_Spring",
                 r"^Link_", r"^Sector_", r"^Washer_[LR]D$", r"^Servo_Horn_STS_disc"],
-         axes=[("left drive pivot", "Pin_D4x20_ground_LD", "z", 5.0, 3.0), ("right drive pivot", "Pin_D4x30_ground_RD", "z", 5.0, 3.0)],
+         axes=[("left drive pivot", "Pin_D4x17_ground_LD", "z", 5.0, 3.0), ("right drive pivot", "Pin_D4x30_ground_RD", "z", 5.0, 3.0)],
          view=(0.9, -0.9, 1.2)),
     dict(key="roll", title="Roll: hub and gripper head", mount=["head"],
          parts=[r"^Servo_Horn_25T_roll", r"^Roll_Hub", r"^BHCS_M3x5_rollhorn", r"^BHCS_M3x8_palmhub"],
@@ -180,7 +180,8 @@ def main():
 
     def proto_of(p):
         if p.kind == "CAT":
-            return "buy"
+            stock = cat[p.src].get("cut_stock")
+            return "cut from " + stock if stock and stock != p.src else "buy"
         if p.kind == "RUBBER":
             return "cut from neoprene sheet"
         rows = plist.get(p.name, [])
@@ -293,7 +294,7 @@ def main():
     bom_rows, counts = [], {}
     for b, p in parts:
         if p.kind == "CAT":
-            g = _group_key(p)
+            g = cat[p.src].get("cut_stock", _group_key(p))
             counts[g] = counts.get(g, 0) + 1
     for b, p in parts:
         if p.kind == "CAT":
@@ -304,7 +305,12 @@ def main():
         bom_rows.append(["printed" if rows_ else "cut", p.name, 1, b, mat, files, re.sub(r"^custom: ", "", p.src),
                          "printed in place of the production part" if rows_ and p.kind != "PRINT" else ""])
     for g in sorted(counts):
-        bom_rows.append(["purchased", g, counts[g], "", "", "", "same as BOM.csv", "see amazon_buy_list.csv (prototype column)"])
+        note = "see amazon_buy_list.csv (prototype column)"
+        lengths = [p.src for _, p in parts if cat.get(p.src, {}).get("cut_stock") == g]
+        if lengths:
+            note = "Allow one stock pin per finished pin. Cut and deburr: " + ", ".join(
+                "%d x %s" % (lengths.count(key), key) for key in sorted(set(lengths)))
+        bom_rows.append(["purchased", g, counts[g], "", "", "", "same as BOM.csv" if not lengths else "cut from stock", note])
     for kind, item, qty, use in EXTRAS:
         bom_rows.append([kind, item, qty, "", "", "", "prototype only", use])
     bom_path = os.path.join(params.out_dir("print"), "BOM_prototype.csv")

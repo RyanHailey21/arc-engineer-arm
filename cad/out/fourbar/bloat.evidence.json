@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "bloat",
   "status": "pass",
-  "reason": "WARN: BLOAT 1 findings (scratch 1), 55 kept",
-  "scope": "BLOAT 1 findings (scratch 1), 55 kept",
+  "reason": "WARN: BLOAT 3 findings (dead-def 2, orphan-param 1), 55 kept",
+  "scope": "BLOAT 3 findings (dead-def 2, orphan-param 1), 55 kept",
   "versions": {
    "python": "3.14.10",
    "platform": "Windows"
@@ -16,14 +16,14 @@
    {
     "id": "design-inputs",
     "path": "evidence/bloat.inputs.json",
-    "sha256": "f5cc959e1c997541aeed967d7d8198928ad37e90f30a3b99c50c95114eca0832"
+    "sha256": "ebb5f0406de92665e163f8a704710c8b1f4157ac873da3269e34255f96eab42d"
    }
   ],
   "artifacts": [],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-28T07:28:44",
-   "inputs_hash": "c2a315f4d5eb8713",
+   "time": "2026-11-28T16:20:49",
+   "inputs_hash": "226d48fc38c4715f",
    "external_copies": [
     "out/bloat_report.md",
     "out/bloat_report.json"

@@ -858,19 +858,19 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1348.5,
-  "past_wrist_g": 564.3,
+  "arm_g": 1339.2,
+  "past_wrist_g": 555.0,
   "head_g": 353.0,
   "worst_static_Nm": {
-   "J1": 3.4,
-   "J2": 2.91,
-   "J3": 0.88,
+   "J1": 3.37,
+   "J2": 2.88,
+   "J3": 0.87,
    "J4": 0.04
   },
   "rated_utilisation": {
-   "J1": 0.377,
-   "J2": 0.323,
-   "J3": 0.596,
+   "J1": 0.375,
+   "J2": 0.32,
+   "J3": 0.594,
    "J4": 0.029
   },
   "poses": [
@@ -878,9 +878,9 @@
     "pose": "STOW",
     "payload_g": 0.0,
     "tau": [
-     -3.17,
-     2.44,
-     0.44,
+     -3.15,
+     2.41,
+     0.43,
      0.03
     ]
    },
@@ -888,9 +888,9 @@
     "pose": "DONUT_APPROACH",
     "payload_g": 0.0,
     "tau": [
-     -1.46,
-     2.03,
-     0.43,
+     -1.45,
+     2.0,
+     0.42,
      0.03
     ]
    },
@@ -898,8 +898,8 @@
     "pose": "DONUT_PICK",
     "payload_g": 0.0,
     "tau": [
-     -0.33,
-     1.22,
+     -0.32,
+     1.2,
      0.43,
      0.03
     ]
@@ -908,9 +908,9 @@
     "pose": "DONUT_LIFT",
     "payload_g": 300.0,
     "tau": [
-     -1.78,
-     2.77,
-     0.88,
+     -1.76,
+     2.75,
+     0.87,
      0.03
     ]
    },
@@ -918,9 +918,9 @@
     "pose": "DONUT_LIFT_ROLL+",
     "payload_g": 300.0,
     "tau": [
-     -1.78,
-     2.77,
-     0.88,
+     -1.76,
+     2.75,
+     0.87,
      0.04
     ]
    },
@@ -928,9 +928,9 @@
     "pose": "DONUT_LIFT_ROLL-",
     "payload_g": 300.0,
     "tau": [
-     -1.78,
-     2.77,
-     0.88,
+     -1.76,
+     2.75,
+     0.87,
      0.02
     ]
    },
@@ -938,9 +938,9 @@
     "pose": "DONUT_PLACE",
     "payload_g": 300.0,
     "tau": [
-     3.4,
+     3.37,
      0.45,
-     0.88,
+     0.87,
      0.03
     ]
    },
@@ -948,8 +948,8 @@
     "pose": "PIPE_APPROACH",
     "payload_g": 0.0,
     "tau": [
-     -3.25,
-     2.17,
+     -3.23,
+     2.14,
      0.44,
      0.03
     ]
@@ -958,8 +958,8 @@
     "pose": "PIPE_GRASP",
     "payload_g": 0.0,
     "tau": [
-     -2.89,
-     2.4,
+     -2.86,
+     2.37,
      0.43,
      0.03
     ]
@@ -968,8 +968,8 @@
     "pose": "PIPE_GRASP_ROLL+",
     "payload_g": 0.0,
     "tau": [
-     -2.89,
-     2.4,
+     -2.86,
+     2.37,
      0.43,
      0.02
     ]
@@ -978,8 +978,8 @@
     "pose": "PIPE_GRASP_ROLL-",
     "payload_g": 0.0,
     "tau": [
-     -2.89,
-     2.4,
+     -2.86,
+     2.37,
      0.43,
      0.04
     ]
@@ -988,8 +988,8 @@
     "pose": "PIPE_LIFT",
     "payload_g": 165.0,
     "tau": [
-     -2.14,
-     2.04,
+     -2.13,
+     2.02,
      0.67,
      0.03
     ]
@@ -999,7 +999,7 @@
     "payload_g": 165.0,
     "tau": [
      -0.51,
-     2.91,
+     2.88,
      0.35,
      0.0
     ]
@@ -1009,7 +1009,7 @@
     "payload_g": 165.0,
     "tau": [
      -0.51,
-     2.91,
+     2.88,
      -0.02,
      0.0
     ]
@@ -1044,42 +1044,34 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [
-   "LEVEL/Level_Hub_Wrist",
-   "LEVEL/Level_Hub_Wrist_Brg_6700",
-   "ROCKER/Level_Hub_Elbow",
-   "ROCKER/Level_Hub_Elbow_Brg_6700"
-  ],
+  "parts": [],
   "fails": []
  },
- "changed_step": [
-  "Level_Hub_Elbow",
-  "Level_Hub_Wrist"
- ],
+ "changed_step": [],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.0
+   "s": 2.4
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "16 sides",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 6.0
+   "s": 13.9
   },
   {
    "check": "mass/torque",
    "ok": true,
-   "note": "past wrist 564 g (head 353 g); worst static J1 3.40 J2 2.91 J3 0.88 N*m",
-   "s": 1.8
+   "note": "past wrist 555 g (head 353 g); worst static J1 3.37 J2 2.88 J3 0.87 N*m",
+   "s": 4.0
   },
   {
    "check": "catalogue",
@@ -1091,38 +1083,38 @@
    "check": "level-keep",
    "ok": true,
    "note": "closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "check": "seating",
    "ok": true,
    "note": "127 fasteners, 0 FAIL",
-   "s": 3.5
+   "s": 7.0
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 55 kept",
-   "s": 1.8
+   "s": 4.4
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "CHANGED (43 differences; re-record if intended)",
-   "s": 43.9
+   "note": "MATCH",
+   "s": 79.6
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "4 changed parts (2 made): 2 holes, 0 tapped holes; 0 FAIL",
-   "s": 1.5
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "2 changed printed parts -> out/fourbar_direct/changed_step (verify skill: build123d analyze_printability)",
+   "note": "0 changed printed parts -> out/fourbar_direct/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 92.0
+ "elapsed_s": 169.5
 }

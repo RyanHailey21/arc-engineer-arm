@@ -48,6 +48,32 @@ ZLUG = [-21.5, -14.5]   # jaw block above the bottom link: lower coupler-pin bor
 
 # The jaw servo is an STS3215: its torques come from params/actuators.toml [STS3215] (one source for every joint).
 
+[servo_mount]
+cap_seat_allowance = 0.05 # measured supplier cap extends below its nominal seat
+rail_half_width = 2.25  # bearing strips beside the lead opening, around the four bottom-cap screws
+head_recess = 3.0      # from the underside of the lower ground layer
+head_clearance_d = 4.8
+lead_slot_y = [20.0, 30.5] # relative to the spline, across the two connector rows
+lead_slot_back = -8.0 # rear edge in X relative to the spline
+plug_half_x = 3.5     # straight plug envelope at the forward connector
+plug_half_y = 4.75
+plug_x = 5.5          # forward socket centre relative to the spline
+plug_y = 24.75
+lead_drop = 12.0      # plug and straight lead below the bottom-cap connector face
+
+[horn_link]
+pilot_bottom = -7.2   # axial tapped pilot in the vendor output shaft, from horn seat
+pilot_d = 2.5
+assembly_gap = 30.0   # index opposed horn holes along HEAD X at STOW
+ear_radius = 4.5
+through_d = 3.3
+countersink_d = 6.34  # 90 deg seat for D6 head with a 0.17 mm cylindrical rim
+head_rim = 0.17
+head_pocket_d = 6.3   # underside relief for M3 button-head spline screw
+head_pocket_depth = 1.9
+fastener_length = 6
+pin_length = 17       # cut from D4 stock, top elevation preserved
+
 [SPRING]              # opening torsion spring on the right drive pivot (McMaster 9271K56, right-hand, 90 deg)
 pn = "9271K56"
 od = 12.67            # 0.499 in

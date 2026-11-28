@@ -21,11 +21,13 @@ printed,Upper_Arm_L_CF3,1,UPPER,PETG (or PLA); print flat,Upper_Arm_L_CF3_A.stl 
 printed,Upper_Arm_R_CF3,1,UPPER,PETG (or PLA); print flat,Upper_Arm_R_CF3_A.stl + Upper_Arm_R_CF3_B.stl,3 mm CF plate (DXF),printed in place of the production part
 printed,J1_Output_Hub,1,UPPER,PETG (or PLA),J1_Output_Hub.stl,6061 turned + milled hex,printed in place of the production part
 printed,Drive_Gear_m2_54T_J1,1,UPPER,PETG (or PLA),Drive_Gear_m2_54T_J1.stl,"PA12 / PETG-CF print, m2 54T, 19 AF hex bore",
+printed,Spacer_6804_J1,1,UPPER,PETG (or PLA),Spacer_6804_J1.stl,6061 inner-race retainer,printed in place of the production part
 printed,UA_Standoff_D8_0,1,UPPER,PETG (or PLA),UA_Standoff_D8_0.stl,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",printed in place of the production part
 printed,UA_Standoff_D8_1,1,UPPER,PETG (or PLA),UA_Standoff_D8_1.stl,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",printed in place of the production part
 printed,Crank_CF3,1,CRANK,PETG (or PLA); print flat,Crank_CF3.stl,"3 mm CF plate (DXF), D-bore on journal flat",printed in place of the production part
 printed,J2_Output_Hub_Journal,1,CRANK,PETG (or PLA),J2_Output_Hub_Journal.stl,6061 turned + milled hex,printed in place of the production part
 printed,Drive_Gear_m2_54T_J2,1,CRANK,PETG (or PLA),Drive_Gear_m2_54T_J2.stl,"PA12 / PETG-CF print, m2 54T, 19 AF hex bore",
+printed,Spacer_6804_J2,1,CRANK,PETG (or PLA),Spacer_6804_J2.stl,6061 inner-race retainer,printed in place of the production part
 printed,Shim_A,1,CRANK,PETG (or PLA); 0.5 mm = 3 layers at 0.16,Shim_A.stl,"301 SS shim stock 1.5, laser cut",printed in place of the production part
 printed,Rod_AB_CF3,1,ROD_AB,PETG (or PLA); print flat,Rod_AB_CF3_A.stl + Rod_AB_CF3_B.stl,3 mm CF plate (DXF),printed in place of the production part
 printed,Rod_1_CF3,1,ROD1,PETG (or PLA); print flat,Rod_1_CF3_A.stl + Rod_1_CF3_B.stl,3 mm CF plate (DXF),printed in place of the production part
@@ -86,29 +88,25 @@ purchased,6701ZZ,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,6804ZZ,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,6805ZZ,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,9271K56,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,BHCS M3x10,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,BHCS M3x12,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x30,6,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x5,8,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,BHCS M3x6,27,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,BHCS M3x6,28,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x8,18,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,CLIP,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,COLLAR10,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,CSK M3x6,8,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,CSK M3x6,10,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,ECLIP,3,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,HORN-25T,5,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,Insert M3,18,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,MR105ZZ,6,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,Nyloc M3,10,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,Nyloc M4,6,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,PAN-M2x12,16,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,PAN-M2x12,20,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,PCLIP,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,PIN-D4x14,10,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,PIN-D4x20,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,PIN-D4x30,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,PIN-D4x8,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,PIN-D4x30,16,,,,cut from stock,"Allow one stock pin per finished pin. Cut and deburr: 10 x PIN-D4x14, 1 x PIN-D4x17, 1 x PIN-D4x30, 4 x PIN-D4x8"
 purchased,SHCS M4x12,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,SHCS M4x8,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,SHCS M5x10,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,SHCS M4x8,3,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,STS3215,5,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,Shoulder screw SB5x10,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,Shoulder screw SB5x12,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
@@ -116,7 +114,6 @@ purchased,Shoulder screw SB5x4,1,,,,same as BOM.csv,see amazon_buy_list.csv (pro
 purchased,Shoulder screw SB5x8,3,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,WASHER-D4,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,Washer M4,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,Washer M5,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 consumable,CA glue (medium) or 5-minute epoxy,1,,,,prototype only,"dovetail halves of the upper arm, forearm and rod plates"
 consumable,3M 300LSE transfer tape (or CA),1 roll,,,,prototype only,bonds the neoprene to the pads
 consumable,Medium threadlocker (blue),1,,,,prototype only,metal screws into the aluminium servo horns

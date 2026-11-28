@@ -99,3 +99,15 @@ kind = "dead-def"
 name = "run_hub"
 path = "fusion/level_hub_shoulder.py"
 reason = "entry point called by name from a Fusion MCP script, never from Python in the repo"
+
+[[item]]
+kind = "dead-def"
+name = "insert_poses"
+path = "cad/tools/mcp_provider.py"
+reason = "poses_function the FreeCAD MCP interference_check calls by name for assembly insertion paths (roll housing, gripper palm)"
+
+[[item]]
+kind = "dead-def"
+name = "insert_shapes"
+path = "cad/tools/mcp_provider.py"
+reason = "shape provider the FreeCAD MCP interference_check calls by name for assembly insertion paths"

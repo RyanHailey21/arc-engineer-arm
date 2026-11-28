@@ -168,21 +168,30 @@ def body_gripper():
                          "CAT", "INSERT", "brass"))
     # roll housing (PETG-CF): side walls, ear bulkhead, bearing front plate, floor
     hz0, hz1 = ROLL_Z - 22.0, ROLL_Z + 40.0
-    hs = box(8, 20, hz0, 60, 22, hz1).fuse(box(8, -22, hz0, 60, -20, hz1))
-    hs = hs.fuse(box(34, -22, hz0, 37, 22, hz1)).fuse(box(53, -22, hz0, 60, 22, hz1))
-    hs = hs.fuse(box(8, -22, hz0, 60, 22, hz0 + 3))
-    # J4 STS3215: located by the bulkhead opening, held by its bottom-cap screws through a pocket floor
-    S_, pk_ = H.STS, IF_STS["pocket"]
-    cl_ = pk_["clearance"]
-    hs = hs.cut(box(33, -(S_["w"] + cl_), ROLL_Z + S_["x0"] - cl_, 38, S_["w"] + cl_, ROLL_Z + S_["x1"] + cl_))   # bulkhead opening
-    hs = hs.fuse(_to_roll_axis((sts_place(sts_pocket(34.0 - J4_SEAT), J4_SEAT, -1),) * 2)[0])
+    pk = IF_STS["pocket"]
+    inner = J4_SEAT + H.STS["bottom"] - 0.05  # same bottom-cap mounting stack as the other servo cradles
+    rear = inner - pk["floor"]
+    hs = box(rear, 20, hz0, 60, 22, hz1).fuse(box(rear, -22, hz0, 60, -20, hz1))
+    hs = hs.fuse(box(53, -22, hz0, 60, 22, hz1)).fuse(box(rear, -22, hz0, 60, 22, hz0 + 3))
+    # Open tray: lower the servo ahead of its bosses, then slide it back. The lead follows the rear slot.
+    wx, _, wy0, wy1 = pk["window"]
+    back = box(rear, -22, hz0, inner, 22, hz1).cut(box(rear - 1, wy0, ROLL_Z + wx, inner + 1, wy1, hz1 + 1))
+    boss_end = J4_SEAT + H.STS["boss_y"]
+    for sx, y in H.STS["screws"]:
+        z = ROLL_Z + sx
+        boss = xcyl(inner, boss_end, pk["boss_d"] / 2, y, z)
+        if sx > wx:
+            boss = boss.cut(box(inner - 1, -22, hz0, boss_end + 1, 22, z - _W["roll_tray"]["boss_flat"]))
+        back = back.fuse(boss).cut(xcyl(rear - 1, boss_end + 1, IF_STS["case_screw"]["clearance_d"] / 2, y, z))
+    hs = hs.fuse(back)
     hs = hs.cut(xcyl(52, 61, 18.5))                                               # 6805 seat
     for (x, z) in cl_holes:
         for sg in (-1, 1):                          # 2 mm inside boss: 4 mm wall for the 3.8 mm insert (94180A331)
             hs = hs.fuse(ycyl(x, z, sg * 20.0, sg * 18.0, 3.6))
             hs = hs.cut(ycyl(x, z, sg * 22.5, sg * 17.5, 2.0))
     hs = hs.removeSplitter()
-    out.append(Part_("Roll_Housing", hs, hs, "PRINT", "custom: PETG-CF print, M3 inserts", "pla"))
+    out.append(Part_("Roll_Housing", hs, hs, "PRINT", "custom: PETG-CF print, M3 inserts", "pla",
+                     "Print on tray floor; locally support the 2 to 2.65 mm projecting bosses."))
     sv, svc = _to_roll_axis(H.sts3215(J4_SEAT, -1))
     out.append(Part_("J4_Roll_Servo_STS3215", sv, svc, "CAT", "STS3215", "motor"))
     for p_ in sts_case_screws("J4", J4_SEAT, -1):

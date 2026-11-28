@@ -98,6 +98,14 @@ def fastener_points(p, s):
     shank_r = min(h[2] for h in coax)
     head = [h for h in coax if h[2] > shank_r * 1.3]
     cones = [f for f in s.Faces if type(f.Surface).__name__ == "Cone"]
+    if p.src == "CSK" and cones:
+        # A short cylindrical rim on a flat-head screw does not bear on the
+        # plate. Probe the outer countersink cone, including its small end.
+        def outer_radius(f):
+            offsets = [v.Point - c for v in f.Vertexes]
+            return max((v - ax * v.dot(ax)).Length for v in offsets)
+        cones = [max(cones, key=outer_radius)]
+        head = []
     if head:
         hz = [min(h[3], h[4]) for h in head] + [max(h[3], h[4]) for h in head]
     elif cones:

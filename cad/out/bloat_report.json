@@ -1,12 +1,28 @@
 {
  "findings": [
   {
-   "kind": "scratch",
-   "path": "cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak",
-   "line": 1,
-   "name": "cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak",
-   "detail": "local leftover (9785 kB)",
-   "id": "scratch:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak"
+   "kind": "dead-def",
+   "path": "cad/tools/mcp_provider.py",
+   "line": 63,
+   "name": "insert_poses",
+   "detail": "function `insert_poses` is never referenced",
+   "id": "dead-def:cad/tools/mcp_provider.py:insert_poses"
+  },
+  {
+   "kind": "dead-def",
+   "path": "cad/tools/mcp_provider.py",
+   "line": 72,
+   "name": "insert_shapes",
+   "detail": "function `insert_shapes` is never referenced",
+   "id": "dead-def:cad/tools/mcp_provider.py:insert_shapes"
+  },
+  {
+   "kind": "orphan-param",
+   "path": "cad/params/wrist.toml",
+   "line": 11,
+   "name": "roll_tray.entry_offset",
+   "detail": "params/wrist.toml key `roll_tray.entry_offset` is read by no code",
+   "id": "orphan-param:cad/params/wrist.toml:roll_tray.entry_offset"
   }
  ],
  "kept": [
@@ -69,9 +85,9 @@
    "kind": "duplicate",
    "path": "cad/tools/amazon_buy_list.py",
    "line": 18,
-   "name": "near-6d0522208b",
-   "detail": "39 near-identical (renamed) lines also at cad/tools/amazon_buy_list.py:26",
-   "id": "duplicate:cad/tools/amazon_buy_list.py:near-6d0522208b",
+   "name": "near-5ff04b8050",
+   "detail": "34 near-identical (renamed) lines also at cad/tools/amazon_buy_list.py:26",
+   "id": "duplicate:cad/tools/amazon_buy_list.py:near-5ff04b8050",
    "other": "cad/tools/amazon_buy_list.py",
    "kept": "data table: one row per purchased line (section, item, ASIN, packs, price), alike by design, not copied code"
   },
@@ -511,23 +527,28 @@
  "counts": {
   "unused-import": 0,
   "unused-variable": 0,
-  "dead-def": 0,
+  "dead-def": 2,
   "duplicate": 0,
-  "orphan-param": 0,
+  "orphan-param": 1,
   "orphan-catalogue": 0,
   "orphan-interface": 0,
   "orphan-envelope": 0,
   "out-unindexed": 0,
-  "scratch": 1
+  "scratch": 0
  },
- "scanned": 90,
+ "scanned": 91,
  "stale_keep": [],
- "notes": [],
+ "notes": [
+  "fourbar/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
+  "fourbar_direct/map_parts.md is older than the model inputs (rerun tools/make_map.py)"
+ ],
  "new": [
-  "scratch:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak"
+  "dead-def:cad/tools/mcp_provider.py:insert_poses",
+  "dead-def:cad/tools/mcp_provider.py:insert_shapes",
+  "orphan-param:cad/params/wrist.toml:roll_tray.entry_offset"
  ],
  "resolved": [
-  "orphan-param:cad/params/actuators.toml:BUS.baud"
+  "scratch:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak"
  ],
  "keep_file": "cad/tools/bloat_keep.toml"
 }

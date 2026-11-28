@@ -94,26 +94,36 @@ src = "Amazon ASIN B0FKY4Z15R (Stemedu ST3215 12 V) / B0FMXVR77Y (Feetech 2-pack
 verify = "weigh on receipt (sources list 55-69 g); confirm 12 V / 1:345 variant and 25T spline; bench-test unpowered back-drive torque"
 
 ["PIN-D4x14"]
+cut_stock = "PIN-D4x30"
 desc = "Dowel pin D4 m6 x 14, 52100 steel, ISO 8734 (four-bar coupler and idler pivots)"
 mass = 1.4
-src = "McMaster 91595A158"
+src = "Cut from McMaster 91595A179 hardened D4 x 30 ground dowels; deburr cut ends"
 verify = "pivot bores ream 4 H8 (running) in the links, press fit in one side"
 
 ["PIN-D4x8"]
+cut_stock = "PIN-D4x30"
 desc = "Dowel pin D4 m6 x 8, 52100 steel, ISO 8734 (four-bar bottom-link ground pivots)"
 mass = 0.8
-src = "McMaster 91595A series (ISO 8734 4 x 8)"
-verify = "confirm the McMaster part number for 4 x 8 mm; press fit in the palm's lower ground layer"
+src = "Cut from McMaster 91595A179 hardened D4 x 30 ground dowels; deburr cut ends"
+verify = "check finished length and deburred ends; press fit in the palm's lower ground layer"
+
+["PIN-D4x17"]
+cut_stock = "PIN-D4x30"
+desc = "D4 x 17 left drive pivot, shortened below the link to clear spline retaining screw"
+mass = 1.7
+src = "Cut from McMaster 91595A179 hardened D4 x 30 ground dowels; deburr cut ends"
 
 ["PIN-D4x20"]
+cut_stock = "PIN-D4x30"
 desc = "Dowel pin D4 m6 x 20, 52100 steel, ISO 8734 (left drive pivot)"
 mass = 2.0
-src = "McMaster 91595A167"
+src = "Cut from McMaster 91595A179 hardened D4 x 30 ground dowels; deburr cut ends"
 
 ["PIN-D4x30"]
+cut_stock = "PIN-D4x30"
 desc = "Dowel pin D4 m6 x 30, 52100 steel, ISO 8734 (right drive pivot through the spring arbor)"
 mass = 3.0
-src = "McMaster 91595A179"
+src = "Cut from McMaster 91595A179 hardened D4 x 30 ground dowels; deburr cut ends"
 
 ["WASHER-D4"]
 desc = "D4 thrust washers either side of the palm ground layer"

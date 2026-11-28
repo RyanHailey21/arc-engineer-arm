@@ -84,7 +84,8 @@ def body_ground():
             br = br.cut(Part.makeCylinder(1.65, 6, V(bx, sgn * 64.5, zb + 4)))
             br = fillet_z(br, 1.5)
             out.append(Part_("Tower_Bracket_%s%d" % (side, j), br, br, "PRINT", "custom: PETG-CF print", "pla"))
-            out.append(P("BHCS_M3x10_bracket_%s%d" % (side, j), at(H.screw("BHCS", 3, 10, sgn * 49.5, sgn), bx, zb + 17),
+            bolt_len = TOWER_BRACKET["bolt_length"]
+            out.append(P("BHCS_M3x%d_bracket_%s%d" % (bolt_len, side, j), at(H.screw("BHCS", 3, bolt_len, sgn * 49.5, sgn), bx, zb + 17),
                          "CAT", "BHCS", "steel"))
             out.append(P("Nyloc_M3_bracket_%s%d" % (side, j), at(H.nyloc(3, sgn * 56.5, sgn), bx, zb + 17),
                          "CAT", "NYLOC", "steel"))
@@ -168,7 +169,7 @@ def _geared_tower_side(side, sgn):
 
 def motor_hub(sgn, journal=False):
     """J1/J2 output hub (6061, turned): flange inside the tower bore, then the stub (interfaces/base_hub__drive.toml)
-    - D28 collar, 19 AF hex for the 54T gear, D20 journal in the drive frame's 6804, M5 tapped end.
+    - D28 collar, 19 AF hex for the 54T gear, D20 journal in the drive frame's 6804, M4 tapped end.
     J1: 3x M3 tapped PCD20 for UA-L + pilot.  J2: D12 h6 journal through UA-R 6701 to the crank.
     BASE_DRIVE=DIRECT: the flange-only hub on the DM-J4340 output flange instead (dm_hub)."""
     if BASE_DRIVE == "DIRECT":
@@ -199,7 +200,14 @@ def _hub_inboard(h, sgn, journal, y_in, y_fl):
     else:
         h = h.fuse(ycyl(0, 0, y_in, sgn * 33.0, 6.0))                      # D12 journal
         fy = sorted((sgn * 32.5, sgn * 36.5))
-        h = h.cut(box(5.5, fy[0], -7, 7.0, fy[1], 7))                       # 0.5 mm drive flat under the crank
+        tool = box(5.5, fy[0], -7, 7.0, fy[1], 7)
+        if BASE_DRIVE == "GEARED":
+            runout = IF_HUB_DRIVE["stub"]["flat_runout"]
+            end = sgn * 36.5
+            corners = [V(5.5, end - sgn * runout, -7), V(5.5, end, -7), V(5.5 + runout, end, -7)]
+            ramp = Part.Face(Part.makePolygon(corners + corners[:1])).extrude(V(0, 0, 14))
+            tool = tool.cut(ramp)
+        h = h.cut(tool)
         h = h.cut(ycyl(0, 0, sgn * 33.0, sgn * 42.5, 1.7))               # M4 tapped end, 9.5 drill: 8 thread > 7.2 screw
     return h
 
@@ -211,7 +219,7 @@ def joint_drive_parts(sgn, jn):
 
 
 def drive_gear_parts(sgn, jn):
-    """54T m2 gear on the hub stub's hex (turns with the joint's body) + the M5 end screw and washer that clamp the
+    """54T m2 gear on the hub stub's hex (turns with the joint's body) + the M4 end screw and spacer that clamp the
     bearing's inner race against the hex shoulder."""
     m, zg = GEAR["module"], GEAR["z_gear"]
     y0, y1 = sgn * GEAR["y0"], sgn * (GEAR["y0"] + GEAR["face"])
@@ -223,11 +231,14 @@ def drive_gear_parts(sgn, jn):
         p = u(30 + 360.0 * k / n, rr)
         g, gc = g.cut(ycyl(p[0], p[1], y0 - sgn, y1 + sgn, r)), gc.cut(ycyl(p[0], p[1], y0 - sgn, y1 + sgn, r))
     out = [Part_("Drive_Gear_m2_%dT_J%d" % (zg, jn), g, gc, "PRINT", "custom: PA12 / PETG-CF print, m2 %dT, 19 AF hex bore" % zg, "pom")]
-    es, st = IF_HUB_DRIVE["end_screw"], IF_HUB_DRIVE["stub"]
-    y_end = sgn * st["journal_y"][1]
-    out.append(P("Washer_M5_hub_J%d" % jn, H.washer(es["size"], y_end, sgn, od=es["washer_od"], t=es["washer_t"]), "CAT", "WASHER", "steel"))
-    out.append(P("SHCS_M5x%d_hub_J%d" % (es["length"], jn), H.screw("SHCS", es["size"], es["length"], y_end + sgn * es["washer_t"], -sgn),
-                 "CAT", "SHCS", "steel", "clamps the 6804 inner race"))
+    es = IF_HUB_DRIVE["end_screw"]
+    race = sgn * IF_HUB_DRIVE["bearing"]["y"][1]
+    head = race + sgn * es["spacer_t"]
+    spacer = ring(0, 0, race, head, es["spacer_od"] / 2, es["spacer_id"] / 2)
+    out.append(Part_("Spacer_6804_J%d" % jn, spacer, spacer, "AL", "custom: 6061 inner-race retainer", "alu"))
+    out.append(P("SHCS_M%dx%d_hub_J%d" % (es["size"], es["length"], jn),
+                 H.screw("SHCS", es["size"], es["length"], head, -sgn), "CAT", "SHCS", "steel",
+                 "clamps 6804 inner race through retaining spacer"))
     return out
 
 

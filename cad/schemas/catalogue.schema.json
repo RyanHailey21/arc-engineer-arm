@@ -13,7 +13,8 @@
       "desc": {"type": "string", "minLength": 5},
       "mass": {"type": "number", "minimum": 0},
       "src": {"type": "string"},
-      "verify": {"type": "string"}
+      "verify": {"type": "string"},
+      "cut_stock": {"type": "string", "description": "catalogue key of the stock this part is cut from (bought as that stock; build_guide.py groups the cuts)"}
     }
   }
 }

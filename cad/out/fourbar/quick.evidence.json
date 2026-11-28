@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "quick",
   "status": "pass",
-  "reason": "PASS: envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 564 g (head 353 g); worst static J1 3.40 J2 2.91 J3 0.88 N*m; catalogue 25 keys, 191 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 119 fasteners, 0 FAIL; bloat 0 findings (none), 55 kept; fingerprint CHANGED (43 differences; re-record if intended); holes/eng 4 changed parts (2 made): 2 holes, 0 tapped holes; 0 FAIL; print-step 2 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
-  "scope": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 564 g (head 353 g); worst static J1 3.40 J2 2.91 J3 0.88 N*m; catalogue 25 keys, 191 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 119 fasteners, 0 FAIL; bloat 0 findings (none), 55 kept; fingerprint CHANGED (43 differences; re-record if intended); holes/eng 4 changed parts (2 made): 2 holes, 0 tapped holes; 0 FAIL; print-step 2 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+  "reason": "PASS: envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 555 g (head 353 g); worst static J1 3.37 J2 2.88 J3 0.87 N*m; catalogue 25 keys, 196 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 124 fasteners, 0 FAIL; bloat 3 findings (dead-def 2, orphan-param 1), 55 kept; fingerprint MATCH; holes/eng no changed parts; print-step 0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+  "scope": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 555 g (head 353 g); worst static J1 3.37 J2 2.88 J3 0.87 N*m; catalogue 25 keys, 196 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 124 fasteners, 0 FAIL; bloat 3 findings (dead-def 2, orphan-param 1), 55 kept; fingerprint MATCH; holes/eng no changed parts; print-step 0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
   "versions": {
    "python": "3.11.14",
    "platform": "Windows",
@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/quick.inputs.json",
-    "sha256": "ec1e8a08011ee920e40c7e9cc69f2f423cf739e12c642d020f03bc153ff5a45d"
+    "sha256": "ebb5f0406de92665e163f8a704710c8b1f4157ac873da3269e34255f96eab42d"
    }
   ],
   "artifacts": [
    {
     "id": "quick.json",
     "path": "quick.json",
-    "sha256": "c3b5800f0c0e5dadf57975da81bf3ffd29ed41597f1edaf0054a014ee6c5c657"
+    "sha256": "7c1a461b0c2decc5522a5a040e272c04a0ff38947b4e8cbad5a0d8af0fd41d7a"
    }
   ],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-28T14:46:16",
-   "inputs_hash": "5850bb29abff2908",
+   "time": "2026-11-28T16:20:12",
+   "inputs_hash": "226d48fc38c4715f",
    "external_copies": []
   }
  }
