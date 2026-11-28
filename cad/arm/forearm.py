@@ -14,16 +14,22 @@ from arm.core import _hull2  # noqa: F401
 
 def level_hub(name):
     """Aluminium hub keyed to its plate by a hex (af19), 6700 bearing inside: the old GT2 pulley's axial stack
-    (y -39 .. -25.5) without the teeth, slimmed to D14 where rod 2 sweeps past (y -35 .. -31).
-    The D15.2 shoulder (y -35 .. -34.4) stops the bearing's outer race and joins the D14 neck to the seat: without it
-    the D15 seat reached the neck's face and the hub was two solids (the printed necks strung in mid-air, 2026-11-27).
-    It clears rod 2 by 2.4 mm at every task pose; a 0.3 mm D12.6 relief keeps it off the inner race."""
-    hexk = H._hexprism(19, -39.0, -36.0)
+    (y -40 .. -25.5) without the teeth, slimmed to D14 where rod 2 sweeps past (y -35 .. -31).
+    The bearing seat runs y -40 .. -36, 1 mm outboard of the plate face (-39), so a solid 1 mm floor (y -36 .. -35,
+    D19, inside the hub's old outline) joins the seat to the D14 neck and stops the outer race; a 45 deg conical
+    relief keeps it off the inner race. Before (2026-11-28) the seat ran to -35 and the neck met it only through a
+    0.1 mm ring (D15 bore vs D15.2 shoulder): a printed hub broke there. Rod 2 leaves no room for more radius above
+    -35 (7.6 mm from the axis at the elbow limit), so the floor goes below it. The outboard face (-40) is 0.5 mm
+    inside rod 1's layer gap (-40.5); rod 1 stays 7 mm clear of it over the whole sweep. Printed standing on
+    that face nothing overhangs outside; the floor bridges 2.2 mm over the bearing bore."""
+    hexk = H._hexprism(19, -40.0, -36.0)     # the hex runs on 1 mm past the plate: the hub prints standing on it
     hub = hexk.fuse(ycyl(0, 0, -36.0, -35.0, 9.5)).fuse(ycyl(0, 0, -35.0, -25.5, 7.0))
-    hub = hub.fuse(ycyl(0, 0, -35.0, -34.4, 7.6))
-    hub = hub.cut(ycyl(0, 0, -39.1, -35.0, 7.5)).cut(ycyl(0, 0, -35.1, -34.7, 6.3)).cut(ycyl(0, 0, -43, -20, 5.3))
+    # inner-race relief as a 45 deg cone (D13.5 at the stop face -> the D10.6 bore): the outer race stops on a flat
+    # 0.75 mm ring, the rest prints without support; the inner race (D12.4) clears it by 0.5 mm
+    relief = Part.makeCone(6.76, 5.3, 1.46, V(0, -36.01, 0), V(0, 1, 0))
+    hub = hub.cut(ycyl(0, 0, -40.1, -36.0, 7.5)).cut(relief).cut(ycyl(0, 0, -43, -20, 5.3))
     return [Part_(name, hub, hub, "AL", "custom: 6061 turned hub, hex key af19, 6700 seat", "alu"),
-            P(name + "_Brg_6700", H.bearing(10, 15, 4, -39.0, 1), "CAT", "6700ZZ", "alu")]
+            P(name + "_Brg_6700", H.bearing(10, 15, 4, -40.0, 1), "CAT", "6700ZZ", "alu")]
 
 
 def v2_pin(name, x, z, tapped=False):

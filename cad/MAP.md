@@ -2,7 +2,7 @@
 
 Regenerate with `cad/tools/make_map.py` (once per variant).  Search here first: every part links to the
 file:line that builds it; parameters, interfaces and keep-outs are data files.  Active variant comes from
-`params/variant.toml` (override with GRIP and BASE_DRIVE).  Inputs hash at generation: `f5de4a3860bb1ac0`.
+`params/variant.toml` (override with GRIP and BASE_DRIVE).  Inputs hash at generation: `5850bb29abff2908`.
 
 ## Model modules (`cad/arm/`)
 
@@ -11,7 +11,7 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 | [arm/base.py](arm/base.py) | Base: GROUND body (chassis deck, towers, J1/J2 drives) and the J1/J2 output hubs (motor_hub, joint_drive_parts). Two base drives (params/variant.toml base_drive, $BASE_DRIVE): GEARED (rev B): STS3215 servo + printed m2 18T/54T spur stage on a printed drive frame per tower; the hubs carry the 54T gears. Mates: interfaces/drive_frame__tower.toml, base_hub__drive.toml, sts3215__cradle.toml; sizes from params/base_drive.toml. DIRECT (Fusion "Rev A"): a Damiao DM-J4340-2EC per tower, stator bolted to the tower's outboard face, output flange bolted to the hub flange. Mates: interfaces/dm_j4340__tower.toml, dm_j4340__output_hub.toml. | `drive_layout` :13, `drive_frame` :26, `body_ground` :54, `motor_hub` :169, `joint_drive_parts` :207, `drive_gear_parts` :213, `dm_split` :248, `dm_hub` :295, `dm_output_parts` :316 |
 | [arm/bodies.py](arm/bodies.py) | Body registry: the arm bodies plus the active gripper variant's bodies (GRIPPERS[GRIP]), and build_bodies(). | `build_bodies` :33 |
 | [arm/core.py](arm/core.py) | Shared core of the arm model: frames and global parameters (K, Y, T), jaw/pad geometry shared by every gripper, actuators (STS_R, BASE_R) and base-drive interfaces, purchased-part catalogue (CAT), materials (MAT), the Part_ record and the geometry helpers (box, ycyl, plate, at, to_z, ...). Every other arm module star-imports this one. | `u` :83, `add` :88, `ycyl` :92, `ring` :97, `box` :101, `hexhole` :106, `plate` :135, `link_pockets` :190, `fillet_z` :209, `at` :218, `to_z` :227, `P` :238, `mirror_y` :242, `csk` :251, `sts_place` :275, `sts_xz` :287, `sts_pocket` :295, `sts_case_screws` :311 |
-| [arm/forearm.py](arm/forearm.py) | Forearm: FOREARM, ROCKER, ROD2 and the level-keeping hubs. | `level_hub` :15, `v2_pin` :29, `body_rod2` :48, `body_forearm` :62, `body_rocker` :97 |
+| [arm/forearm.py](arm/forearm.py) | Forearm: FOREARM, ROCKER, ROD2 and the level-keeping hubs. | `level_hub` :15, `v2_pin` :35, `body_rod2` :54, `body_forearm` :68, `body_rocker` :103 |
 | [arm/grippers/fourbar.py](arm/grippers/fourbar.py) | Gripper variant FOURBAR (concept): gear-synchronised parallel four-bar, STS3215 direct drive, torsion-spring release. API: fourbar_bodies(), fb_placements(Hd, jaw). Parameters in FB. | `fb_theta` :21, `zc` :30, `zprism` :35, `zlink` :40, `stadium` :48, `fb_pivots` :62, `body_fb_palm` :70, `body_fb_link` :165, `body_fb_jaw` :230, `fb_placements` :378, `fourbar_bodies` :397 |
 | [arm/kinematics.py](arm/kinematics.py) | Kinematics and poses: joints, ik, placements (arm + active gripper), placed, part_mass_g, static_torques, POSES / SEQUENCES / pose_q. | `joints` :11, `ik` :21, `placements` :41, `placed` :55, `part_mass_g` :67, `static_torques` :76, `torques_from_coms` :92, `pose_q` :139 |
 | [arm/upper_arm.py](arm/upper_arm.py) | Upper arm: UPPER (J1-driven upper-arm plates), CRANK (J2-driven crank) and the parallel rods (body_rod). | `body_upper` :13, `body_crank` :49, `body_rod` :69 |
@@ -120,41 +120,41 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 | ROD_AB | Brg_MR105_Rod_AB (x2) | CAT | MR105ZZ | 2.4 | [arm/upper_arm.py:75](arm/upper_arm.py#L75) body_rod |
 | ROD1 | Rod_1_CF3 | CF | custom: 3 mm CF plate (DXF) | 17.3 | [arm/upper_arm.py:73](arm/upper_arm.py#L73) body_rod |
 | ROD1 | Brg_MR105_Rod (x2) | CAT | MR105ZZ | 2.4 | [arm/upper_arm.py:75](arm/upper_arm.py#L75) body_rod |
-| FOREARM | Forearm_L_CF3 | CF | custom: 3 mm CF plate (DXF) | 37.8 | [arm/forearm.py:71](arm/forearm.py#L71) body_forearm |
-| FOREARM | Forearm_R_CF3 | CF | custom: 3 mm CF plate (DXF) | 37.8 | [arm/forearm.py:71](arm/forearm.py#L71) body_forearm |
-| FOREARM | Elbow_Shaft_D10x101 | STEEL | custom: cut from McMaster 6112K47 D10 h6 rod, ground e-clip grooves | 61.7 | [arm/forearm.py:77](arm/forearm.py#L77) body_forearm |
-| FOREARM | FA_Standoff_D8_0 | AL | custom: 6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer) | 4.0 | [arm/forearm.py:86](arm/forearm.py#L86) body_forearm |
-| FOREARM | FA_Standoff_D8_1 | AL | custom: 6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer) | 4.0 | [arm/forearm.py:86](arm/forearm.py#L86) body_forearm |
-| FOREARM | Spacer_B | AL | custom: D9/D5.2 x 8 alu | 0.9 | [arm/forearm.py:91](arm/forearm.py#L91) body_forearm |
-| FOREARM | Brg_6700_Wrist_FA_L | CAT | 6700ZZ | 2.0 | [arm/forearm.py:72](arm/forearm.py#L72) body_forearm |
-| FOREARM | Brg_6700_Wrist_FA_R | CAT | 6700ZZ | 2.0 | [arm/forearm.py:73](arm/forearm.py#L73) body_forearm |
-| FOREARM | Elbow_Clamp_Collar_L (x2) | CAT | COLLAR10 | 50.0 | [arm/forearm.py:83](arm/forearm.py#L83) body_forearm |
-| FOREARM | Eclip_D10_elbow_L (x2) | CAT | ECLIP | 0.6 | [arm/forearm.py:84](arm/forearm.py#L84) body_forearm |
-| FOREARM | BHCS_M3x6_FA_st_0L (x4) | CAT | BHCS | 4.0 | [arm/forearm.py:88](arm/forearm.py#L88) body_forearm |
-| FOREARM | SB5x12_B | CAT | SB5 | 4.0 | [arm/forearm.py:92](arm/forearm.py#L92) body_forearm |
-| FOREARM | Nyloc_M4_B | CAT | NYLOC | 0.5 | [arm/forearm.py:93](arm/forearm.py#L93) body_forearm |
-| ROCKER | Level_Rocker_CF3 | CF | custom: 3 mm CF plate (DXF), hex af19 | 16.0 | [arm/forearm.py:106](arm/forearm.py#L106) body_rocker |
-| ROCKER | Level_Hub_Elbow | AL | custom: 6061 turned hub, hex key af19, 6700 seat | 3.1 | [arm/forearm.py:25](arm/forearm.py#L25) level_hub |
-| ROCKER | Washer_Ev2_head | SHIM | custom: 301 SS shim stock 0.5, laser cut | 0.1 | [arm/forearm.py:35](arm/forearm.py#L35) v2_pin |
-| ROCKER | Washer_PTFE_Ev2 | PTFE | custom: PTFE sheet 1.0, laser cut | 0.1 | [arm/forearm.py:37](arm/forearm.py#L37) v2_pin |
-| ROCKER | Sleeve_E_outer | AL | custom: D13/D10 sleeve | 0.7 | [arm/forearm.py:109](arm/forearm.py#L109) body_rocker |
-| ROCKER | Washer_PTFE_E | PTFE | custom: PTFE rod D13, turned thrust sleeve | 0.7 | [arm/forearm.py:111](arm/forearm.py#L111) body_rocker |
-| ROCKER | Shim_Ev1 | SHIM | custom: 301 SS shim stock 0.5, laser cut | 0.1 | [arm/forearm.py:112](arm/forearm.py#L112) body_rocker |
-| ROCKER | Level_Hub_Elbow_Brg_6700 | CAT | 6700ZZ | 2.0 | [arm/forearm.py:26](arm/forearm.py#L26) level_hub |
-| ROCKER | SB5x8_Ev2 | CAT | SB5 | 4.0 | [arm/forearm.py:43](arm/forearm.py#L43) v2_pin |
-| ROCKER | Nyloc_M4_Ev2 | CAT | NYLOC | 0.5 | [arm/forearm.py:44](arm/forearm.py#L44) v2_pin |
-| ROCKER | SB5x4_Ev1 | CAT | SB5 | 4.0 | [arm/forearm.py:114](arm/forearm.py#L114) body_rocker |
-| ROCKER | Nyloc_M4_Ev1 | CAT | NYLOC | 0.5 | [arm/forearm.py:115](arm/forearm.py#L115) body_rocker |
-| ROD2 | Rod_2_CF4 | CF | custom: 4 mm CF plate (DXF) | 33.1 | [arm/forearm.py:56](arm/forearm.py#L56) body_rod2 |
-| ROD2 | Brg_MR105_Rod (x2) | CAT | MR105ZZ | 2.4 | [arm/forearm.py:58](arm/forearm.py#L58) body_rod2 |
+| FOREARM | Forearm_L_CF3 | CF | custom: 3 mm CF plate (DXF) | 37.8 | [arm/forearm.py:77](arm/forearm.py#L77) body_forearm |
+| FOREARM | Forearm_R_CF3 | CF | custom: 3 mm CF plate (DXF) | 37.8 | [arm/forearm.py:77](arm/forearm.py#L77) body_forearm |
+| FOREARM | Elbow_Shaft_D10x101 | STEEL | custom: cut from McMaster 6112K47 D10 h6 rod, ground e-clip grooves | 61.7 | [arm/forearm.py:83](arm/forearm.py#L83) body_forearm |
+| FOREARM | FA_Standoff_D8_0 | AL | custom: 6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer) | 4.0 | [arm/forearm.py:92](arm/forearm.py#L92) body_forearm |
+| FOREARM | FA_Standoff_D8_1 | AL | custom: 6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer) | 4.0 | [arm/forearm.py:92](arm/forearm.py#L92) body_forearm |
+| FOREARM | Spacer_B | AL | custom: D9/D5.2 x 8 alu | 0.9 | [arm/forearm.py:97](arm/forearm.py#L97) body_forearm |
+| FOREARM | Brg_6700_Wrist_FA_L | CAT | 6700ZZ | 2.0 | [arm/forearm.py:78](arm/forearm.py#L78) body_forearm |
+| FOREARM | Brg_6700_Wrist_FA_R | CAT | 6700ZZ | 2.0 | [arm/forearm.py:79](arm/forearm.py#L79) body_forearm |
+| FOREARM | Elbow_Clamp_Collar_L (x2) | CAT | COLLAR10 | 50.0 | [arm/forearm.py:89](arm/forearm.py#L89) body_forearm |
+| FOREARM | Eclip_D10_elbow_L (x2) | CAT | ECLIP | 0.6 | [arm/forearm.py:90](arm/forearm.py#L90) body_forearm |
+| FOREARM | BHCS_M3x6_FA_st_0L (x4) | CAT | BHCS | 4.0 | [arm/forearm.py:94](arm/forearm.py#L94) body_forearm |
+| FOREARM | SB5x12_B | CAT | SB5 | 4.0 | [arm/forearm.py:98](arm/forearm.py#L98) body_forearm |
+| FOREARM | Nyloc_M4_B | CAT | NYLOC | 0.5 | [arm/forearm.py:99](arm/forearm.py#L99) body_forearm |
+| ROCKER | Level_Rocker_CF3 | CF | custom: 3 mm CF plate (DXF), hex af19 | 16.0 | [arm/forearm.py:112](arm/forearm.py#L112) body_rocker |
+| ROCKER | Level_Hub_Elbow | AL | custom: 6061 turned hub, hex key af19, 6700 seat | 3.6 | [arm/forearm.py:31](arm/forearm.py#L31) level_hub |
+| ROCKER | Washer_Ev2_head | SHIM | custom: 301 SS shim stock 0.5, laser cut | 0.1 | [arm/forearm.py:41](arm/forearm.py#L41) v2_pin |
+| ROCKER | Washer_PTFE_Ev2 | PTFE | custom: PTFE sheet 1.0, laser cut | 0.1 | [arm/forearm.py:43](arm/forearm.py#L43) v2_pin |
+| ROCKER | Sleeve_E_outer | AL | custom: D13/D10 sleeve | 0.7 | [arm/forearm.py:115](arm/forearm.py#L115) body_rocker |
+| ROCKER | Washer_PTFE_E | PTFE | custom: PTFE rod D13, turned thrust sleeve | 0.7 | [arm/forearm.py:117](arm/forearm.py#L117) body_rocker |
+| ROCKER | Shim_Ev1 | SHIM | custom: 301 SS shim stock 0.5, laser cut | 0.1 | [arm/forearm.py:118](arm/forearm.py#L118) body_rocker |
+| ROCKER | Level_Hub_Elbow_Brg_6700 | CAT | 6700ZZ | 2.0 | [arm/forearm.py:32](arm/forearm.py#L32) level_hub |
+| ROCKER | SB5x8_Ev2 | CAT | SB5 | 4.0 | [arm/forearm.py:49](arm/forearm.py#L49) v2_pin |
+| ROCKER | Nyloc_M4_Ev2 | CAT | NYLOC | 0.5 | [arm/forearm.py:50](arm/forearm.py#L50) v2_pin |
+| ROCKER | SB5x4_Ev1 | CAT | SB5 | 4.0 | [arm/forearm.py:120](arm/forearm.py#L120) body_rocker |
+| ROCKER | Nyloc_M4_Ev1 | CAT | NYLOC | 0.5 | [arm/forearm.py:121](arm/forearm.py#L121) body_rocker |
+| ROD2 | Rod_2_CF4 | CF | custom: 4 mm CF plate (DXF) | 33.1 | [arm/forearm.py:62](arm/forearm.py#L62) body_rod2 |
+| ROD2 | Brg_MR105_Rod (x2) | CAT | MR105ZZ | 2.4 | [arm/forearm.py:64](arm/forearm.py#L64) body_rod2 |
 | LEVEL | Wrist_Level_Member_CF3 | CF | custom: 3 mm CF plate (DXF), hex af19 | 13.3 | [arm/wrist.py:55](arm/wrist.py#L55) body_level |
-| LEVEL | Level_Hub_Wrist | AL | custom: 6061 turned hub, hex key af19, 6700 seat | 3.1 | [arm/forearm.py:25](arm/forearm.py#L25) level_hub |
-| LEVEL | Washer_Dv2_head | SHIM | custom: 301 SS shim stock 0.5, laser cut | 0.1 | [arm/forearm.py:35](arm/forearm.py#L35) v2_pin |
-| LEVEL | Washer_PTFE_Dv2 | PTFE | custom: PTFE sheet 1.0, laser cut | 0.1 | [arm/forearm.py:37](arm/forearm.py#L37) v2_pin |
+| LEVEL | Level_Hub_Wrist | AL | custom: 6061 turned hub, hex key af19, 6700 seat | 3.6 | [arm/forearm.py:31](arm/forearm.py#L31) level_hub |
+| LEVEL | Washer_Dv2_head | SHIM | custom: 301 SS shim stock 0.5, laser cut | 0.1 | [arm/forearm.py:41](arm/forearm.py#L41) v2_pin |
+| LEVEL | Washer_PTFE_Dv2 | PTFE | custom: PTFE sheet 1.0, laser cut | 0.1 | [arm/forearm.py:43](arm/forearm.py#L43) v2_pin |
 | LEVEL | Wrist_Servo_Cradle | PRINT | custom: PETG-CF print, 4x M3 heat-set inserts | 17.5 | [arm/wrist.py:62](arm/wrist.py#L62) body_level |
-| LEVEL | Level_Hub_Wrist_Brg_6700 | CAT | 6700ZZ | 2.0 | [arm/forearm.py:26](arm/forearm.py#L26) level_hub |
-| LEVEL | SB5x8_Dv2 | CAT | SB5 | 4.0 | [arm/forearm.py:43](arm/forearm.py#L43) v2_pin |
-| LEVEL | Nyloc_M4_Dv2 | CAT | NYLOC | 0.5 | [arm/forearm.py:44](arm/forearm.py#L44) v2_pin |
+| LEVEL | Level_Hub_Wrist_Brg_6700 | CAT | 6700ZZ | 2.0 | [arm/forearm.py:32](arm/forearm.py#L32) level_hub |
+| LEVEL | SB5x8_Dv2 | CAT | SB5 | 4.0 | [arm/forearm.py:49](arm/forearm.py#L49) v2_pin |
+| LEVEL | Nyloc_M4_Dv2 | CAT | NYLOC | 0.5 | [arm/forearm.py:50](arm/forearm.py#L50) v2_pin |
 | LEVEL | J3_Wrist_Servo_STS3215 | CAT | STS3215 | 60.0 | [arm/wrist.py:59](arm/wrist.py#L59) body_level |
 | LEVEL | PAN_M2x12_J (x4) | CAT | PAN-M2x12 | 1.2 | [arm/core.py:320](arm/core.py#L320) sts_case_screws |
 | LEVEL | Insert_M3_j3cradle (x4) | CAT | INSERT | 1.2 | [arm/wrist.py:67](arm/wrist.py#L67) body_level |

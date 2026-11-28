@@ -858,11 +858,11 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1347.5,
+  "arm_g": 1348.5,
   "past_wrist_g": 564.3,
   "head_g": 353.0,
   "worst_static_Nm": {
-   "J1": 3.39,
+   "J1": 3.4,
    "J2": 2.91,
    "J3": 0.88,
    "J4": 0.04
@@ -889,7 +889,7 @@
     "payload_g": 0.0,
     "tau": [
      -1.46,
-     2.02,
+     2.03,
      0.43,
      0.03
     ]
@@ -908,7 +908,7 @@
     "pose": "DONUT_LIFT",
     "payload_g": 300.0,
     "tau": [
-     -1.77,
+     -1.78,
      2.77,
      0.88,
      0.03
@@ -918,7 +918,7 @@
     "pose": "DONUT_LIFT_ROLL+",
     "payload_g": 300.0,
     "tau": [
-     -1.77,
+     -1.78,
      2.77,
      0.88,
      0.04
@@ -928,7 +928,7 @@
     "pose": "DONUT_LIFT_ROLL-",
     "payload_g": 300.0,
     "tau": [
-     -1.77,
+     -1.78,
      2.77,
      0.88,
      0.02
@@ -938,7 +938,7 @@
     "pose": "DONUT_PLACE",
     "payload_g": 300.0,
     "tau": [
-     3.39,
+     3.4,
      0.45,
      0.88,
      0.03
@@ -1044,34 +1044,42 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [],
+  "parts": [
+   "LEVEL/Level_Hub_Wrist",
+   "LEVEL/Level_Hub_Wrist_Brg_6700",
+   "ROCKER/Level_Hub_Elbow",
+   "ROCKER/Level_Hub_Elbow_Brg_6700"
+  ],
   "fails": []
  },
- "changed_step": [],
+ "changed_step": [
+  "Level_Hub_Elbow",
+  "Level_Hub_Wrist"
+ ],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 0.9
+   "s": 1.0
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "16 sides",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 5.1
+   "s": 6.0
   },
   {
    "check": "mass/torque",
    "ok": true,
-   "note": "past wrist 564 g (head 353 g); worst static J1 3.39 J2 2.91 J3 0.88 N*m",
-   "s": 1.6
+   "note": "past wrist 564 g (head 353 g); worst static J1 3.40 J2 2.91 J3 0.88 N*m",
+   "s": 1.8
   },
   {
    "check": "catalogue",
@@ -1089,32 +1097,32 @@
    "check": "seating",
    "ok": true,
    "note": "127 fasteners, 0 FAIL",
-   "s": 3.1
+   "s": 3.5
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 55 kept",
-   "s": 1.7
+   "s": 1.8
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "MATCH",
-   "s": 37.8
+   "note": "CHANGED (43 differences; re-record if intended)",
+   "s": 43.9
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "no changed parts",
-   "s": 0.0
+   "note": "4 changed parts (2 made): 2 holes, 0 tapped holes; 0 FAIL",
+   "s": 1.5
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "0 changed printed parts -> out/fourbar_direct/changed_step (verify skill: build123d analyze_printability)",
+   "note": "2 changed printed parts -> out/fourbar_direct/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 77.2
+ "elapsed_s": 92.0
 }
