@@ -79,17 +79,44 @@ def run_jaw(mode=MODE):
     actual = [v*10 for pt in (bounds.minPoint,bounds.maxPoint) for v in pt.asArray()]
     expected = [117.732,1.292,-26,177,38.880,33] if side=="L" else [117.732,-38.880,-26,177,-1.292,33]
     volume = body.volume*1000
-    report = dict(side=side, volume_mm3=volume, bounds_mm=actual,
-                  features=["Print blades cut","Outer ear teardrop"])
-    if mode == "list":
+    extrudes = root.features.extrudeFeatures
+    relief_names = ("Print blades cut", "Print blades cut (upper band)",
+                    "Outer ear teardrop", "Outer ear teardrop (upper band)")
+    corner_names = ("Pocket corner wall", "Outer ear fill", "Outer ear fill (upper band)")
+    have_reliefs = [bool(extrudes.itemByName(name)) for name in relief_names]
+    have_corners = [bool(extrudes.itemByName(name)) for name in corner_names]
+    if any(have_reliefs) != all(have_reliefs) or any(have_corners) != all(have_corners):
+        raise ValueError("Incomplete set of jaw print features")
+    pending = ([] if all(have_reliefs) else list(relief_names)) + ([] if all(have_corners) else list(corner_names))
+    report = dict(side=side, volume_mm3=volume, bounds_mm=actual, pending=pending)
+    if mode == "list" or not pending:
         return report
-    if (abs(volume-40989.6)>1 or max(abs(a-b) for a,b in zip(actual,expected))>.01
-            or root.features.extrudeFeatures.itemByName("Print blades cut")):
-        raise ValueError("Stock mismatch or relief already applied")
+    expected_stock = 40786.05 if all(have_reliefs) else 40989.6
+    if abs(volume-expected_stock)>1 or max(abs(a-b) for a,b in zip(actual,expected))>.01:
+        raise ValueError("Unexpected jaw stock")
     if model.timeline.markerPosition != model.timeline.count:
         raise ValueError("Move the timeline to the end first")
 
     sign = 1 if side=="L" else -1
+    if not all(have_reliefs):
+        add_reliefs(model, root, sign)
+    for name, x0, x1, y0, y1, limits in [
+        ("Pocket corner wall", "front_x - 0.8 mm", "front_x", "16 mm", "19.5 mm",
+         [("FB_ZFB_2_Ref", "FB_ZFT_1_Ref")]),
+        ("Outer ear fill", "drive_x", "rear_x", "idler_y + 2.5 mm", "top_edge",
+         [("FB_ZLUG_1_Ref","FB_ZLUG_2_Ref"), ("FB_ZG_1_Ref","FB_ZG_2_Ref")]),
+    ]:
+        rectangle = profile(model, name, [(x0,y0),(x1,y0),(x1,y1),(x0,y1)], None,None,None,sign)
+        bands(root,rectangle,name,F.FeatureOperations.JoinFeatureOperation,limits)
+    model.computeAll()
+    report["finished_volume_mm3"] = root.bRepBodies.item(0).volume*1000
+    report["issues"] = [t.name for t in model.timeline if t.healthState != F.FeatureHealthStates.HealthyFeatureHealthState]
+    if root.bRepBodies.count!=1 or abs(report["finished_volume_mm3"]-40830.20)>1 or report["issues"]:
+        raise RuntimeError(str(report))
+    return report
+
+
+def add_reliefs(model, root, sign):
     # Lengths inside square roots are normalized to mm for Fusion's unit evaluator.
     def chord(r, dx):
         return "1 mm * sqrt((("+r+")/1 mm)^2 - (("+dx+")/1 mm)^2)"
@@ -113,12 +140,6 @@ def run_jaw(mode=MODE):
                    "ear_radius",sign)
     bands(root,tear,"Outer ear teardrop",F.FeatureOperations.JoinFeatureOperation,
           [("FB_ZLUG_1_Ref","FB_ZLUG_2_Ref"),("FB_ZG_1_Ref","FB_ZG_2_Ref")])
-    model.computeAll()
-    report["finished_volume_mm3"] = root.bRepBodies.item(0).volume*1000
-    report["issues"] = [t.name for t in model.timeline if t.healthState != F.FeatureHealthStates.HealthyFeatureHealthState]
-    if root.bRepBodies.count!=1 or abs(report["finished_volume_mm3"]-40786.05)>1 or report["issues"]:
-        raise RuntimeError(str(report))
-    return report
 
 
 def run(context):

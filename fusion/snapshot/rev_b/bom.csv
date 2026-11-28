@@ -37,8 +37,8 @@ component,qty,material,mass_g,source_id,source_version
 "INSERT",18,"INSERT (catalogue mass)",0.300,urn:adsk.wipprod:dm.lineage:Gb7W_OS_Q7Oim2wk-y7I9Q,3
 "J1_Output_Hub",1,"Aluminum 6061",33.607,urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ,2
 "J2_Output_Hub_Journal",1,"Aluminum 6061",37.049,urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ,2
-"Jaw_Block_L",1,"PETG-CF print (effective)",30.590,urn:adsk.wipprod:dm.lineage:9jxUozqyT_qs53a9IWErsw,3
-"Jaw_Block_R",1,"PETG-CF print (effective)",30.590,urn:adsk.wipprod:dm.lineage:-FqalFr9QmueYJfkrbNhSw,3
+"Jaw_Block_L",1,"PETG-CF print (effective)",30.623,urn:adsk.wipprod:dm.lineage:9jxUozqyT_qs53a9IWErsw,4
+"Jaw_Block_R",1,"PETG-CF print (effective)",30.623,urn:adsk.wipprod:dm.lineage:-FqalFr9QmueYJfkrbNhSw,4
 "LUOSI-2-25_1_2",20,"STS3215 (catalogue mass)",0.273,None,None
 "Level_Hub_Elbow",1,"Aluminum 6061",3.089,urn:adsk.wipprod:dm.lineage:mMtJLDI9Qe6XiD81bNAb0w,3
 "Level_Hub_Wrist",1,"Aluminum 6061",3.089,urn:adsk.wipprod:dm.lineage:8vqzuBwmS-WNCpyvmqGSvA,3

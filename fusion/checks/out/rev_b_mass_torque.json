@@ -3,8 +3,8 @@
  "snapshot": {
   "document": "ARC Arm Rev B",
   "document_id": "urn:adsk.wipprod:dm.lineage:cGWSAxvSQQaYddhXmTl3HA",
-  "document_version": 28,
-  "exported": "2026-11-28T11:44:42",
+  "document_version": 29,
+  "exported": "2026-11-28T12:18:56",
   "joints": 23,
   "motion_links": 0,
   "occurrences": 380,
@@ -63,14 +63,14 @@
    "com_offset_mm": 1.31
   },
   {
-   "body": "JAW_R",
+   "body": "JAW_L",
    "fusion_g": 71.5,
    "code_g": 75.2,
    "diff_pct": -4.9,
    "com_offset_mm": 3.19
   },
   {
-   "body": "JAW_L",
+   "body": "JAW_R",
    "fusion_g": 71.5,
    "code_g": 75.2,
    "diff_pct": -4.9,
@@ -119,14 +119,14 @@
    "com_offset_mm": 0.89
   },
   {
-   "body": "LK_LI",
+   "body": "LK_RI",
    "fusion_g": 7.3,
    "code_g": 7.3,
    "diff_pct": 0.0,
    "com_offset_mm": 0.0
   },
   {
-   "body": "LK_RI",
+   "body": "LK_LI",
    "fusion_g": 7.3,
    "code_g": 7.3,
    "diff_pct": 0.0,
@@ -137,21 +137,21 @@
   {
    "pose": "STOW",
    "fusion": [
-    -3.06,
+    -3.061,
     2.326,
     0.418
    ],
    "code": [
     -3.172,
     2.437,
-    0.435
+    0.436
    ]
   },
   {
    "pose": "DONUT_APPROACH",
    "fusion": [
     -1.41,
-    1.931,
+    1.932,
     0.409
    ],
    "code": [
@@ -280,8 +280,8 @@
   {
    "pose": "PIPE_LIFT",
    "fusion": [
-    -1.775,
-    1.581,
+    -1.776,
+    1.582,
     0.413
    ],
    "code": [

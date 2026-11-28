@@ -25,6 +25,9 @@ Checks, in fail-fast order of usefulness:
                    (tools/check_holes.py) and the thread-engagement check (tools/check_engagement.py, holes in
                    a changed part or under a changed screw), so those defects surface before the full run
                    (TI-005).  It writes no holes/engagement evidence: that stays with the full checks.
+ 11. print-step  - informational: the changed printed parts as STEP in cad/out/<variant>/changed_step/ for the
+                   build123d MCP's analyze_printability (thin walls with locations, sliver faces, overhangs);
+                   the verify skill runs it before a commit (no tooling of our own: the MCP server owns the check)
 -> cad/out/<variant>/quick.json, a manifest entry, one summary line per check, and the FRESH/STALE status of
    every recorded check (full interference, holes, engagement ...) against the current design inputs.
 """
@@ -268,6 +271,21 @@ def main():
             print("  HOLES %s" % r)
         data["holes_changed"] = dict(parts=sorted("/".join(k) for k in changed), fails=rows)
         summary.append(("holes/eng", ok, note, time.time() - t))
+        # changed printed parts as STEP for the build123d MCP's analyze_printability (thin walls, slivers,
+        # overhangs), which the verify skill runs before a commit: no sliver reaches the slicer again (2026-11-28)
+        sd = os.path.join(CAD, "out", VARIANT, "changed_step")
+        os.makedirs(sd, exist_ok=True)
+        for f in os.listdir(sd):
+            os.remove(os.path.join(sd, f))
+        steps = []
+        for bn, ps in bodies.items():
+            for p in ps:
+                if (bn, p.name) in changed and p.kind not in ("CAT", "RUBBER") and p.name not in steps:
+                    p.vis.exportStep(os.path.join(sd, p.name + ".step"))
+                    steps.append(p.name)
+        data["changed_step"] = steps
+        summary.append(("print-step", None, "%d changed printed parts -> out/%s/changed_step (verify skill: "
+                        "build123d analyze_printability)" % (len(steps), VARIANT), 0.0))
     else:
         summary.append(("fingerprint", None, "no baseline", time.time() - t))
     out = os.path.join(CAD, "out", VARIANT)

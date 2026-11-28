@@ -858,9 +858,9 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1347.4,
-  "past_wrist_g": 564.2,
-  "head_g": 352.9,
+  "arm_g": 1347.5,
+  "past_wrist_g": 564.3,
+  "head_g": 353.0,
   "worst_static_Nm": {
    "J1": 3.39,
    "J2": 2.91,
@@ -1044,36 +1044,34 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [
-   "JAW_L/Jaw_Block_L",
-   "JAW_R/Jaw_Block_R"
-  ],
+  "parts": [],
   "fails": []
  },
+ "changed_step": [],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.1
+   "s": 0.9
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "16 sides",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 9.5
+   "s": 5.1
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 564 g (head 353 g); worst static J1 3.39 J2 2.91 J3 0.88 N*m",
-   "s": 2.8
+   "s": 1.6
   },
   {
    "check": "catalogue",
@@ -1085,32 +1083,38 @@
    "check": "level-keep",
    "ok": true,
    "note": "closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits",
-   "s": 0.3
+   "s": 0.2
   },
   {
    "check": "seating",
    "ok": true,
    "note": "127 fasteners, 0 FAIL",
-   "s": 5.7
+   "s": 3.1
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 55 kept",
-   "s": 2.9
+   "s": 1.7
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "CHANGED (31 differences; re-record if intended)",
-   "s": 67.1
+   "note": "MATCH",
+   "s": 37.8
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "2 changed parts (2 made): 14 holes, 0 tapped holes; 0 FAIL",
-   "s": 4.4
+   "note": "no changed parts",
+   "s": 0.0
+  },
+  {
+   "check": "print-step",
+   "ok": null,
+   "note": "0 changed printed parts -> out/fourbar_direct/changed_step (verify skill: build123d analyze_printability)",
+   "s": 0.0
   }
  ],
- "elapsed_s": 133.9
+ "elapsed_s": 77.2
 }

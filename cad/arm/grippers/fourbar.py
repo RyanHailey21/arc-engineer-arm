@@ -254,10 +254,6 @@ def body_fb_jaw(s):
         (within 0.6 mm of the ear, in z layers no link uses). The front-outer flank stays at 38 deg from the bed, above
         the slicers' 30 deg support threshold, so the block keeps the finger's outline."""
         f = zprism(poly, z0, z1).fuse(stadium(cd, ci, r_ear, z0, z1))
-        if block:
-            q = math.sqrt(0.5) * r_ear
-            t0 = (ci[0] - q, ci[1] + q)                                   # tangent point at 135 deg
-            f = f.fuse(zprism([ci, t0, (t0[0] + (top_y - t0[1]), top_y), (ci[0], top_y)], z0, z1))
         ax, ay = poly[0]
         dx, dy = ax - cd[0], ay - cd[1]
         d = math.hypot(dx, dy)
@@ -269,7 +265,14 @@ def body_fb_jaw(s):
         f = f.removeSplitter()
         f = f.cut(Part.makeCylinder(PAD_R + 2.0, 200, V(XT, o - PAD_R, z0 - 100)))        # object space (R52)
         f = f.cut(_vprism(XT, o + NOTCH + 2.0 * math.sqrt(2), z0 - 1, z1 + 1))
-        return fillet_z(f.removeSplitter(), 1.5)
+        f = fillet_z(f.removeSplitter(), 1.5)
+        if block:   # after the R1.5 pass (which leaves this outline sharp, like the printed finger and Fusion)
+            q = math.sqrt(0.5) * r_ear
+            t0 = (ci[0] - q, ci[1] + q)                                   # tangent point at 135 deg
+            # to the finger's rear corner (XT - 26): the ear's arc otherwise dips 0.14 mm under the flat outer face there
+            f = f.fuse(zprism([ci, t0, (t0[0] + (top_y - t0[1]), top_y), (XT - 26, top_y), (XT - 26, ci[1])], z0, z1))
+            f = f.removeSplitter()
+        return f
 
     def rounded_cutter(x0, x1, z0, z1, edges_at, r=1.5):
         """Box cutter whose edges along y at the given (x, z) corners are rounded ((x, z) uses r, (x, z, r_) its
@@ -295,6 +298,9 @@ def body_fb_jaw(s):
     zb0, zb1 = FB["ZFB"][1], g1
     blk = outline(zb0, zb1, block=True)
     pz = _pad_zone(o, zb0 - 1, FB["ZPAD"][1], FB["WALL_GAP"]).cut(zc(cd[0], cd[1], zb0 - 2, zb1 + 2, r_ear))
+    # the pocket's front corner (R67 arc x wedge edge) reaches x 177.03, 0.03 past the front face: a zero-thickness
+    # knife edge. Stop the pocket 0.8 mm (two perimeters) inside the face; the pad's own corner (x 175.7) clears it by 0.5
+    pz = pz.cut(box(XT + 26 - 0.8, -200, zb0 - 2, 300, 200, zb1 + 2))
     blk = blk.cut(pz)
     xs = cd[0] + 5.6
     ft1 = FB["ZFT"][1]

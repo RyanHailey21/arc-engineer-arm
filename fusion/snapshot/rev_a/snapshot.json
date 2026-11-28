@@ -19580,15 +19580,15 @@
    ],
    "body_group": "ARC Four-Bar Gripper:1",
    "com_mm": [
-    15.528,
-    34.8772,
-    393.5922
+    15.5588,
+    34.8682,
+    393.5874
    ],
    "component": "Jaw_Block_L",
-   "mass_g": 30.59,
+   "mass_g": 30.623,
    "path": "ARC Four-Bar Gripper:1+JAW_L:1+Jaw_Block_L:1",
    "source_id": "urn:adsk.wipprod:dm.lineage:9jxUozqyT_qs53a9IWErsw",
-   "source_version": 3,
+   "source_version": 4,
    "transform": [
     1.0,
     0.0,
@@ -19608,7 +19608,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 40786.049
+   "volume_mm3": 40830.201
   },
   {
    "bbox": [
@@ -19670,12 +19670,12 @@
    "bodies": [],
    "body_group": "ARC Four-Bar Gripper:1",
    "com_mm": [
-    15.2628,
-    30.0727,
-    388.4421
+    15.2761,
+    30.0711,
+    388.4425
    ],
    "component": "JAW_L",
-   "mass_g": 71.508,
+   "mass_g": 71.541,
    "path": "ARC Four-Bar Gripper:1+JAW_L:1",
    "source_id": null,
    "source_version": null,
@@ -19698,7 +19698,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 70443.118
+   "volume_mm3": 70487.27
   },
   {
    "bbox": [
@@ -20582,15 +20582,15 @@
    ],
    "body_group": "ARC Four-Bar Gripper:1",
    "com_mm": [
-    15.528,
-    -34.8772,
-    393.5922
+    15.5588,
+    -34.8682,
+    393.5874
    ],
    "component": "Jaw_Block_R",
-   "mass_g": 30.59,
+   "mass_g": 30.623,
    "path": "ARC Four-Bar Gripper:1+JAW_R:1+Jaw_Block_R:1",
    "source_id": "urn:adsk.wipprod:dm.lineage:-FqalFr9QmueYJfkrbNhSw",
-   "source_version": 3,
+   "source_version": 4,
    "transform": [
     1.0,
     0.0,
@@ -20610,7 +20610,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 40786.034
+   "volume_mm3": 40830.186
   },
   {
    "bbox": [
@@ -20672,12 +20672,12 @@
    "bodies": [],
    "body_group": "ARC Four-Bar Gripper:1",
    "com_mm": [
-    15.2628,
-    -30.0726,
-    388.4421
+    15.2762,
+    -30.071,
+    388.4425
    ],
    "component": "JAW_R",
-   "mass_g": 71.508,
+   "mass_g": 71.541,
    "path": "ARC Four-Bar Gripper:1+JAW_R:1",
    "source_id": null,
    "source_version": null,
@@ -20700,7 +20700,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 70443.103
+   "volume_mm3": 70487.255
   },
   {
    "bbox": [
@@ -21794,15 +21794,15 @@
    "bodies": [],
    "body_group": "ARC Four-Bar Gripper:1",
    "com_mm": [
-    -23.8219,
-    11.3578,
-    395.1338
+    -23.8085,
+    11.3556,
+    395.1327
    ],
    "component": "ARC Four-Bar Gripper",
-   "mass_g": 336.594,
+   "mass_g": 336.66,
    "path": "ARC Four-Bar Gripper:1",
    "source_id": "urn:adsk.wipprod:dm.lineage:tMIPrFzzQv6FUw6DusQ6Lw",
-   "source_version": 5,
+   "source_version": 6,
    "transform": [
     1.0,
     0.0,
@@ -21822,19 +21822,19 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 283589.588
+   "volume_mm3": 283677.892
   }
  ],
  "summary": {
   "document": "ARC Arm Rev A",
   "document_id": "urn:adsk.wipprod:dm.lineage:tGjaaP6BR9alz_2ZsIQF-g",
-  "document_version": 29,
-  "exported": "2026-11-28T11:45:38",
+  "document_version": 30,
+  "exported": "2026-11-28T12:19:49",
   "joints": 21,
   "motion_links": 0,
   "occurrences": 444,
   "parts": 124,
   "revision": "rev_a",
-  "total_mass_g": 2166.1
+  "total_mass_g": 2166.2
  }
 }
