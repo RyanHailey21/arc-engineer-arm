@@ -24,6 +24,7 @@ Start with `cad/MAP.md` (generated): every module, parameter file, interface, ke
 ## Guard rails
 - The released package (rev B since 2026-11-19) in `cad/fab/`, `cad/fea/out/` and `cad/render/out/` changes only on request; a hook asks before hand edits there. Its generators (`cad/export_fab.py`, `cad/fea/run_fea.py`, `cad/render/export_render.py`) refuse non-release variants; a non-release STEP/BOM comes from `cad/tools/export_variant.py`.
 - Documentation is one PDF, `cad/docs/ARC_S2_Engineer_Arm.pdf`, rebuilt from the check results by `python -I cad/docs/paper/make_paper.py` (MiKTeX). Wording goes in `cad/docs/paper/paper.tex`; `numbers.tex` is generated. No drawings, and no parallel docs: README.md only points to the PDF, `fusion/README.md` and `sim/README.md`. Deliverables live in this GitHub repo (not OneDrive).
+- Always commit finished work after its checks (the post-commit hook pushes). A Stop hook (`cad/tools/hooks/commit_reminder.py`) blocks a turn's first stop while the tree is dirty.
 - In a running FreeCAD GUI, call `arm.reload_all()` to pick up edits. Don't drive the GUI from `execute_code_async`.
 - Run long jobs (full interference, FEA, renders) in the background.
 
