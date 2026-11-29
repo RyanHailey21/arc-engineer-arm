@@ -28,10 +28,10 @@
    "build/steps.json",
    "docs/paper/build/steps.tex"
   ],
-  "inputs_hash": "e92f69d5ec07c3ba",
+  "inputs_hash": "3fddfac32ade1e43",
   "note": "16 steps; 0 problems",
   "status": "PASS",
-  "time": "2026-11-29T13:17:46"
+  "time": "2026-11-29T14:28:12"
  },
  "engagement": {
   "evidence": "engagement.evidence.json",
@@ -49,10 +49,10 @@
   "files": [
    "print/print_list.csv"
   ],
-  "inputs_hash": "e92f69d5ec07c3ba",
-  "note": "86 STL (79 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1155 cm3; failed: none",
+  "inputs_hash": "3fddfac32ade1e43",
+  "note": "86 STL (79 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1156 cm3; failed: none",
   "status": "PASS",
-  "time": "2026-11-29T13:16:09"
+  "time": "2026-11-29T14:26:19"
  },
  "fea_fourbar": {
   "evidence": "fea_fourbar.evidence.json",
@@ -123,10 +123,10 @@
   "files": [
    "quick.json"
   ],
-  "inputs_hash": "e92f69d5ec07c3ba",
-  "note": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 544 g (head 352 g); worst static J1 3.35 J2 2.84 J3 0.86 N*m; catalogue 26 keys, 197 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 117 fasteners, 0 FAIL; bloat 0 findings (none), 82 kept; fingerprint CHANGED (82 differences; re-record if intended); holes/eng 12 changed parts (4 made): 28 holes, 0 tapped holes; 0 FAIL; print-step 4 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+  "inputs_hash": "3fddfac32ade1e43",
+  "note": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 544 g (head 352 g); worst static J1 3.35 J2 2.84 J3 0.86 N*m; catalogue 26 keys, 197 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 117 fasteners, 0 FAIL; bloat 0 findings (none), 82 kept; fingerprint MATCH; holes/eng no changed parts; print-step 0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
   "status": "PASS",
-  "time": "2026-11-29T13:03:01"
+  "time": "2026-11-29T14:40:30"
  },
  "seated": {
   "evidence": "seated.evidence.json",

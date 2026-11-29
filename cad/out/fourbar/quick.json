@@ -553,7 +553,7 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1249.2,
+  "arm_g": 1254.5,
   "past_wrist_g": 544.4,
   "head_g": 351.6,
   "worst_static_Nm": {
@@ -737,28 +737,10 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [
-   "JAW_L/BHCS_M3x6_wall_L3",
-   "JAW_L/BHCS_M3x6_wall_L4",
-   "JAW_L/Finger_L_bot_CF3",
-   "JAW_L/Insert_M3_wall_L3",
-   "JAW_L/Insert_M3_wall_L4",
-   "JAW_L/Jaw_Block_L",
-   "JAW_R/BHCS_M3x6_wall_R3",
-   "JAW_R/BHCS_M3x6_wall_R4",
-   "JAW_R/Finger_R_bot_CF3",
-   "JAW_R/Insert_M3_wall_R3",
-   "JAW_R/Insert_M3_wall_R4",
-   "JAW_R/Jaw_Block_R"
-  ],
+  "parts": [],
   "fails": []
  },
- "changed_step": [
-  "Jaw_Block_L",
-  "Finger_L_bot_CF3",
-  "Jaw_Block_R",
-  "Finger_R_bot_CF3"
- ],
+ "changed_step": [],
  "summary": [
   {
    "check": "envelopes",
@@ -776,7 +758,7 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 13.6
+   "s": 13.7
   },
   {
    "check": "mass/torque",
@@ -800,32 +782,32 @@
    "check": "seating",
    "ok": true,
    "note": "117 fasteners, 0 FAIL",
-   "s": 7.6
+   "s": 7.4
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 82 kept",
-   "s": 3.8
+   "s": 4.0
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "CHANGED (82 differences; re-record if intended)",
-   "s": 64.4
+   "note": "MATCH",
+   "s": 62.8
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "12 changed parts (4 made): 28 holes, 0 tapped holes; 0 FAIL",
-   "s": 7.3
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "4 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+   "note": "0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 180.3
+ "elapsed_s": 177.3
 }

@@ -31,4 +31,7 @@ briefs and reports).
    window does not work when the laptop lid is closed; to steer it, write a new brief and restart it.
 5. Check its work yourself: re-snapshot and run the checks (the `fusion-change` skill, steps 3 to 7). A report
    is a claim, not evidence.
-6. When it is done, close its window (step 2), so Codex sessions do not pile up.
+6. The window closes by itself: `run_codex_visible.ps1` starts a hidden `close_when_done.ps1` that waits for the
+   report file named in the brief to end with the brief's last `... DONE` marker (e.g. `FUSION DONE`), then ends
+   the window 30 s later. So every brief names its report by absolute path and ends with a `<WORD> DONE` line.
+   If a window is still open after its report is done, close it with step 2.

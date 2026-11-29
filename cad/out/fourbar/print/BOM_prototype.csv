@@ -20,13 +20,13 @@ printed,Spacer_G1,1,GROUND,PETG (or PLA),Spacer_G1.stl,D9/D5.2 x 6 alu,printed i
 printed,Upper_Arm_L_CF3,1,UPPER,PETG (or PLA); print flat,Upper_Arm_L_CF3_A.stl + Upper_Arm_L_CF3_B.stl,3 mm CF plate (DXF),printed in place of the production part
 printed,Upper_Arm_R_CF3,1,UPPER,PETG (or PLA); print flat,Upper_Arm_R_CF3_A.stl + Upper_Arm_R_CF3_B.stl,3 mm CF plate (DXF),printed in place of the production part
 printed,J1_Output_Hub,1,UPPER,PETG (or PLA),J1_Output_Hub.stl,6061 turned + milled hex,printed in place of the production part
-printed,Drive_Gear_m2_54T_J1,1,UPPER,PETG (or PLA),Drive_Gear_m2_54T_J1.stl,"PA12 / PETG-CF print, m2 54T, 19 AF hex bore",
+printed,Drive_Gear_m2_54T_J1,1,UPPER,PETG (or PLA),Drive_Gear_m2_54T_J1.stl,"PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
 printed,Spacer_6804_J1,1,UPPER,PETG (or PLA),Spacer_6804_J1.stl,6061 inner-race retainer,printed in place of the production part
 printed,UA_Standoff_D8_0,1,UPPER,PETG (or PLA),UA_Standoff_D8_0.stl,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",printed in place of the production part
 printed,UA_Standoff_D8_1,1,UPPER,PETG (or PLA),UA_Standoff_D8_1.stl,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",printed in place of the production part
 printed,Crank_CF3,1,CRANK,PETG (or PLA); print flat,Crank_CF3.stl,"3 mm CF plate (DXF), D-bore on journal flat",printed in place of the production part
 printed,J2_Output_Hub_Journal,1,CRANK,PETG (or PLA),J2_Output_Hub_Journal.stl,6061 turned + milled hex,printed in place of the production part
-printed,Drive_Gear_m2_54T_J2,1,CRANK,PETG (or PLA),Drive_Gear_m2_54T_J2.stl,"PA12 / PETG-CF print, m2 54T, 19 AF hex bore",
+printed,Drive_Gear_m2_54T_J2,1,CRANK,PETG (or PLA),Drive_Gear_m2_54T_J2.stl,"PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
 printed,Spacer_6804_J2,1,CRANK,PETG (or PLA),Spacer_6804_J2.stl,6061 inner-race retainer,printed in place of the production part
 printed,Shim_A,1,CRANK,PETG (or PLA); 0.5 mm = 3 layers at 0.16,Shim_A.stl,"301 SS shim stock 1.5, laser cut",printed in place of the production part
 printed,Rod_AB_CF3,1,ROD_AB,PETG (or PLA); print flat,Rod_AB_CF3_A.stl + Rod_AB_CF3_B.stl,3 mm CF plate (DXF),printed in place of the production part

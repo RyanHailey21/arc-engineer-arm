@@ -65,7 +65,7 @@
 },
 "kind": "PRINT",
 "mass_g": 42.925,
-"src": "custom: PA12 / PETG-CF print, m2 54T, 22.5 AF hex bore",
+"src": "custom: PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
 "vis": {
 "bb": [
 -55.9452,
@@ -11417,7 +11417,7 @@
 },
 "kind": "PRINT",
 "mass_g": 42.925,
-"src": "custom: PA12 / PETG-CF print, m2 54T, 22.5 AF hex bore",
+"src": "custom: PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
 "vis": {
 "bb": [
 -55.9452,
