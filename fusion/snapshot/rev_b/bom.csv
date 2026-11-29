@@ -9,7 +9,7 @@ component,qty,material,mass_g,source_id,source_version
 "BHCS_M3x12",4,"Steel",1.000,urn:adsk.wipprod:dm.lineage:BV2ylbqWRYGFkLuNgVSPeQ,1
 "BHCS_M3x30",6,"Steel - BHCS catalogue mass",1.000,urn:adsk.wipprod:dm.lineage:4DybHi97TwGOORXC8dHdHQ,1
 "BHCS_M3x5",4,"Steel",0.433,urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A,2
-"BHCS_M3x6",28,"Steel",0.477,urn:adsk.wipprod:dm.lineage:1vAec9r2TCWitG5dejkY-Q,2
+"BHCS_M3x6",24,"Steel",0.477,urn:adsk.wipprod:dm.lineage:1vAec9r2TCWitG5dejkY-Q,2
 "BHCS_M3x8",18,"Steel",0.566,urn:adsk.wipprod:dm.lineage:hq_K47V3RsGK3ml0Jlp9NA,2
 "Base_Plate_AL5",1,"Aluminum 6061",269.539,urn:adsk.wipprod:dm.lineage:_5l7s_6pRv2j5WC-l0Yslg,3
 "CHOUCHENGMR106_3",10,"STS3215 (catalogue mass)",0.358,None,None
@@ -28,18 +28,18 @@ component,qty,material,mass_g,source_id,source_version
 "FA_Standoff_D8_0",1,"Aluminum 6061",4.027,urn:adsk.wipprod:dm.lineage:_yi_dJQ8RGe68clPWb2M7w,2
 "FA_Standoff_D8_1",1,"Aluminum 6061",4.027,urn:adsk.wipprod:dm.lineage:Sb4z8AsvTnOnR2H2jluNqg,2
 "FK-AP-019-25T_11",4,"STS3215 (catalogue mass)",2.295,None,None
-"Finger_L_bot_CF3",1,"CF plate 3K",6.898,urn:adsk.wipprod:dm.lineage:VfSg6udJROykoBKUE3K21g,2
-"Finger_R_bot_CF3",1,"CF plate 3K",6.898,urn:adsk.wipprod:dm.lineage:1txF1MguRp2QlZd6FzP_cw,2
+"Finger_L_bot_CF3",1,"CF plate 3K",7.024,urn:adsk.wipprod:dm.lineage:VfSg6udJROykoBKUE3K21g,3
+"Finger_R_bot_CF3",1,"CF plate 3K",7.024,urn:adsk.wipprod:dm.lineage:1txF1MguRp2QlZd6FzP_cw,3
 "Forearm_L_CF3",1,"CF plate 3K",37.802,urn:adsk.wipprod:dm.lineage:HhxNsBd9QfST1_QGP84bEA,2
 "Forearm_R_CF3",1,"CF plate 3K",37.802,urn:adsk.wipprod:dm.lineage:2501f9_yQA2CFKnAee_UCw,2
 "Grip_Rubber_L",1,"Neoprene, adhesive-backed (1.30 g per cm3)",4.837,urn:adsk.wipprod:dm.lineage:2SSduT2KRcuWvQ02UhaSgA,1
 "Grip_Rubber_R",1,"Neoprene, adhesive-backed (1.30 g per cm3)",4.837,urn:adsk.wipprod:dm.lineage:op6EtJkQT227BJwocqFP0Q,1
 "Gripper_Palm",1,"PETG-CF print (effective)",61.626,urn:adsk.wipprod:dm.lineage:wxfNb0iAT2iXjeidN2u2mg,5
-"INSERT",18,"INSERT (catalogue mass)",0.300,urn:adsk.wipprod:dm.lineage:Gb7W_OS_Q7Oim2wk-y7I9Q,3
+"INSERT",22,"INSERT (catalogue mass)",0.300,urn:adsk.wipprod:dm.lineage:Gb7W_OS_Q7Oim2wk-y7I9Q,3
 "J1_Output_Hub",1,"Aluminum 6061",33.609,urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ,3
 "J2_Output_Hub_Journal",1,"Aluminum 6061",37.053,urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ,3
-"Jaw_Block_L",1,"PETG-CF print (effective)",30.623,urn:adsk.wipprod:dm.lineage:9jxUozqyT_qs53a9IWErsw,4
-"Jaw_Block_R",1,"PETG-CF print (effective)",30.623,urn:adsk.wipprod:dm.lineage:-FqalFr9QmueYJfkrbNhSw,4
+"Jaw_Block_L",1,"PETG-CF print (effective)",48.696,urn:adsk.wipprod:dm.lineage:9jxUozqyT_qs53a9IWErsw,5
+"Jaw_Block_R",1,"PETG-CF print (effective)",48.695,urn:adsk.wipprod:dm.lineage:-FqalFr9QmueYJfkrbNhSw,5
 "LK_LD",1,"Steel",20.544,None,None
 "LUOSI-2-25_1_2",20,"STS3215 (catalogue mass)",0.273,None,None
 "Level_Hub_Elbow",1,"Aluminum 6061",3.577,urn:adsk.wipprod:dm.lineage:mMtJLDI9Qe6XiD81bNAb0w,4
@@ -69,8 +69,6 @@ component,qty,material,mass_g,source_id,source_version
 "PIN-D4x17",1,"PIN-D4x20 (catalogue mass)",1.720,None,None
 "PIN-D4x30",1,"PIN-D4x30 (catalogue mass)",3.000,urn:adsk.wipprod:dm.lineage:y9AJF3WPRgS7xW5eNCAZWw,3
 "PIN-D4x8",4,"PIN-D4x8 (catalogue mass)",0.800,urn:adsk.wipprod:dm.lineage:83z5oFJRRuuL-EuhoBaokw,3
-"Pad_L",1,"PETG-CF print (effective)",13.559,urn:adsk.wipprod:dm.lineage:4t-y8JeuRpSo2KikloCD0Q,3
-"Pad_R",1,"PETG-CF print (effective)",13.559,urn:adsk.wipprod:dm.lineage:pO-AYcvMTvmrbhGoA3zcFQ,3
 "Pinion_m2_18T_J1",1,"PA12 print (effective)",6.251,urn:adsk.wipprod:dm.lineage:-FhjP215R1yQ80quRV2rdA,2
 "Pinion_m2_18T_J2",1,"PA12 print (effective)",6.251,urn:adsk.wipprod:dm.lineage:yV5SCrPoTsq8ON8n9Ov6gQ,3
 "Rod_1_CF3",1,"CF plate 3K",17.340,urn:adsk.wipprod:dm.lineage:-9fZ7ryVRFqErvXzhkiShA,2
@@ -97,10 +95,6 @@ component,qty,material,mass_g,source_id,source_version
 "Spacer_B",1,"Aluminum 6061",0.915,urn:adsk.wipprod:dm.lineage:yxXJTcXERkW0kFV-DDWOEA,2
 "Spacer_DF",6,"PETG-CF print (effective)",0.630,urn:adsk.wipprod:dm.lineage:31FAH9fhRIqqaEGd2EW9nQ,1
 "Spacer_G1",1,"Aluminum 6061",0.687,urn:adsk.wipprod:dm.lineage:2VUvTviWQ4izdOj8ndVoXA,2
-"Standoff_D6_L0",1,"Aluminum 6061",2.892,urn:adsk.wipprod:dm.lineage:ZQLkTeOwSAy4Jq_U2PyNIg,2
-"Standoff_D6_L1",1,"Aluminum 6061",2.892,urn:adsk.wipprod:dm.lineage:YjIfC7RwSKSnKaKWot9ccQ,2
-"Standoff_D6_R0",1,"Aluminum 6061",2.892,urn:adsk.wipprod:dm.lineage:3SPRYcMNT-CGGyfAlenAgA,2
-"Standoff_D6_R1",1,"Aluminum 6061",2.892,urn:adsk.wipprod:dm.lineage:YNpa-RRhRNOCkw9zpu-EuA,2
 "Tower_Bracket_L0",1,"PETG-CF print (effective)",1.648,urn:adsk.wipprod:dm.lineage:A96UFFERTz-MzdiEYaBbwA,2
 "Tower_Bracket_L1",1,"PETG-CF print (effective)",1.648,urn:adsk.wipprod:dm.lineage:xDbNswVfQ5auQlo9WsnP1Q,2
 "Tower_Bracket_R0",1,"PETG-CF print (effective)",1.648,urn:adsk.wipprod:dm.lineage:sifw5ACHQVOObNmwSa7gyQ,2
