@@ -3,7 +3,7 @@
 
 [interface]
 name = "roll_horn__roll_hub"
-summary = "Roll hub rear wall screws to the 25T aluminium disc horn on the J4 roll servo with 4x M3"
+summary = "Roll hub rear wall is driven by the J4 roll servo's 25T disc horn through 4x M3 set-screw studs; one M3x10 centre screw into the spline retains hub and horn"
 owner = "roll stage (wrist)"
 
 [frame]
@@ -12,7 +12,7 @@ normal = [1.0, 0.0, 0.0]
 
 [pattern]
 radius = 7.0                           # horn PCD 14 (hardware.HORN_PCD)
-angles_deg = [45.0, 135.0, 225.0, 315.0]
+angles_deg = [0.0, 90.0, 180.0, 270.0]     # as the supplied disc's tapped holes (vendor part); set the roll zero in the servo
 
 [side_a]                               # disc horn (catalogue, holes tapped)
 body = "HEAD"
@@ -25,10 +25,17 @@ body = "HEAD"
 part = "Roll_Hub"
 hole = "clearance"
 clearance_d = 3.3
-depth = 5.0                            # x 48..53 (through the 4 mm rear wall)
+depth = 4.6                            # x 48..52.6: blind from the horn face, 0.4 mm short of the bore (studs end at 51.5)
 
-[fastener]
-kind = "BHCS"
+[fastener]                             # studs, screwed into the horn's tapped holes before the hub goes on
+kind = "SET"
 size = "M3"
 length = 5.0
-head_face_x = 52.0                     # screws go in from inside the hub towards the horn
+head_face_x = 46.5                     # headless: the rear end, flush with the underside of the horn disc: 2.5 in the horn, 2.5 in the hub (1.1 mm tip clearance)
+
+[centre_screw]                         # replaces the horn's own M3x6: through the hub wall into the spline's tapped hole
+kind = "BHCS"
+size = "M3"
+length = 10.0
+clearance_d = 3.4                      # through the rear wall
+head_face_x = 53.0                     # front of the hub rear wall; 5.2 mm into the spline (spline top x 48.23, hole 10.9 deep)

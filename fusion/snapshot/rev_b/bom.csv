@@ -2,12 +2,13 @@ component,qty,material,mass_g,source_id,source_version
 "3PIN-1_1",10,"STS3215 (catalogue mass)",0.409,None,None
 "6700ZZ",6,"6700ZZ (catalogue mass)",2.000,urn:adsk.wipprod:dm.lineage:_ZNgT1JnSXyAGqzcjyGA-w,3
 "6701ZZ",1,"6701ZZ (catalogue mass)",3.000,urn:adsk.wipprod:dm.lineage:Fkx3lJ7nSkWrQ4nVjmOfjg,3
+"6704ZZ",1,"6704ZZ steel (catalogue mass)",6.000,urn:adsk.wipprod:dm.lineage:BXKl9Ys4RQOND2blUDSvRg,1
 "6804ZZ",2,"6804ZZ (catalogue mass)",19.000,urn:adsk.wipprod:dm.lineage:GKMZHoQlQe6nM0h9rMX5lA,3
-"6805ZZ",1,"6805ZZ (catalogue mass)",18.000,urn:adsk.wipprod:dm.lineage:2fK2Oh36RiWw_O2DUTDciQ,3
 "9271K56",1,"Steel",3.475,urn:adsk.wipprod:dm.lineage:h08mwmOoRdaO7r2gxqi4LQ,2
+"BHCS_M3x10",1,"Steel",0.655,urn:adsk.wipprod:dm.lineage:IK31fZhGTTiAAPHkmPJ9Qg,2
 "BHCS_M3x12",4,"Steel",1.000,urn:adsk.wipprod:dm.lineage:BV2ylbqWRYGFkLuNgVSPeQ,1
 "BHCS_M3x30",6,"Steel - BHCS catalogue mass",1.000,urn:adsk.wipprod:dm.lineage:4DybHi97TwGOORXC8dHdHQ,1
-"BHCS_M3x5",8,"Steel",0.433,urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A,2
+"BHCS_M3x5",4,"Steel",0.433,urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A,2
 "BHCS_M3x6",28,"Steel",0.477,urn:adsk.wipprod:dm.lineage:1vAec9r2TCWitG5dejkY-Q,2
 "BHCS_M3x8",18,"Steel",0.566,urn:adsk.wipprod:dm.lineage:hq_K47V3RsGK3ml0Jlp9NA,2
 "Base_Plate_AL5",1,"Aluminum 6061",269.539,urn:adsk.wipprod:dm.lineage:_5l7s_6pRv2j5WC-l0Yslg,3
@@ -75,8 +76,8 @@ component,qty,material,mass_g,source_id,source_version
 "Rod_1_CF3",1,"CF plate 3K",17.340,urn:adsk.wipprod:dm.lineage:-9fZ7ryVRFqErvXzhkiShA,2
 "Rod_2_CF4",1,"CF plate 3K",33.088,urn:adsk.wipprod:dm.lineage:vFasrF19S22bF7hA2NctWA,2
 "Rod_AB_CF3",1,"CF plate 3K",17.340,urn:adsk.wipprod:dm.lineage:ab7wjp0zQsSkBCRWsmF13A,2
-"Roll_Housing",1,"PETG-CF print (effective)",25.777,urn:adsk.wipprod:dm.lineage:A9aSUxOfT3SbtlkV7AdlYQ,3
-"Roll_Hub",1,"Aluminum 6061",11.467,urn:adsk.wipprod:dm.lineage:aUDmXxMFRoqpT70BPKBBXg,2
+"Roll_Housing",1,"PETG-CF print (effective)",28.555,urn:adsk.wipprod:dm.lineage:A9aSUxOfT3SbtlkV7AdlYQ,5
+"Roll_Hub",1,"Aluminum 6061",17.278,urn:adsk.wipprod:dm.lineage:aUDmXxMFRoqpT70BPKBBXg,4
 "SB5x10",1,"Steel",4.017,urn:adsk.wipprod:dm.lineage:fmcBAtHvRVSSF-FtFC9f2Q,2
 "SB5x12",1,"Steel",4.323,urn:adsk.wipprod:dm.lineage:99nuskZpSKK3EtyBmoF1IA,2
 "SB5x4",1,"Steel",3.034,urn:adsk.wipprod:dm.lineage:PwuLRF5PTjOhEt6VvplUnA,2
@@ -88,6 +89,7 @@ component,qty,material,mass_g,source_id,source_version
 "SJ-WK00-0023BOTTOMCASE_12",5,"STS3215 (catalogue mass)",10.961,None,None
 "Sector_m1_77T_L",1,"PA12 print (effective)",3.664,urn:adsk.wipprod:dm.lineage:9FrFZtJrQISZLpVjBqMvkQ,2
 "Sector_m1_77T_R",1,"PA12 print (effective)",3.664,urn:adsk.wipprod:dm.lineage:8V6qMkX5SmW3r-V6nrIj5w,2
+"SetScrew_M3x5",4,"Steel",0.173,urn:adsk.wipprod:dm.lineage:0cxmBhECQY6MRdU7augtUg,1
 "Shim_A",1,"Shim steel 7.90",0.354,urn:adsk.wipprod:dm.lineage:BioWRYorSle-n_GQhwl1bw,2
 "Shim_Ev1",1,"Shim steel 7.90",0.118,urn:adsk.wipprod:dm.lineage:J3TN1AW3RxmQDQGW5Tjsvg,2
 "Sleeve_E_outer",1,"Aluminum 6061",0.710,urn:adsk.wipprod:dm.lineage:enhJZSq2Rxqam4HvVVJvcw,2

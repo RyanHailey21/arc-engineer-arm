@@ -8,3 +8,15 @@ ROLL_XS = 47.0      # J4 roll servo spline face (x)
 
 [roll_tray]
 boss_flat = 2.55    # mm from upper screw axis toward connector, retaining 1.35 mm round the clearance bore
+
+[roll_bearing]      # J4 roll support: 6704ZZ 20x27x4 thin section (what the prototype has; J1/J2 keep the 6804s), pressed into the housing from the front onto a rear lip
+d = 20.0
+D = 27.0
+B = 4.0
+x0 = 56.0           # rear face of the bearing (x 56..60, at the front of the housing's front plate)
+lip_d = 25.5        # rear lip bore: bears on the outer ring only (6704 outer ring bore about D25)
+lip_t = 3.0         # x 53..56: the rest of the front plate behind the bearing
+shoulder_d = 21.5   # hub shoulder ahead of the bearing, inside the 6704 inner ring's flat face (inner ring OD about D22)
+shoulder_gap = 0.3  # axial float between the shoulder and the inner race, so the hub seats on the horn, not the bearing
+hub_bore = 8.0      # hub bore ahead of the rear wall: passes the M3 centre screw head (D5.7) and a 2 mm key; 1.35 mm wall to the stud holes
+rear_wall = 4.0     # hub rear wall x 49..53 (set-screw studs and the centre screw pass through it)

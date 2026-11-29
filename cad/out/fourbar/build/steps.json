@@ -660,7 +660,7 @@
      "PAN_M2x12_J4_1",
      "PAN_M2x12_J4_2",
      "PAN_M2x12_J4_3",
-     "Brg_6805_Roll"
+     "Brg_Roll_6704"
     ],
     "mount": [],
     "context": []
@@ -773,7 +773,7 @@
      "PAN_M2x12_J4_1",
      "PAN_M2x12_J4_2",
      "PAN_M2x12_J4_3",
-     "Brg_6805_Roll"
+     "Brg_Roll_6704"
     ],
     "context": [
      "Base_Plate_AL5",
@@ -1080,10 +1080,11 @@
     "new": [
      "Servo_Horn_25T_roll",
      "Roll_Hub",
-     "BHCS_M3x5_rollhorn_0",
-     "BHCS_M3x5_rollhorn_1",
-     "BHCS_M3x5_rollhorn_2",
-     "BHCS_M3x5_rollhorn_3",
+     "SET_M3x5_rollhorn_0",
+     "SET_M3x5_rollhorn_1",
+     "SET_M3x5_rollhorn_2",
+     "SET_M3x5_rollhorn_3",
+     "BHCS_M3x10_rollhub",
      "BHCS_M3x8_palmhub_0",
      "BHCS_M3x8_palmhub_1",
      "BHCS_M3x8_palmhub_2",
@@ -1351,7 +1352,7 @@
      "PAN_M2x12_J4_1",
      "PAN_M2x12_J4_2",
      "PAN_M2x12_J4_3",
-     "Brg_6805_Roll",
+     "Brg_Roll_6704",
      "Washer_Dv2_head",
      "Washer_PTFE_Dv2",
      "SB5x8_Dv2",
@@ -1564,7 +1565,7 @@
      "PAN_M2x12_J4_1",
      "PAN_M2x12_J4_2",
      "PAN_M2x12_J4_3",
-     "Brg_6805_Roll",
+     "Brg_Roll_6704",
      "Washer_Dv2_head",
      "Washer_PTFE_Dv2",
      "SB5x8_Dv2",
@@ -1648,10 +1649,11 @@
      "Pin_D4x14_coupler_bot_R1",
      "Servo_Horn_25T_roll",
      "Roll_Hub",
-     "BHCS_M3x5_rollhorn_0",
-     "BHCS_M3x5_rollhorn_1",
-     "BHCS_M3x5_rollhorn_2",
-     "BHCS_M3x5_rollhorn_3",
+     "SET_M3x5_rollhorn_0",
+     "SET_M3x5_rollhorn_1",
+     "SET_M3x5_rollhorn_2",
+     "SET_M3x5_rollhorn_3",
+     "BHCS_M3x10_rollhub",
      "BHCS_M3x8_palmhub_0",
      "BHCS_M3x8_palmhub_1",
      "BHCS_M3x8_palmhub_2",

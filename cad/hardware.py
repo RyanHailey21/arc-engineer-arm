@@ -179,7 +179,8 @@ STS = dict(x0=-10.14, x1=35.11, w=12.39, top_near=0.2, top_far=2.8, far_x=10.0, 
            base_y=-30.25, conn=(15.0, 29.0, 8.0), idler_r=1.5,   # bottom: case at -30.3 except the connector block
                                                                   # (x 15..29, |z|<8) and the idler shaft (x=0), to -32.9
            screws=((8.3, 10.25), (8.3, -10.25), (32.75, 10.25), (32.75, -10.25)),
-           horn_t=4.5, horn_disc_t=2.5, horn_d=19.95, horn_hub_d=9.0)
+           horn_t=4.5, horn_disc_t=2.5, horn_d=19.95, horn_hub_d=9.0,
+           spline_top=3.73, spline_hole=10.9)   # spline end above the horn seat; its M3 tapped hole depth (vendor model)
 
 
 def _sts_place(shapes, y_seat, direction):
@@ -209,6 +210,7 @@ def sts3215(y_seat, direction):
     chk = chk.fuse(Part.makeBox(S["x1"] - S["far_x"], S["top_far"] - S["top_near"], 2 * S["w"],
                                 V(S["far_x"], S["top_near"], -S["w"])))
     chk = chk.cut(_ycyl(S["horn_hub_d"] / 2 + 0.1, -1.0, S["top_near"] + 0.1))     # the horn hub seats on the spline
+    chk = chk.cut(_ycyl(1.5, S["spline_top"] - S["spline_hole"], -0.9))     # M3 tapped hole in the spline (horn screw)
     return tuple(_sts_place((vis, chk), y_seat, direction))
 
 

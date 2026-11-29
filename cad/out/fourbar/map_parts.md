@@ -1,4 +1,4 @@
-### Parts - variant FOURBAR (280 parts)
+### Parts - variant FOURBAR (281 parts)
 
 | Body | Part | Kind | Source / note | Mass g | Built at |
 |---|---|---|---|---|---|
@@ -101,24 +101,25 @@
 | LEVEL | PAN_M2x12_J (x4) | CAT | PAN-M2x12 | 1.2 | [arm/core.py:325](arm/core.py#L325) sts_case_screws |
 | LEVEL | Insert_M3_j3cradle (x4) | CAT | INSERT | 1.2 | [arm/wrist.py:67](arm/wrist.py#L67) body_level |
 | LEVEL | CSK_M3x6_level (x4) | CAT | CSK | 4.0 | [arm/wrist.py:69](arm/wrist.py#L69) body_level |
-| GRIPPER | Wrist_Shaft_D10x70 | STEEL | custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove | 41.2 | [arm/wrist.py:136](arm/wrist.py#L136) body_gripper |
-| GRIPPER | Wrist_Shaft_Coupler | AL | custom: 6061, D6 D-bore on the shaft step, 4x M3 clearance (horn) | 2.1 | [arm/wrist.py:145](arm/wrist.py#L145) body_gripper |
-| GRIPPER | Clevis_L_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore, 4x csk | 18.0 | [arm/wrist.py:159](arm/wrist.py#L159) body_gripper |
-| GRIPPER | Clevis_R_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore | 18.1 | [arm/wrist.py:159](arm/wrist.py#L159) body_gripper |
-| GRIPPER | Roll_Housing | PRINT | custom: PETG-CF print, M3 inserts | 25.8 | [arm/wrist.py:193](arm/wrist.py#L193) body_gripper |
-| GRIPPER | Eclip_D10_wrist | CAT | ECLIP | 0.3 | [arm/wrist.py:138](arm/wrist.py#L138) body_gripper |
-| GRIPPER | Servo_Horn_25T_pitch | CAT | HORN-25T | 3.0 | [arm/wrist.py:139](arm/wrist.py#L139) body_gripper |
-| GRIPPER | BHCS_M3x5_horn (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:148](arm/wrist.py#L148) body_gripper |
-| GRIPPER | CSK_M3x6_clevis_L (x4) | CAT | CSK | 4.0 | [arm/wrist.py:163](arm/wrist.py#L163) body_gripper |
-| GRIPPER | Insert_M3_clevis_L (x8) | CAT | INSERT | 2.4 | [arm/wrist.py:167](arm/wrist.py#L167) body_gripper |
-| GRIPPER | BHCS_M3x6_clevis_R (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:165](arm/wrist.py#L165) body_gripper |
-| GRIPPER | J4_Roll_Servo_STS3215 | CAT | STS3215 | 60.0 | [arm/wrist.py:196](arm/wrist.py#L196) body_gripper |
-| GRIPPER | PAN_M2x12_J (x4) | CAT | PAN-M2x12 | 1.2 | [arm/wrist.py:199](arm/wrist.py#L199) body_gripper |
-| GRIPPER | Brg_6805_Roll | CAT | 6805ZZ | 18.0 | [arm/wrist.py:204](arm/wrist.py#L204) body_gripper |
-| HEAD | Roll_Hub | AL | custom: 6061 turned, D25 journal in 6805 | 11.5 | [arm/wrist.py:119](arm/wrist.py#L119) roll_hub_parts |
+| GRIPPER | Wrist_Shaft_D10x70 | STEEL | custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove | 41.2 | [arm/wrist.py:146](arm/wrist.py#L146) body_gripper |
+| GRIPPER | Wrist_Shaft_Coupler | AL | custom: 6061, D6 D-bore on the shaft step, 4x M3 clearance (horn) | 2.1 | [arm/wrist.py:155](arm/wrist.py#L155) body_gripper |
+| GRIPPER | Clevis_L_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore, 4x csk | 18.0 | [arm/wrist.py:169](arm/wrist.py#L169) body_gripper |
+| GRIPPER | Clevis_R_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore | 18.1 | [arm/wrist.py:169](arm/wrist.py#L169) body_gripper |
+| GRIPPER | Roll_Housing | PRINT | custom: PETG-CF print, M3 inserts | 28.6 | [arm/wrist.py:206](arm/wrist.py#L206) body_gripper |
+| GRIPPER | Eclip_D10_wrist | CAT | ECLIP | 0.3 | [arm/wrist.py:148](arm/wrist.py#L148) body_gripper |
+| GRIPPER | Servo_Horn_25T_pitch | CAT | HORN-25T | 3.0 | [arm/wrist.py:149](arm/wrist.py#L149) body_gripper |
+| GRIPPER | BHCS_M3x5_horn (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:158](arm/wrist.py#L158) body_gripper |
+| GRIPPER | CSK_M3x6_clevis_L (x4) | CAT | CSK | 4.0 | [arm/wrist.py:173](arm/wrist.py#L173) body_gripper |
+| GRIPPER | Insert_M3_clevis_L (x8) | CAT | INSERT | 2.4 | [arm/wrist.py:177](arm/wrist.py#L177) body_gripper |
+| GRIPPER | BHCS_M3x6_clevis_R (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:175](arm/wrist.py#L175) body_gripper |
+| GRIPPER | J4_Roll_Servo_STS3215 | CAT | STS3215 | 60.0 | [arm/wrist.py:209](arm/wrist.py#L209) body_gripper |
+| GRIPPER | PAN_M2x12_J (x4) | CAT | PAN-M2x12 | 1.2 | [arm/wrist.py:212](arm/wrist.py#L212) body_gripper |
+| GRIPPER | Brg_Roll_6704 | CAT | 6704ZZ | 6.0 | [arm/wrist.py:217](arm/wrist.py#L217) body_gripper |
+| HEAD | Roll_Hub | AL | custom: 6061 turned, D20 journal in 6704 | 17.3 | [arm/wrist.py:126](arm/wrist.py#L126) roll_hub_parts |
 | HEAD | Gripper_Palm | PRINT | custom: PETG-CF print (concept) | 61.6 | [arm/grippers/fourbar.py:169](arm/grippers/fourbar.py#L169) body_fb_palm |
-| HEAD | Servo_Horn_25T_roll | CAT | HORN-25T | 3.0 | [arm/wrist.py:109](arm/wrist.py#L109) roll_hub_parts |
-| HEAD | BHCS_M3x5_rollhorn (x8) | CAT | BHCS | 8.0 | [arm/wrist.py:99](arm/wrist.py#L99) _xscrew |
+| HEAD | Servo_Horn_25T_roll | CAT | HORN-25T | 3.0 | [arm/wrist.py:112](arm/wrist.py#L112) roll_hub_parts |
+| HEAD | SET_M3x5_rollhorn (x4) | CAT | SET | 1.2 | [arm/wrist.py:130](arm/wrist.py#L130) roll_hub_parts |
+| HEAD | BHCS_M3x10_rollhub (x5) | CAT | BHCS | 5.0 | [arm/wrist.py:99](arm/wrist.py#L99) _xscrew |
 | HEAD | Grip_Servo_STS3215 | CAT | STS3215 | 60.0 | [arm/grippers/fourbar.py:87](arm/grippers/fourbar.py#L87) body_fb_palm |
 | HEAD | PAN_M2x12_grip (x4) | CAT | PAN-M2x12 | 1.2 | [arm/grippers/fourbar.py:166](arm/grippers/fourbar.py#L166) body_fb_palm |
 | HEAD | Pin_D4x14_ground_LI (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:179](arm/grippers/fourbar.py#L179) body_fb_palm |

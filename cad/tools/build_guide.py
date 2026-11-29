@@ -73,7 +73,7 @@ STEPS = [
                ("Ev2 (rocker, rod 2)", "SB5x8_Ev2", "y", 6.0, 3.0)], view=(0.3, -1.4, 0.7)),
     dict(key="roll_housing", title="Clevises, roll housing and the J4 roll servo", bench=True,
          parts=[r"^Clevis_", r"^CSK_M3x6_clevis", r"^Insert_M3_clevis", r"^BHCS_M3x6_clevis", r"^Roll_Housing", r"^J4_Roll_Servo",
-                r"^PAN_M2x12_J4", r"^Brg_6805"], view=(1.0, -1.0, 0.8)),
+                r"^PAN_M2x12_J4", r"^Brg_Roll_6704"], view=(1.0, -1.0, 0.8)),
     dict(key="level_member", title="Wrist level member and the J3 pitch servo", bench=True,
          parts=[r"^Wrist_Level_Member", r"^Level_Hub_Wrist", r"^Wrist_Servo_Cradle", r"^J3_Wrist_Servo", r"^PAN_M2x12_J3",
                 r"^Insert_M3_j3cradle", r"^CSK_M3x6_level", r"^Servo_Horn_25T_pitch", r"^Wrist_Shaft_Coupler", r"^BHCS_M3x5_horn"],
@@ -91,7 +91,7 @@ STEPS = [
          axes=[("left drive pivot", "Pin_D4x17_ground_LD", "z", 5.0, 3.0), ("right drive pivot", "Pin_D4x30_ground_RD", "z", 5.0, 3.0)],
          view=(0.9, -0.9, 1.2)),
     dict(key="roll", title="Roll: hub and gripper head", mount=["head"],
-         parts=[r"^Servo_Horn_25T_roll", r"^Roll_Hub", r"^BHCS_M3x5_rollhorn", r"^BHCS_M3x8_palmhub"],
+         parts=[r"^Servo_Horn_25T_roll", r"^Roll_Hub", r"^SET_M3x5_rollhorn", r"^BHCS_M3x10_rollhub", r"^BHCS_M3x8_palmhub"],
          axes=[("roll", "Roll_Hub", "x", 20.0, 40.0)], view=(1.0, -1.1, 0.7)),
     dict(key="chassis", title="Mounting on the chassis", parts=[r"^SHCS_M4x12_base"], view=(1.2, -1.0, 0.7)),
 ]

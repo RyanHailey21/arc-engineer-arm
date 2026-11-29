@@ -19,9 +19,11 @@ mass = 0.3
 src = "M2 x 12 thread-forming screws for plastic (e.g. McMaster-Carr 99461A series) or PA2.0 x 12 self-tapping"
 verify = "self-tapping into the servo's own bottom-cap holes; snug only (plastic case)"
 
-["6805ZZ"]
-desc = "Thin-section bearing 6805ZZ 25x37x7 (roll support)"
-mass = 18
+["6704ZZ"]
+desc = "Thin-section bearing 6704ZZ 20x27x4 (J4 roll support)"
+mass = 6
+src = "standard size: uxcell / Amazon 6704ZZ"
+verify = "estimate; weigh on receipt"
 
 ["HORN-25T"]
 desc = "25T aluminium disc servo horn D19.95, 4x M3 tapped PCD14 (supplied with each STS3215)"
@@ -62,6 +64,10 @@ mass = 4
 ["SHCS"]
 desc = "ISO 4762 socket head cap screw"
 mass = 1
+
+["SET"]
+desc = "ISO 4026 flat-point socket set screw (grub screw), steel: studs in the J4 roll horn"
+mass = 0.3
 
 ["BHCS"]
 desc = "ISO 7380 button head screw"

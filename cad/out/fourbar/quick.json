@@ -286,8 +286,8 @@
     "holes": [
      {
       "x": 49.0,
-      "y": 4.95,
-      "z": -0.05,
+      "y": 7.0,
+      "z": -5.0,
       "radii": [
        1.25
       ],
@@ -295,8 +295,8 @@
      },
      {
       "x": 49.0,
-      "y": -4.95,
-      "z": -0.05,
+      "y": 0.0,
+      "z": 2.0,
       "radii": [
        1.25
       ],
@@ -304,8 +304,8 @@
      },
      {
       "x": 49.0,
-      "y": -4.95,
-      "z": -9.95,
+      "y": -7.0,
+      "z": -5.0,
       "radii": [
        1.25
       ],
@@ -313,8 +313,8 @@
      },
      {
       "x": 49.0,
-      "y": 4.95,
-      "z": -9.95,
+      "y": -0.0,
+      "z": -12.0,
       "radii": [
        1.25
       ],
@@ -331,8 +331,8 @@
     "holes": [
      {
       "x": 49.0,
-      "y": 4.95,
-      "z": -0.05,
+      "y": 7.0,
+      "z": -5.0,
       "radii": [
        1.65
       ],
@@ -340,8 +340,8 @@
      },
      {
       "x": 49.0,
-      "y": -4.95,
-      "z": -0.05,
+      "y": 0.0,
+      "z": 2.0,
       "radii": [
        1.65
       ],
@@ -349,8 +349,8 @@
      },
      {
       "x": 49.0,
-      "y": -4.95,
-      "z": -9.95,
+      "y": -7.0,
+      "z": -5.0,
       "radii": [
        1.65
       ],
@@ -358,8 +358,8 @@
      },
      {
       "x": 49.0,
-      "y": 4.95,
-      "z": -9.95,
+      "y": -0.0,
+      "z": -12.0,
       "radii": [
        1.65
       ],
@@ -553,19 +553,19 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1259.5,
-  "past_wrist_g": 554.7,
-  "head_g": 352.6,
+  "arm_g": 1254.3,
+  "past_wrist_g": 549.5,
+  "head_g": 356.7,
   "worst_static_Nm": {
-   "J1": 3.37,
-   "J2": 2.88,
+   "J1": 3.36,
+   "J2": 2.86,
    "J3": 0.87,
    "J4": 0.04
   },
   "rated_utilisation": {
-   "J1": 0.805,
-   "J2": 0.687,
-   "J3": 0.594,
+   "J1": 0.802,
+   "J2": 0.682,
+   "J3": 0.591,
    "J4": 0.03
   },
   "poses": [
@@ -573,8 +573,8 @@
     "pose": "STOW",
     "payload_g": 0.0,
     "tau": [
-     -3.14,
-     2.41,
+     -3.13,
+     2.39,
      0.43,
      0.04
     ]
@@ -583,8 +583,8 @@
     "pose": "DONUT_APPROACH",
     "payload_g": 0.0,
     "tau": [
-     -1.45,
-     2.0,
+     -1.44,
+     1.98,
      0.42,
      0.04
     ]
@@ -594,8 +594,8 @@
     "payload_g": 0.0,
     "tau": [
      -0.32,
-     1.2,
-     0.43,
+     1.19,
+     0.42,
      0.04
     ]
    },
@@ -604,7 +604,7 @@
     "payload_g": 300.0,
     "tau": [
      -1.76,
-     2.75,
+     2.73,
      0.87,
      0.04
     ]
@@ -614,7 +614,7 @@
     "payload_g": 300.0,
     "tau": [
      -1.76,
-     2.75,
+     2.73,
      0.87,
      0.04
     ]
@@ -624,7 +624,7 @@
     "payload_g": 300.0,
     "tau": [
      -1.76,
-     2.75,
+     2.73,
      0.87,
      0.03
     ]
@@ -633,7 +633,7 @@
     "pose": "DONUT_PLACE",
     "payload_g": 300.0,
     "tau": [
-     3.37,
+     3.36,
      0.45,
      0.87,
      0.04
@@ -643,9 +643,9 @@
     "pose": "PIPE_APPROACH",
     "payload_g": 0.0,
     "tau": [
-     -3.22,
-     2.14,
-     0.44,
+     -3.21,
+     2.12,
+     0.43,
      0.04
     ]
    },
@@ -653,9 +653,9 @@
     "pose": "PIPE_GRASP",
     "payload_g": 0.0,
     "tau": [
-     -2.86,
-     2.37,
-     0.43,
+     -2.85,
+     2.36,
+     0.42,
      0.04
     ]
    },
@@ -663,9 +663,9 @@
     "pose": "PIPE_GRASP_ROLL+",
     "payload_g": 0.0,
     "tau": [
-     -2.86,
-     2.37,
-     0.43,
+     -2.85,
+     2.36,
+     0.42,
      0.02
     ]
    },
@@ -673,9 +673,9 @@
     "pose": "PIPE_GRASP_ROLL-",
     "payload_g": 0.0,
     "tau": [
-     -2.86,
-     2.37,
-     0.43,
+     -2.85,
+     2.36,
+     0.42,
      0.04
     ]
    },
@@ -683,8 +683,8 @@
     "pose": "PIPE_LIFT",
     "payload_g": 165.0,
     "tau": [
-     -2.12,
-     2.02,
+     -2.11,
+     2.0,
      0.67,
      0.04
     ]
@@ -694,7 +694,7 @@
     "payload_g": 165.0,
     "tau": [
      -0.51,
-     2.88,
+     2.86,
      0.35,
      0.0
     ]
@@ -704,7 +704,7 @@
     "payload_g": 165.0,
     "tau": [
      -0.51,
-     2.88,
+     2.86,
      -0.02,
      0.0
     ]
@@ -712,8 +712,8 @@
   ]
  },
  "catalogue": {
-  "keys": 25,
-  "units": 196,
+  "keys": 26,
+  "units": 197,
   "split": {},
   "fails": []
  },
@@ -727,9 +727,9 @@
  "bloat": {
   "unused-import": 0,
   "unused-variable": 0,
-  "dead-def": 2,
+  "dead-def": 0,
   "duplicate": 0,
-  "orphan-param": 1,
+  "orphan-param": 0,
   "orphan-catalogue": 0,
   "orphan-interface": 0,
   "orphan-envelope": 0,
@@ -746,7 +746,7 @@
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 2.2
+   "s": 2.6
   },
   {
    "check": "interfaces",
@@ -758,18 +758,18 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 13.2
+   "s": 13.7
   },
   {
    "check": "mass/torque",
    "ok": true,
-   "note": "past wrist 555 g (head 353 g); worst static J1 3.37 J2 2.88 J3 0.87 N*m",
-   "s": 4.0
+   "note": "past wrist 550 g (head 357 g); worst static J1 3.36 J2 2.86 J3 0.87 N*m",
+   "s": 4.3
   },
   {
    "check": "catalogue",
    "ok": true,
-   "note": "25 keys, 196 purchased units match catalogue mass",
+   "note": "26 keys, 197 purchased units match catalogue mass",
    "s": 0.0
   },
   {
@@ -781,20 +781,20 @@
   {
    "check": "seating",
    "ok": true,
-   "note": "124 fasteners, 0 FAIL",
-   "s": 6.8
+   "note": "121 fasteners, 0 FAIL",
+   "s": 7.6
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "3 findings (dead-def 2, orphan-param 1), 55 kept",
-   "s": 3.4
+   "note": "0 findings (none), 81 kept",
+   "s": 3.8
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 57.2
+   "s": 62.6
   },
   {
    "check": "holes/eng",
@@ -809,5 +809,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 160.4
+ "elapsed_s": 169.7
 }

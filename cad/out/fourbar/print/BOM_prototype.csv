@@ -55,7 +55,7 @@ printed,Wrist_Shaft_Coupler,1,GRIPPER,PETG (or PLA),Wrist_Shaft_Coupler.stl,"606
 printed,Clevis_L_CF3,1,GRIPPER,PETG (or PLA); print flat,Clevis_L_CF3.stl,"3 mm CF plate (DXF), D-bore, 4x csk",printed in place of the production part
 printed,Clevis_R_CF3,1,GRIPPER,PETG (or PLA); print flat,Clevis_R_CF3.stl,"3 mm CF plate (DXF), D-bore",printed in place of the production part
 printed,Roll_Housing,1,GRIPPER,PETG (or PLA),Roll_Housing.stl,"PETG-CF print, M3 inserts",
-printed,Roll_Hub,1,HEAD,PETG (or PLA),Roll_Hub.stl,"6061 turned, D25 journal in 6805",printed in place of the production part
+printed,Roll_Hub,1,HEAD,PETG (or PLA),Roll_Hub.stl,"6061 turned, D20 journal in 6704",printed in place of the production part
 printed,Gripper_Palm,1,HEAD,PETG (or PLA),Gripper_Palm.stl,PETG-CF print (concept),
 printed,Jaw_Block_L,1,JAW_L,PETG (or PLA),Jaw_Block_L.stl,PETG-CF print (concept),
 printed,Finger_L_bot_CF3,1,JAW_L,PETG (or PLA); print flat,Finger_L_bot_CF3.stl,3 mm CF plate (concept),printed in place of the production part
@@ -85,12 +85,13 @@ printed,Link_RI_hi_CF3,1,LK_RI,PETG (or PLA); print flat,Link_RI_hi_CF3.stl,3 mm
 printed,Link_RI_bot_CF3,1,LK_RI,PETG (or PLA); print flat,Link_RI_bot_CF3.stl,3 mm CF plate (concept),printed in place of the production part
 purchased,6700ZZ,6,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,6701ZZ,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,6704ZZ,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,6804ZZ,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,6805ZZ,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,9271K56,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,BHCS M3x10,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x12,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x30,6,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,BHCS M3x5,8,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,BHCS M3x5,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x6,28,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x8,18,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,CLIP,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
@@ -105,6 +106,7 @@ purchased,Nyloc M4,6,,,,same as BOM.csv,see amazon_buy_list.csv (prototype colum
 purchased,PAN-M2x12,20,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,PCLIP,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,PIN-D4x30,16,,,,cut from stock,"Allow one stock pin per finished pin. Cut and deburr: 10 x PIN-D4x14, 1 x PIN-D4x17, 1 x PIN-D4x30, 4 x PIN-D4x8"
+purchased,SET,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,SHCS M4x12,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,SHCS M4x8,3,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,STS3215,5,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)

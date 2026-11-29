@@ -12,30 +12,30 @@
    "platform": "Windows",
    "freecad": "1.1.4"
   },
-  "implementation_sha256": "f585ae7093b38e5ee109709c3d09de02cf67aa1278d1d2e238fede5adc2bb4ed",
+  "implementation_sha256": "771d01798123ed4e0cf07a5d747e031dc89a021cc26752bdc3fe1974fb33768c",
   "inputs": [
    {
     "id": "design-inputs",
     "path": "evidence/build_guide.inputs.json",
-    "sha256": "ebb5f0406de92665e163f8a704710c8b1f4157ac873da3269e34255f96eab42d"
+    "sha256": "242abeb642f884ed6a3fd2ac14b7f7ab8c3798627cbcb7288d2c69ce979fd4d7"
    }
   ],
   "artifacts": [
    {
     "id": "BOM_prototype.csv",
     "path": "print/BOM_prototype.csv",
-    "sha256": "e9245ce5ac06c62eeb4fb17b0c17821eb23b94834d5615ac5d3e465fe6105011"
+    "sha256": "bc3b12003a1a09d12cffdd8f7cafcd45cc14e7c290b25e77e3d4064bec05850f"
    },
    {
     "id": "steps.json",
     "path": "build/steps.json",
-    "sha256": "3dfea75c50f6fb8d1af6397ad5b83a3fd7ef6fd6a4c3589624ff5a1eab7db22c"
+    "sha256": "c688dc5814a4945f9ac9946eaae216ebc1100b8224ac1638ce786825b2603c8c"
    }
   ],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-28T16:10:43",
-   "inputs_hash": "226d48fc38c4715f",
+   "time": "2026-11-29T12:17:00",
+   "inputs_hash": "d854a5cb66865647",
    "external_copies": [
     "docs/paper/build/steps.tex"
    ]

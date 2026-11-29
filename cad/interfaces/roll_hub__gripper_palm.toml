@@ -15,7 +15,7 @@ normal = [1.0, 0.0, 0.0]               # points from the hub into the palm
 [flange]
 od = 36.0                              # hub flange OD (r18)
 thickness = 3.0                        # x 62..65
-journal_od = 25.0                      # runs in the 6805 bearing behind the flange
+journal_od = 20.0                      # runs in the 6704 bearing behind the flange (params/wrist.toml roll_bearing)
 
 [pattern]
 radius = 15.25                         # bolt circle radius about the roll axis

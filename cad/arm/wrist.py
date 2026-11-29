@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Wrist: LEVEL (level member + J3 pitch STS3215 in its printed cradle), GRIPPER (pitch frame: shaft, clevis
-plates, roll housing with the J4 roll STS3215, 6805 bearing) and the roll hub shared by every gripper variant (roll_hub_parts, built from
+plates, roll housing with the J4 roll STS3215, 6704 bearing) and the roll hub shared by every gripper variant (roll_hub_parts, built from
 interfaces/roll_*.toml).  Roll-stage constants: HX, ROLL_Z, ROLL_XS.
 """
 from arm.core import *  # noqa: F401,F403
@@ -106,26 +106,36 @@ IF_HORN = iface.load("roll_horn__roll_hub")
 def roll_hub_parts():
     """Roll horn + 6061 roll hub + horn screws, shared by every gripper variant.  The two bolt patterns
     come from interfaces/roll_horn__roll_hub.toml (rear) and roll_hub__gripper_palm.toml (front)."""
-    out = [P("Servo_Horn_25T_roll", _to_roll_axis(H.sts_horn(J4_SEAT, -1)), "CAT", "HORN-25T", "alu", "supplied with the J4 STS3215")]
+    horn = _to_roll_axis(H.sts_horn(J4_SEAT, -1))
+    for h_ in horn:                             # supplied disc clocked with its holes on 0/90/180/270 (as the vendor part)
+        h_.rotate(V(0, 0, ROLL_Z), V(1, 0, 0), IF_HORN["pattern"]["angles_deg"][0] - 45.0)
+    out = [P("Servo_Horn_25T_roll", horn, "CAT", "HORN-25T", "alu", "supplied with the J4 STS3215")]
     fx, fl = IF_PALM.frame_x, IF_PALM["flange"]
-    hub = xcyl(49, fx - fl["thickness"], fl["journal_od"] / 2).fuse(xcyl(fx - fl["thickness"], fx, fl["od"] / 2)).cut(xcyl(52, fx + 1, 11))
-    hub = hub.cut(xcyl(48, 53, 3.0))           # rear wall = journal dia: the 6805 slides on from the rear
-    rx = IF_HORN.frame_x
-    for (y, z) in IF_HORN.points_yz():          # clearance through the rear wall to the horn
+    RB, rx = _W["roll_bearing"], IF_HORN.frame_x
+    x_wall = rx + RB["rear_wall"]                               # front of the rear wall (centre screw head face)
+    x_sh = RB["x0"] + RB["B"] + RB["shoulder_gap"]              # shoulder ahead of the bearing's inner race
+    # One piece, D20 journal through the 6704: it slides in from the front, onto the horn's set-screw studs.
+    hub = xcyl(rx, x_sh, fl["journal_od"] / 2).fuse(xcyl(x_sh, fx - fl["thickness"], RB["shoulder_d"] / 2))
+    hub = hub.fuse(xcyl(fx - fl["thickness"], fx, fl["od"] / 2)).cut(xcyl(x_wall, fx + 1, RB["hub_bore"] / 2))
+    hub = hub.cut(xcyl(rx - 1, x_wall + 0.5, IF_HORN["centre_screw"]["clearance_d"] / 2))
+    for (y, z) in IF_HORN.points_yz():          # stud holes through the rear wall
         hub = hub.cut(Part.makeCylinder(IF_HORN["side_b"]["clearance_d"] / 2, IF_HORN["side_b"]["depth"], V(rx - 1.0, y, z), V(1, 0, 0)))
     sa = IF_PALM["side_a"]
     for (y, z) in IF_PALM.points_yz():          # tapped M3 in the front flange only
         hub = hub.cut(Part.makeCylinder(sa["drill_d"] / 2, sa["drill_depth"], V(fx - fl["thickness"], y, z), V(1, 0, 0)))
-    out.append(Part_("Roll_Hub", hub, hub, "AL", "custom: 6061 turned, D25 journal in 6805", "alu"))
+    out.append(Part_("Roll_Hub", hub, hub, "AL", "custom: 6061 turned, D20 journal in 6704", "alu"))
     fz = IF_HORN["fastener"]
-    for i, (y, z) in enumerate(IF_HORN.points_yz()):     # hub -> roll horn (horn holes are tapped)
-        out.append(_xscrew("BHCS_M3x5_rollhorn_%d" % i, fz["head_face_x"], fz["length"], y, z, direction=-1))
+    for i, (y, z) in enumerate(IF_HORN.points_yz()):     # set-screw studs in the horn's tapped holes
+        st = Part.makeCylinder(0.41 * 3, fz["length"], V(fz["head_face_x"], y, z), V(1, 0, 0))
+        out.append(P("SET_M3x%d_rollhorn_%d" % (fz["length"], i), (st, st), "CAT", "SET", "steel"))
+    cs = IF_HORN["centre_screw"]
+    out.append(_xscrew("BHCS_M3x%d_rollhub" % cs["length"], cs["head_face_x"], cs["length"], 0.0, ROLL_Z, direction=-1))
     return out
 
 
 def body_gripper():
     """Pitch frame: wrist shaft + pitch horn/coupler, clevis plates, roll
-    housing with the J4 roll servo and the 6805 support bearing."""
+    housing with the J4 roll servo and the 6704 support bearing."""
     out = []
     # D10 shaft, stepped to D6 x 2 at the horn end so the coupler clears the commercial horn's PCD14 screws
     sh = ycyl(0, 0, -39.0, 27.0, 5.0).fuse(ycyl(0, 0, -43.0, -39.0, 3.0))     # D6 step clears the M3 BHCS heads too
@@ -184,7 +194,10 @@ def body_gripper():
             boss = boss.cut(box(inner - 1, -22, hz0, boss_end + 1, 22, z - _W["roll_tray"]["boss_flat"]))
         back = back.fuse(boss).cut(xcyl(rear - 1, boss_end + 1, IF_STS["case_screw"]["clearance_d"] / 2, y, z))
     hs = hs.fuse(back)
-    hs = hs.cut(xcyl(52, 61, 18.5))                                               # 6805 seat
+    RB = _W["roll_bearing"]
+    x_lip = RB["x0"] - RB["lip_t"]
+    hs = hs.fuse(box(x_lip, -22, hz0, RB["x0"], 22, hz1)).cut(xcyl(x_lip - 1, RB["x0"] + 1, RB["lip_d"] / 2))   # rear lip
+    hs = hs.cut(xcyl(RB["x0"], 61, RB["D"] / 2))                                   # 6704 seat, pressed in from the front
     for (x, z) in cl_holes:
         for sg in (-1, 1):                          # 2 mm inside boss: 4 mm wall for the 3.8 mm insert (94180A331)
             hs = hs.fuse(ycyl(x, z, sg * 20.0, sg * 18.0, 3.6))
@@ -197,9 +210,9 @@ def body_gripper():
     for p_ in sts_case_screws("J4", J4_SEAT, -1):
         v_, c_ = _to_roll_axis((p_.vis, p_.chk))
         out.append(Part_(p_.name, v_, c_, p_.kind, p_.src, p_.color, p_.note))
-    brg = [b_.copy() for b_ in H.bearing(25, 37, 7, 0, 1)[:2]]
+    brg = [b_.copy() for b_ in H.bearing(RB["d"], RB["D"], RB["B"], 0, 1)[:2]]
     for b_ in brg:
         b_.rotate(V(0, 0, 0), V(0, 0, 1), -90)
-        b_.translate(V(53.0, 0, ROLL_Z))
-    out.append(P("Brg_6805_Roll", brg, "CAT", "6805ZZ", "alu"))
+        b_.translate(V(RB["x0"], 0, ROLL_Z))
+    out.append(P("Brg_Roll_6704", brg, "CAT", "6704ZZ", "alu"))
     return out

@@ -137,7 +137,7 @@ Part & Qty & Prototype / description \\ \midrule
 Clevis\_L\_CF3 & 1 & print; production: 3 mm CF plate (DXF), D-bore, 4x csk \\
 Clevis\_R\_CF3 & 1 & print; production: 3 mm CF plate (DXF), D-bore \\
 Roll\_Housing & 1 & print; production: PETG-CF print, M3 inserts \\
-6805ZZ & 1 & Thin-section bearing 6805ZZ 25x37x7 (roll support) \\
+6704ZZ & 1 & Thin-section bearing 6704ZZ 20x27x4 (J4 roll support) \\
 BHCS M3x6 & 4 & ISO 7380 button head screw \\
 CSK M3x6 & 4 & ISO 10642 countersunk screw \\
 Insert M3 & 8 & M3 heat-set insert 4.0 x 4 \\
@@ -233,12 +233,13 @@ WASHER-D4 & 2 & D4 thrust washers either side of the palm ground layer \\
 \paragraph{Parts.} Mounts: gripper head.
 \begin{center}\footnotesize\begin{tabular}{@{}p{0.30\linewidth}rp{0.58\linewidth}@{}}\toprule
 Part & Qty & Prototype / description \\ \midrule
-Roll\_Hub & 1 & print; production: 6061 turned, D25 journal in 6805 \\
-BHCS M3x5 & 4 & ISO 7380 button head screw \\
+Roll\_Hub & 1 & print; production: 6061 turned, D20 journal in 6704 \\
+BHCS M3x10 & 1 & ISO 7380 button head screw \\
 BHCS M3x8 & 4 & ISO 7380 button head screw \\
 HORN-25T & 1 & 25T aluminium disc servo horn D19.95 \\
+SET & 4 & ISO 4026 flat-point socket set screw \\
 \bottomrule\end{tabular}\end{center}
-\paragraph{Stack on the roll axis,} from the rear ($-x$) forward: \texttt{Roll\_Housing} {\scriptsize(x -126.3\,..\,-74.8)}; \texttt{J4\_Roll\_Servo\_STS3215} {\scriptsize(x -123.2\,..\,-86.6)}; \texttt{Servo\_Horn\_25T\_roll} {\scriptsize(x -90.3\,..\,-85.8)}; \texttt{Roll\_Hub} {\scriptsize(x -85.8\,..\,-69.8)}; \texttt{Brg\_6805\_Roll} {\scriptsize(x -81.8\,..\,-74.8)}; \texttt{Gripper\_Palm} {\scriptsize(x -69.8\,..\,-37.8)}.}
+\paragraph{Stack on the roll axis,} from the rear ($-x$) forward: \texttt{Roll\_Housing} {\scriptsize(x -126.3\,..\,-74.8)}; \texttt{J4\_Roll\_Servo\_STS3215} {\scriptsize(x -123.2\,..\,-86.6)}; \texttt{BHCS\_M3x10\_rollhub} {\scriptsize(x -91.8\,..\,-78.8)}; \texttt{Servo\_Horn\_25T\_roll} {\scriptsize(x -90.3\,..\,-85.8)}; \texttt{4 x SET\_M3x5\_rollhorn} {\scriptsize(x -88.3\,..\,-83.3)}; \texttt{Roll\_Hub} {\scriptsize(x -85.8\,..\,-69.8)}; \texttt{Brg\_Roll\_6704} {\scriptsize(x -78.8\,..\,-74.8)}; \texttt{Gripper\_Palm} {\scriptsize(x -69.8\,..\,-37.8)}.}
 \expandafter\def\csname buildstep@chassis\endcsname{%
 \begin{center}\render{build_16_chassis.png}{0.62\linewidth}\\[-2pt]{\footnotesize Step 16: Mounting on the chassis. Orange: added in this step; blue: bench sub-assembly mounted; grey: already built.}\end{center}
 \paragraph{Parts.}

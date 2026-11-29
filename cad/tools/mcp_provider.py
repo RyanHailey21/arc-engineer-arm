@@ -57,7 +57,7 @@ def shapes(pose="STOW", which="chk", skip_cat=False, checked_only=True):
 # must be clear of the fixed parts. Sample at least every 0.5 mm so nothing thinner than that can be passed through.
 #   source = {"python": ".../mcp_provider.py", "function": "insert_shapes", "poses_function": "insert_poses",
 #             "args": {"moving": ["J4_Roll_Servo_STS3215", "Servo_Horn_25T_roll"], "fixed": ["Roll_Housing"],
-#                      "path": [[3.3, 0, 60], [3.3, 0, 0], [0, 0, 0]]}}
+#                      "path": [[2.8, 0, 60], [2.8, 0, 0], [0, 0, 0]]}}   # 2.8: the horn clears the 6804 rear lip
 #   interference_check(source, only="^(J4_Roll_Servo|Servo_Horn_25T_roll)", against="^Roll_Housing$")
 
 def insert_poses(path, step=0.5, **_):
