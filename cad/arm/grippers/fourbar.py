@@ -275,8 +275,8 @@ def _pad_zone(o, z0, z1, gap):
 
 def body_fb_jaw(s):
     """Jaw (left built, mirrored for s=-1) at the pipe grip: printed jaw block (coupler-pin layer between the
-    link layers, riser beyond the link ends, top finger), CF bottom finger, printed pad (R50 arc + 90 deg V) faced with adhesive rubber,
-    D6 standoffs through the pad, two coupler pins."""
+    link layers, riser beyond the link ends, top finger, and the grip faces: R50 arc + 90 deg V, RUBBER_T under the
+    bonded rubber), CF bottom finger on five inserts, two coupler pins."""
     XT = K["GRIP"]
     o = O_REF
     nm = "L" if s > 0 else "R"
@@ -287,8 +287,7 @@ def body_fb_jaw(s):
     top_y = ci[1] + r_ear                         # the outline's outer edge runs straight into the ears' tangent
     k = (top_y - (o + 16)) / 14.0
     poly = [(XT - 26, o - 8), (XT + 26, o - 8), (XT + 26, o + 16), (XT + 26 - 18 * k, top_y), (XT - 26, top_y)]
-    pad_holes = [(XT - 12.0, o + 9.0), (XT + 12.0, o + 9.0)]
-    post = []          # the rear D6 post is gone: the C-frame wall holds the pad's back (wall inserts replace it)
+    pad_holes = [(XT - 12.0, o + 9.0), (XT + 12.0, o + 9.0)]   # where the pad's standoffs were: now two more inserts
     ins = [(XT + dx, o + dy) for dx, dy in FB["WALL_INSERTS"]]
 
     def outline(z0, z1, block=False):
@@ -309,8 +308,10 @@ def body_fb_jaw(s):
         t = min(tps, key=lambda q: q[0])
         f = f.fuse(zprism([(ax, ay), t, cd, (ax, cd[1])], z0, z1))
         f = f.removeSplitter()
-        f = f.cut(Part.makeCylinder(PAD_R + 2.0, 200, V(XT, o - PAD_R, z0 - 100)))        # object space (R52)
-        f = f.cut(_vprism(XT, o + NOTCH + 2.0 * math.sqrt(2), z0 - 1, z1 + 1))
+        # object space: the rubber's back face (R PAD_R + RUBBER_T, the V RUBBER_T*sqrt2 deeper), which is also the
+        # block's own grip faces under the bonded rubber (the separate pad is gone, 2026-11-29)
+        f = f.cut(Part.makeCylinder(PAD_R + RUBBER_T, 200, V(XT, o - PAD_R, z0 - 100)))
+        f = f.cut(_vprism(XT, o + NOTCH + RUBBER_T * math.sqrt(2), z0 - 1, z1 + 1))
         f = fillet_z(f.removeSplitter(), 1.5)
         if block:   # after the R1.5 pass (which leaves this outline sharp, like the printed finger and Fusion)
             q = math.sqrt(0.5) * r_ear
@@ -373,9 +374,17 @@ def body_fb_jaw(s):
     for p in (cd, ci):
         blk = blk.cut(zc(p[0], p[1], g0 - 1, g1 + 1, FB["PIN_R"] + 0.05))
         blk = blk.cut(zc(p[0], p[1], FB["ZLB"][1], FB["ZLUG"][1] + 0.5, FB["PIN_R"] + 0.05))
-    for (x, y) in pad_holes:
-        blk = blk.cut(zc(x, y, FB["ZFT"][0] - 1, FB["ZFT"][1] + 1, 1.65))
-    for (x, y) in ins:
+    # The grip faces are the block's own (2026-11-29): the separate printed pad, its two D6 standoffs and their screws
+    # are gone now that the rubber is bonded on. The pocket is filled back (pad footprint + WALL_GAP, as cut above) and
+    # the contact faces are cut RUBBER_T behind the grip surface (R PAD_R + RUBBER_T, the V-notch RUBBER_T*sqrt2
+    # deeper), so the rubber face still sits on PAD_R / NOTCH and 'jaw' and the grip checks hold.
+    zone = _pad_zone(o, FB["ZPAD"][0], FB["ZPAD"][1], FB["WALL_GAP"]).cut(box(XT + 26 - 0.8, -200, -100, 300, 200, 100))
+    fill = zone.common(outline(FB["ZPAD"][0], FB["ZPAD"][1]))
+    # the old pad's back-corner notch round the drive-pin ear stays: the drive link's boss turns there in the bottom
+    # link layer, and above the lug plate it keeps the fill clear of the pin bore
+    fill = fill.cut(zc(cd[0], cd[1], -100, 100, r_ear + FB["WALL_GAP"]))
+    blk = blk.fuse(fill)
+    for (x, y) in ins + pad_holes:
         blk = blk.cut(zc(x, y, zb0 - 1, zb0 + 4.0, 2.0))                                  # heat-set insert bores
     blk = blk.removeSplitter()
     out.append(Part_("Jaw_Block_" + nm, blk, blk, "PRINT", "custom: PETG-CF print (concept)", "pla",
@@ -388,28 +397,15 @@ def body_fb_jaw(s):
     for (x, y) in ins + pad_holes:
         fb = fb.cut(zc(x, y, FB["ZFB"][0] - 1, FB["ZFB"][1] + 1, 1.65))
     out.append(Part_("Finger_%s_bot_CF3" % nm, fb, fb, "CF", "custom: 3 mm CF plate (concept)", "cf"))
-    for i, (x, y) in enumerate(ins):
+    for i, (x, y) in enumerate(ins + pad_holes):    # the bottom CF finger: five M3 screws into the block's inserts
         out.append(P("Insert_M3_wall_%s%d" % (nm, i), to_z((ring(0, 0, 0, 4, 2.0, 1.25),) * 2, x, y, FB["ZFB"][1]),
                      "CAT", "INSERT", "brass"))
         out.append(P("BHCS_M3x6_wall_%s%d" % (nm, i), to_z(H.screw("BHCS", 3, 6, 0, 1), x, y, FB["ZFB"][0]), "CAT", "BHCS", "steel"))
-    # rigid printed pad (PLA/PETG), its faces RUBBER_T behind the contact faces; the rubber sheet stuck on them
-    # (arc and both V flanks) brings the grip surface back to PAD_R / NOTCH, so 'jaw' and the grip checks hold
-    pad = _pad_shape(o, *FB["ZPAD"], t=RUBBER_T)
-    pad = pad.cut(zc(cd[0], cd[1], -60, 60, r_ear + FB["WALL_GAP"]))       # back-corner notch round the drive-pin ear
-    for (x, y) in pad_holes:
-        pad = pad.cut(zc(x, y, -40, 40, 3.1))
-    out.append(Part_("Pad_%s" % nm, pad, pad, "PRINT",
-                     "custom: PLA/PETG print, R50 arc + 90 deg V, faces %g mm under the rubber" % RUBBER_T, "pla"))
+    # rubber sheet bonded on the block's grip faces (arc and both V flanks): its face is the grip surface PAD_R / NOTCH
     skin = _pad_shape(o, *FB["ZPAD"]).cut(_pad_shape(o, FB["ZPAD"][0] - 1, FB["ZPAD"][1] + 1, t=RUBBER_T))
     out.append(Part_("Grip_Rubber_%s" % nm, skin, skin, "RUBBER",
-                     "custom: %g mm solid neoprene sheet (40-60A), bonded (transfer tape or CA), strips on the R50 arc and both V flanks"
+                     "custom: %g mm solid neoprene sheet (40-60A), bonded (transfer tape or CA) on the jaw block's arc and both V flanks"
                      % RUBBER_T, "pad"))
-    for i, (x, y) in enumerate(pad_holes + post):
-        st = zc(x, y, FB["ZPAD"][0], FB["ZPAD"][1], 3.0).cut(zc(x, y, -40, 40, 1.26))
-        out.append(Part_("Standoff_D6_%s%d" % (nm, i), st, st, "AL", "custom: 6061 D6 standoff, M3 both ends", "alu"))
-        # M3x6 button heads clamp the top finger (z 20..23) and the bottom CF finger (z -29..-26) to the standoff
-        out.append(P("BHCS_M3x6_fingtop%s_%d" % (nm, i), to_z(H.screw("BHCS", 3, 6, 0, -1), x, y, FB["ZFT"][1]), "CAT", "BHCS", "steel"))
-        out.append(P("BHCS_M3x6_fingbot%s_%d" % (nm, i), to_z(H.screw("BHCS", 3, 6, 0, 1), x, y, FB["ZFB"][0]), "CAT", "BHCS", "steel"))
     for i, p in enumerate((cd, ci)):
         z0 = FB["ZL0"][0] - 0.1                     # stock 4 x 14 dowel, 0.4 mm above the top finger
         pin = zc(p[0], p[1], z0, z0 + 14.0, FB["PIN_R"])

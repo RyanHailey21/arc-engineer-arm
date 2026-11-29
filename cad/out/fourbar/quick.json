@@ -553,29 +553,29 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1254.3,
-  "past_wrist_g": 549.5,
-  "head_g": 356.7,
+  "arm_g": 1249.2,
+  "past_wrist_g": 544.4,
+  "head_g": 351.6,
   "worst_static_Nm": {
-   "J1": 3.36,
-   "J2": 2.86,
-   "J3": 0.87,
-   "J4": 0.04
+   "J1": 3.35,
+   "J2": 2.84,
+   "J3": 0.86,
+   "J4": 0.05
   },
   "rated_utilisation": {
-   "J1": 0.802,
-   "J2": 0.682,
-   "J3": 0.591,
-   "J4": 0.03
+   "J1": 0.798,
+   "J2": 0.679,
+   "J3": 0.585,
+   "J4": 0.031
   },
   "poses": [
    {
     "pose": "STOW",
     "payload_g": 0.0,
     "tau": [
-     -3.13,
-     2.39,
-     0.43,
+     -3.11,
+     2.37,
+     0.42,
      0.04
     ]
    },
@@ -583,9 +583,9 @@
     "pose": "DONUT_APPROACH",
     "payload_g": 0.0,
     "tau": [
-     -1.44,
-     1.98,
-     0.42,
+     -1.43,
+     1.97,
+     0.41,
      0.04
     ]
    },
@@ -594,7 +594,7 @@
     "payload_g": 0.0,
     "tau": [
      -0.32,
-     1.19,
+     1.18,
      0.42,
      0.04
     ]
@@ -603,9 +603,9 @@
     "pose": "DONUT_LIFT",
     "payload_g": 300.0,
     "tau": [
-     -1.76,
-     2.73,
-     0.87,
+     -1.75,
+     2.72,
+     0.86,
      0.04
     ]
    },
@@ -613,9 +613,9 @@
     "pose": "DONUT_LIFT_ROLL+",
     "payload_g": 300.0,
     "tau": [
-     -1.76,
-     2.73,
-     0.87,
+     -1.75,
+     2.72,
+     0.86,
      0.04
     ]
    },
@@ -623,9 +623,9 @@
     "pose": "DONUT_LIFT_ROLL-",
     "payload_g": 300.0,
     "tau": [
-     -1.76,
-     2.73,
-     0.87,
+     -1.75,
+     2.72,
+     0.86,
      0.03
     ]
    },
@@ -633,9 +633,9 @@
     "pose": "DONUT_PLACE",
     "payload_g": 300.0,
     "tau": [
-     3.36,
-     0.45,
-     0.87,
+     3.35,
+     0.44,
+     0.86,
      0.04
     ]
    },
@@ -643,9 +643,9 @@
     "pose": "PIPE_APPROACH",
     "payload_g": 0.0,
     "tau": [
-     -3.21,
-     2.12,
-     0.43,
+     -3.19,
+     2.11,
+     0.42,
      0.04
     ]
    },
@@ -653,9 +653,9 @@
     "pose": "PIPE_GRASP",
     "payload_g": 0.0,
     "tau": [
-     -2.85,
-     2.36,
-     0.42,
+     -2.83,
+     2.34,
+     0.41,
      0.04
     ]
    },
@@ -663,9 +663,9 @@
     "pose": "PIPE_GRASP_ROLL+",
     "payload_g": 0.0,
     "tau": [
-     -2.85,
-     2.36,
-     0.42,
+     -2.83,
+     2.34,
+     0.41,
      0.02
     ]
    },
@@ -673,10 +673,10 @@
     "pose": "PIPE_GRASP_ROLL-",
     "payload_g": 0.0,
     "tau": [
-     -2.85,
-     2.36,
-     0.42,
-     0.04
+     -2.83,
+     2.34,
+     0.41,
+     0.05
     ]
    },
    {
@@ -684,8 +684,8 @@
     "payload_g": 165.0,
     "tau": [
      -2.11,
-     2.0,
-     0.67,
+     1.99,
+     0.66,
      0.04
     ]
    },
@@ -694,8 +694,8 @@
     "payload_g": 165.0,
     "tau": [
      -0.51,
-     2.86,
-     0.35,
+     2.84,
+     0.34,
      0.0
     ]
    },
@@ -704,7 +704,7 @@
     "payload_g": 165.0,
     "tau": [
      -0.51,
-     2.86,
+     2.84,
      -0.02,
      0.0
     ]
@@ -737,16 +737,34 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [],
+  "parts": [
+   "JAW_L/BHCS_M3x6_wall_L3",
+   "JAW_L/BHCS_M3x6_wall_L4",
+   "JAW_L/Finger_L_bot_CF3",
+   "JAW_L/Insert_M3_wall_L3",
+   "JAW_L/Insert_M3_wall_L4",
+   "JAW_L/Jaw_Block_L",
+   "JAW_R/BHCS_M3x6_wall_R3",
+   "JAW_R/BHCS_M3x6_wall_R4",
+   "JAW_R/Finger_R_bot_CF3",
+   "JAW_R/Insert_M3_wall_R3",
+   "JAW_R/Insert_M3_wall_R4",
+   "JAW_R/Jaw_Block_R"
+  ],
   "fails": []
  },
- "changed_step": [],
+ "changed_step": [
+  "Jaw_Block_L",
+  "Finger_L_bot_CF3",
+  "Jaw_Block_R",
+  "Finger_R_bot_CF3"
+ ],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 2.6
+   "s": 2.4
   },
   {
    "check": "interfaces",
@@ -758,13 +776,13 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 13.7
+   "s": 13.6
   },
   {
    "check": "mass/torque",
    "ok": true,
-   "note": "past wrist 550 g (head 357 g); worst static J1 3.36 J2 2.86 J3 0.87 N*m",
-   "s": 4.3
+   "note": "past wrist 544 g (head 352 g); worst static J1 3.35 J2 2.84 J3 0.86 N*m",
+   "s": 4.5
   },
   {
    "check": "catalogue",
@@ -781,33 +799,33 @@
   {
    "check": "seating",
    "ok": true,
-   "note": "121 fasteners, 0 FAIL",
+   "note": "117 fasteners, 0 FAIL",
    "s": 7.6
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "0 findings (none), 81 kept",
+   "note": "0 findings (none), 82 kept",
    "s": 3.8
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "MATCH",
-   "s": 62.6
+   "note": "CHANGED (82 differences; re-record if intended)",
+   "s": 64.4
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "no changed parts",
-   "s": 0.0
+   "note": "12 changed parts (4 made): 28 holes, 0 tapped holes; 0 FAIL",
+   "s": 7.3
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+   "note": "4 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 169.7
+ "elapsed_s": 180.3
 }

@@ -69,7 +69,7 @@ J4 then orient the gripper (Fig.~\ref{fig:renders}).
 \paragraph{Gripper.} A parallel four-bar moves each jaw; meshed acetal sector gears synchronise the two jaws, so the
 pads stay parallel and centred. Each jaw is a C-frame held by link layers at its top and bottom, so a grip load low
 on the pad does not tilt it. One STS3215 closes the jaws. A torsion spring opens them when the servo is unpowered.
-Each printed pad has a V-notch for the pipe and an R50 arc for the donut, faced with 1.6\,mm neoprene sheet.
+Each printed jaw block has a V-notch for the pipe and an R50 arc for the donut, faced with 1.6\,mm neoprene sheet.
 
 \paragraph{Actuators and revisions.} Table~\ref{tab:specs} lists the main figures. Revision~B drives J1 and J2 with
 an STS3215 through a printed m2 18T/54T stage. Revision~A is identical except for the base: a DM-J4340 is bolted
@@ -266,7 +266,7 @@ and \ProtoHalves{} are printed in two halves and glued. The neoprene grip faces 
   \item \textbf{Printed shafts.} The printed D10 elbow and wrist shafts carry the e-clip grooves. If a printed groove
   doesn't hold its clip, cut the shaft from the D10 steel rod (the optional buy-list line).
   \item \textbf{Shims.} Measure the printed 0.5\,mm washers and shims. Sand or reprint any that are thicker than 0.55\,mm.
-  \item \textbf{Grip faces.} Cut the neoprene into strips for the R50 arc and both V flanks of each pad, and bond them with
+  \item \textbf{Grip faces.} Cut the neoprene into strips for the R50 arc and both V flanks of each jaw block, and bond them with
   transfer tape. Their outer face is the grip surface (\texttt{Grip\_Rubber\_L/R}).
 \end{enumerate}
 
@@ -384,11 +384,10 @@ Check the level keeping by hand: as the upper arm and forearm move, the level me
 a rod is on the wrong hole or a hex is a flat out.
 \steplater
 
-\step{Jaws and pads (bench)}{jaws}
-For each jaw, set the pad (with its neoprene) on the bottom finger plate. Thread the two D6 standoffs through the
-pad. Screw the finger plate to the jaw block's wall (three screws into the wall's inserts) and to the bottom of the
-standoffs; the top screws fix the standoffs to the block's top. Press the coupler pins
-into the jaw block. They run in the links.
+\step{Jaws and grip rubber (bench)}{jaws}
+For each jaw, bond the neoprene strips on the jaw block's arc and V flanks. Screw the bottom finger plate to the
+block with five M3$\times$6 button heads into its inserts. Press the coupler pins into the jaw block. They run in
+the links.
 \steplater
 
 \step{Gripper head: palm, servo, links, spring (bench)}{head}
