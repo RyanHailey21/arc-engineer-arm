@@ -1,4 +1,4 @@
-Hole edge-distance check (custom parts): 231 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 43 warn (wall < max(1.5 mm, 0.5 d))
+Hole edge-distance check (custom parts): 235 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 48 warn (wall < max(1.5 mm, 0.5 d))
 WARN   Drive_Frame_L                D2.4 at (-64.2, -104.4, 171.5)  wall 1.14 mm
 WARN   Drive_Frame_L                D2.4 at (-74.4, -104.4, 153.7)  wall 1.14 mm
 WARN   Drive_Frame_L                D2.4 at (-85.3, -104.4, 183.7)  wall 1.14 mm
@@ -7,14 +7,17 @@ WARN   Drive_Frame_R                D2.4 at (-64.2, 104.4, 171.5)  wall 1.14 mm
 WARN   Drive_Frame_R                D2.4 at (-74.4, 104.4, 153.7)  wall 1.14 mm
 WARN   Drive_Frame_R                D2.4 at (-85.3, 104.4, 183.7)  wall 1.14 mm
 WARN   Drive_Frame_R                D2.4 at (-95.6, 104.4, 166.0)  wall 1.14 mm
-WARN   Jaw_Block_L                  D3.3 at (139.0, 15.9, 19.0)  wall 1.35 mm
-WARN   Jaw_Block_R                  D3.3 at (139.0, -15.9, 19.0)  wall 1.35 mm
-WARN   Level_Hub_Elbow              D10.6 at (0.0, -43.0, 0.0)  wall 4.40 mm
-WARN   Level_Hub_Wrist              D10.6 at (0.0, -43.0, 0.0)  wall 4.40 mm
-WARN   Pad_L                        D6.2 at (139.0, 15.9, -40.0)  wall 1.66 mm
-WARN   Pad_L                        D6.2 at (163.0, 15.9, -40.0)  wall 1.66 mm
-WARN   Pad_R                        D6.2 at (139.0, -15.9, -40.0)  wall 1.66 mm
-WARN   Pad_R                        D6.2 at (163.0, -15.9, -40.0)  wall 1.66 mm
+WARN   Gripper_Palm                 D2.4 at (71.8, 46.8, -22.5)  wall 1.05 mm
+WARN   Gripper_Palm                 D2.4 at (71.8, 71.2, -22.5)  wall 1.05 mm
+WARN   Gripper_Palm                 D2.4 at (92.2, 46.8, -22.5)  wall 1.05 mm
+WARN   Gripper_Palm                 D2.4 at (92.2, 71.2, -22.5)  wall 1.05 mm
+WARN   Gripper_Palm                 D4.8 at (92.2, 46.8, -22.5)  wall 2.35 mm
+WARN   Jaw_Block_L                  D4.1 at (123.7, 16.9, 26.0)  wall 1.71 mm
+WARN   Jaw_Block_R                  D4.1 at (123.7, -16.9, 26.0)  wall 1.71 mm
+WARN   Level_Hub_Elbow              D10.6 at (0.0, -43.0, 0.0)  wall 4.44 mm
+WARN   Level_Hub_Wrist              D10.6 at (0.0, -43.0, 0.0)  wall 4.44 mm
+WARN   Link_LD_lo_CF3               D4.1 at (82.0, 38.5, 22.5)  wall 1.78 mm
+WARN   Link_LD_lo_CF3               D6.3 at (82.0, 38.5, 22.5)  wall 1.26 mm
 WARN   Pinion_m2_18T_J1             D4.0 at (-97.6, -83.0, 179.0)  wall 2.00 mm
 WARN   Pinion_m2_18T_J1             D6.0 at (-104.4, -57.0, 177.2)  wall 2.00 mm
 WARN   Pinion_m2_18T_J1             D6.0 at (-90.9, -57.0, 180.8)  wall 2.00 mm
@@ -31,13 +34,15 @@ WARN   Rod_2_CF4                    D10.0 at (0.0, -36.0, 0.0)  wall 3.00 mm
 WARN   Rod_2_CF4                    D10.0 at (350.0, -36.0, 0.0)  wall 3.00 mm
 WARN   Rod_AB_CF3                   D10.0 at (0.0, 26.5, 0.0)  wall 3.50 mm
 WARN   Rod_AB_CF3                   D10.0 at (340.0, 26.5, 0.0)  wall 3.50 mm
-WARN   Roll_Housing                 D2.4 at (7.6, -10.2, 27.8)  wall 1.14 mm
-WARN   Roll_Housing                 D2.4 at (7.6, -10.2, 3.3)  wall 1.14 mm
-WARN   Roll_Housing                 D2.4 at (7.6, 10.2, 27.8)  wall 1.14 mm
-WARN   Roll_Housing                 D2.4 at (7.6, 10.2, 3.3)  wall 1.14 mm
+WARN   Roll_Housing                 D2.4 at (7.6, -10.2, 27.8)  wall 1.35 mm
+WARN   Roll_Housing                 D2.4 at (7.6, 10.2, 27.8)  wall 1.35 mm
 WARN   Roll_Hub                     D2.5 at (62.0, -10.8, -15.8)  wall 1.50 mm
 WARN   Roll_Hub                     D2.5 at (62.0, 10.8, -15.8)  wall 1.50 mm
-WARN   Roll_Hub                     D6.0 at (48.0, 0.0, -5.0)  wall 2.35 mm
+WARN   Roll_Hub                     D3.3 at (48.0, -0.0, -12.0)  wall 1.35 mm
+WARN   Roll_Hub                     D3.3 at (48.0, -7.0, -5.0)  wall 1.35 mm
+WARN   Roll_Hub                     D3.3 at (48.0, 0.0, 2.0)  wall 1.35 mm
+WARN   Roll_Hub                     D3.3 at (48.0, 7.0, -5.0)  wall 1.35 mm
+WARN   Roll_Hub                     D8.0 at (53.0, 0.0, -5.0)  wall 1.41 mm
 WARN   Wrist_Servo_Cradle           D2.4 at (-12.3, -84.4, -4.7)  wall 1.14 mm
 WARN   Wrist_Servo_Cradle           D2.4 at (-2.1, -84.4, 13.0)  wall 1.14 mm
 WARN   Wrist_Servo_Cradle           D2.4 at (-23.2, -84.4, 25.3)  wall 1.14 mm

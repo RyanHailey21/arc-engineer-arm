@@ -93,10 +93,10 @@
   "files": [
    "hole_report.txt"
   ],
-  "inputs_hash": "0e83b73c444b1a33",
-  "note": "Hole edge-distance check (custom parts): 235 holes -> 0 broken-out, 2 fail (wall < 1.0 mm), 46 warn (wall < max(1.5 mm, 0.5 d))",
-  "status": "FAIL",
-  "time": "2026-11-29T12:54:45"
+  "inputs_hash": "3fddfac32ade1e43",
+  "note": "Hole edge-distance check (custom parts): 235 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 48 warn (wall < max(1.5 mm, 0.5 d))",
+  "status": "WARN",
+  "time": "2026-11-29T14:43:11"
  },
  "interference_full": {
   "evidence": "interference_full.evidence.json",

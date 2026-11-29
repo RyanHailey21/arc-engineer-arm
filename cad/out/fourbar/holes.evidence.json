@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "holes",
   "status": "pass",
-  "reason": "WARN: Hole edge-distance check (custom parts): 231 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 43 warn (wall < max(1.5 mm, 0.5 d))",
-  "scope": "Hole edge-distance check (custom parts): 231 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 43 warn (wall < max(1.5 mm, 0.5 d))",
+  "reason": "WARN: Hole edge-distance check (custom parts): 235 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 48 warn (wall < max(1.5 mm, 0.5 d))",
+  "scope": "Hole edge-distance check (custom parts): 235 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 48 warn (wall < max(1.5 mm, 0.5 d))",
   "versions": {
    "python": "3.11.14",
    "platform": "Windows",
@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/holes.inputs.json",
-    "sha256": "02a5f503af0b09bfa6294f85b527c62554864a4e3fa9272dd31305dc9d4f5de5"
+    "sha256": "49d0f4016544de8fc704b27cf0a1f40b4146abf43f1906ef379e5f6437a66b73"
    }
   ],
   "artifacts": [
    {
     "id": "hole_report.txt",
     "path": "hole_report.txt",
-    "sha256": "a569fda1cc045aabb5ceb8c10fa6d137ae2084d96d35d812ee24074d6ff67cb5"
+    "sha256": "acb568763bc22e14682be21fc8e70a2cd29f53078e0584bec73ff2151d69677b"
    }
   ],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-28T06:21:44",
-   "inputs_hash": "0b2d1747b16335e9",
+   "time": "2026-11-29T14:43:11",
+   "inputs_hash": "3fddfac32ade1e43",
    "external_copies": []
   }
  }
