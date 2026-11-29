@@ -21,8 +21,8 @@ component,qty,material,mass_g,source_id,source_version
 "Crank_CF3",1,"CF plate 3K",7.628,urn:adsk.wipprod:dm.lineage:7CHGS6VTS_SBmQ6dtH8Gaw,2
 "Drive_Frame_L",1,"PETG-CF print (effective)",78.838,urn:adsk.wipprod:dm.lineage:bdVHsxilSuCqq-mmtyTgJQ,4
 "Drive_Frame_R",1,"PETG-CF print (effective)",78.838,urn:adsk.wipprod:dm.lineage:VOWT5u8ES7eDkASYcVVM7g,3
-"Drive_Gear_m2_54T_J1",1,"PA12 print (effective)",49.007,urn:adsk.wipprod:dm.lineage:YYaXD_PhSYuKai5g2VsPlg,2
-"Drive_Gear_m2_54T_J2",1,"PA12 print (effective)",49.007,urn:adsk.wipprod:dm.lineage:3S8yaur4QmG9W8i_Qld0xA,2
+"Drive_Gear_m2_54T_J1",1,"PA12 print (effective)",48.148,urn:adsk.wipprod:dm.lineage:YYaXD_PhSYuKai5g2VsPlg,3
+"Drive_Gear_m2_54T_J2",1,"PA12 print (effective)",48.148,urn:adsk.wipprod:dm.lineage:3S8yaur4QmG9W8i_Qld0xA,3
 "ECLIP",3,"ECLIP (catalogue mass)",0.300,urn:adsk.wipprod:dm.lineage:EaHeYLbYRbaQyxS6jQM3bQ,3
 "Elbow_Shaft_D10x101",1,"Steel 7.85",61.679,urn:adsk.wipprod:dm.lineage:PpjofDiJRPGpTPLWhu_Tyg,2
 "FA_Standoff_D8_0",1,"Aluminum 6061",4.027,urn:adsk.wipprod:dm.lineage:_yi_dJQ8RGe68clPWb2M7w,2
@@ -36,8 +36,8 @@ component,qty,material,mass_g,source_id,source_version
 "Grip_Rubber_R",1,"Neoprene, adhesive-backed (1.30 g per cm3)",4.837,urn:adsk.wipprod:dm.lineage:op6EtJkQT227BJwocqFP0Q,1
 "Gripper_Palm",1,"PETG-CF print (effective)",61.626,urn:adsk.wipprod:dm.lineage:wxfNb0iAT2iXjeidN2u2mg,5
 "INSERT",22,"INSERT (catalogue mass)",0.300,urn:adsk.wipprod:dm.lineage:Gb7W_OS_Q7Oim2wk-y7I9Q,3
-"J1_Output_Hub",1,"Aluminum 6061",33.609,urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ,3
-"J2_Output_Hub_Journal",1,"Aluminum 6061",37.053,urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ,3
+"J1_Output_Hub",1,"Aluminum 6061",37.097,urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ,4
+"J2_Output_Hub_Journal",1,"Aluminum 6061",40.540,urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ,4
 "Jaw_Block_L",1,"PETG-CF print (effective)",48.696,urn:adsk.wipprod:dm.lineage:9jxUozqyT_qs53a9IWErsw,5
 "Jaw_Block_R",1,"PETG-CF print (effective)",48.695,urn:adsk.wipprod:dm.lineage:-FqalFr9QmueYJfkrbNhSw,5
 "LK_LD",1,"Steel",20.544,None,None

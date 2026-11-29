@@ -60,12 +60,12 @@
 ],
 "edges": 39,
 "faces": 15,
-"fdig": "494dabb729a8",
-"vol": 58376.011
+"fdig": "bf25753e6077",
+"vol": 57232.988
 },
 "kind": "PRINT",
-"mass_g": 43.782,
-"src": "custom: PA12 / PETG-CF print, m2 54T, 19 AF hex bore",
+"mass_g": 42.925,
+"src": "custom: PA12 / PETG-CF print, m2 54T, 22.5 AF hex bore",
 "vis": {
 "bb": [
 -55.9452,
@@ -82,8 +82,8 @@
 ],
 "edges": 2952,
 "faces": 986,
-"fdig": "ecb5a490d71b",
-"vol": 65340.107
+"fdig": "35a27385a81c",
+"vol": 64197.084
 }
 },
 "CRANK/J2_Output_Hub_Journal": {
@@ -97,17 +97,17 @@
 19.5
 ],
 "com": [
--0.0021,
-53.8284,
+-0.002,
+54.2851,
 -0.0
 ],
-"edges": 67,
-"faces": 33,
-"fdig": "1c823dfb2aa8",
-"vol": 13723.304
+"edges": 46,
+"faces": 24,
+"fdig": "a79d3e0dd187",
+"vol": 15014.955
 },
 "kind": "AL",
-"mass_g": 37.053,
+"mass_g": 40.54,
 "src": "custom: 6061 turned + milled hex",
 "vis": {
 "bb": [
@@ -119,14 +119,14 @@
 19.5
 ],
 "com": [
--0.0021,
-53.8284,
+-0.002,
+54.2851,
 -0.0
 ],
-"edges": 67,
-"faces": 33,
-"fdig": "1c823dfb2aa8",
-"vol": 13723.304
+"edges": 46,
+"faces": 24,
+"fdig": "a79d3e0dd187",
+"vol": 15014.955
 }
 },
 "CRANK/Nyloc_M4_A": {
@@ -11412,12 +11412,12 @@
 ],
 "edges": 39,
 "faces": 15,
-"fdig": "e276e0fe2c73",
-"vol": 58376.011
+"fdig": "5cbfb9bd4a1d",
+"vol": 57232.988
 },
 "kind": "PRINT",
-"mass_g": 43.782,
-"src": "custom: PA12 / PETG-CF print, m2 54T, 19 AF hex bore",
+"mass_g": 42.925,
+"src": "custom: PA12 / PETG-CF print, m2 54T, 22.5 AF hex bore",
 "vis": {
 "bb": [
 -55.9452,
@@ -11430,12 +11430,12 @@
 "com": [
 0.0,
 -58.5,
--0.0
+0.0
 ],
 "edges": 2952,
 "faces": 986,
-"fdig": "115134cf1460",
-"vol": 65340.107
+"fdig": "eb60484a504a",
+"vol": 64197.084
 }
 },
 "UPPER/J1_Output_Hub": {
@@ -11450,16 +11450,16 @@
 ],
 "com": [
 -0.0,
--55.3088,
+-55.6687,
 -0.0
 ],
-"edges": 66,
-"faces": 35,
-"fdig": "090724e2c082",
-"vol": 12447.83
+"edges": 45,
+"faces": 26,
+"fdig": "f8bf8ec6413c",
+"vol": 13739.481
 },
 "kind": "AL",
-"mass_g": 33.609,
+"mass_g": 37.097,
 "src": "custom: 6061 turned + milled hex",
 "vis": {
 "bb": [
@@ -11472,13 +11472,13 @@
 ],
 "com": [
 -0.0,
--55.3088,
+-55.6687,
 -0.0
 ],
-"edges": 66,
-"faces": 35,
-"fdig": "090724e2c082",
-"vol": 12447.83
+"edges": 45,
+"faces": 26,
+"fdig": "f8bf8ec6413c",
+"vol": 13739.481
 }
 },
 "UPPER/PClip_UA_0": {
@@ -13311,7 +13311,7 @@
 }
 },
 "totals": {
-"mass_g": 2033.75,
+"mass_g": 2039.01,
 "n_parts": 275
 },
 "variant": "fourbar"

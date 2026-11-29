@@ -169,7 +169,7 @@ def _geared_tower_side(side, sgn):
 
 def motor_hub(sgn, journal=False):
     """J1/J2 output hub (6061, turned): flange inside the tower bore, then the stub (interfaces/base_hub__drive.toml)
-    - D28 collar, 19 AF hex for the 54T gear, D20 journal in the drive frame's 6804, M4 tapped end.
+    - D28 collar, 22.5 AF hex for the 54T gear, D22 race shoulder, D20 journal in the drive frame's 6804, M4 tapped end.
     J1: 3x M3 tapped PCD20 for UA-L + pilot.  J2: D12 h6 journal through UA-R 6701 to the crank.
     BASE_DRIVE=DIRECT: the flange-only hub on the DM-J4340 output flange instead (dm_hub)."""
     if BASE_DRIVE == "DIRECT":
@@ -180,6 +180,7 @@ def motor_hub(sgn, journal=False):
     h = ycyl(0, 0, y_fl, y_in, HUB_R)
     h = h.fuse(ycyl(0, 0, sgn * st["collar_y"][0], sgn * st["collar_y"][1], st["collar_d"] / 2))
     h = h.fuse(hexhole(st["hex_af"], 0, 0, sgn * st["hex_y"][0], sgn * st["hex_y"][1]))
+    h = h.fuse(ycyl(0, 0, sgn * st["shoulder_y"][0], sgn * st["shoulder_y"][1], st["shoulder_d"] / 2))   # race shoulder
     h = h.fuse(ycyl(0, 0, sgn * st["journal_y"][0], sgn * st["journal_y"][1], st["journal_d"] / 2))
     h = h.cut(ycyl(0, 0, sgn * (st["journal_y"][1] - st["end_depth"]), sgn * (st["journal_y"][1] + 1), st["end_tap_d"] / 2))
     parts = []
@@ -230,7 +231,7 @@ def drive_gear_parts(sgn, jn):
     for k in range(int(n)):
         p = u(30 + 360.0 * k / n, rr)
         g, gc = g.cut(ycyl(p[0], p[1], y0 - sgn, y1 + sgn, r)), gc.cut(ycyl(p[0], p[1], y0 - sgn, y1 + sgn, r))
-    out = [Part_("Drive_Gear_m2_%dT_J%d" % (zg, jn), g, gc, "PRINT", "custom: PA12 / PETG-CF print, m2 %dT, 19 AF hex bore" % zg, "pom")]
+    out = [Part_("Drive_Gear_m2_%dT_J%d" % (zg, jn), g, gc, "PRINT", "custom: PA12 / PETG-CF print, m2 %dT, %g AF hex bore" % (zg, IF_HUB_DRIVE["gear_bore"]["hex_af"]), "pom")]
     es = IF_HUB_DRIVE["end_screw"]
     race = sgn * IF_HUB_DRIVE["bearing"]["y"][1]
     head = race + sgn * es["spacer_t"]

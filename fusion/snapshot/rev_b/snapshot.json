@@ -5613,102 +5613,6 @@
   },
   {
    "bbox": [
-    -185.0062,
-    -71.31,
-    189.9938,
-    -134.9938,
-    -44.49,
-    240.0062
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC alu",
-     "material": "Aluminum 6061",
-     "name": "J1_Output_Hub"
-    }
-   ],
-   "body_group": "UPPER:1",
-   "com_mm": [
-    -160.0,
-    -55.3088,
-    215.0
-   ],
-   "component": "J1_Output_Hub",
-   "mass_g": 33.609,
-   "path": "UPPER:1+J1_Output_Hub:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ",
-   "source_version": 3,
-   "transform": [
-    -0.939693,
-    0.0,
-    -0.34202,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.34202,
-    0.0,
-    -0.939693,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 12447.83
-  },
-  {
-   "bbox": [
-    -231.7354,
-    -63.01,
-    143.2351,
-    -88.2646,
-    -53.99,
-    286.7649
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC pom",
-     "material": "PA12 print (effective)",
-     "name": "Drive_Gear_m2_54T_J1"
-    }
-   ],
-   "body_group": "UPPER:1",
-   "com_mm": [
-    -160.0,
-    -58.5,
-    215.0
-   ],
-   "component": "Drive_Gear_m2_54T_J1",
-   "mass_g": 49.007,
-   "path": "UPPER:1+Drive_Gear_m2_54T_J1:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:YYaXD_PhSYuKai5g2VsPlg",
-   "source_version": 2,
-   "transform": [
-    -0.939693,
-    0.0,
-    -0.34202,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.34202,
-    0.0,
-    -0.939693,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 65343.096
-  },
-  {
-   "bbox": [
     -173.5138,
     -50.1473,
     209.5978,
@@ -6141,6 +6045,102 @@
   },
   {
    "bbox": [
+    -185.0062,
+    -71.31,
+    189.9938,
+    -134.9938,
+    -44.49,
+    240.0062
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC alu",
+     "material": "Aluminum 6061",
+     "name": "J1_Output_Hub"
+    }
+   ],
+   "body_group": "UPPER:1",
+   "com_mm": [
+    -160.0,
+    -55.6687,
+    215.0
+   ],
+   "component": "J1_Output_Hub",
+   "mass_g": 37.097,
+   "path": "UPPER:1+J1_Output_Hub:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ",
+   "source_version": 4,
+   "transform": [
+    -0.939693,
+    0.0,
+    -0.34202,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.34202,
+    0.0,
+    -0.939693,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 13739.481
+  },
+  {
+   "bbox": [
+    -231.7354,
+    -63.01,
+    143.2351,
+    -88.2646,
+    -53.99,
+    286.7649
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC pom",
+     "material": "PA12 print (effective)",
+     "name": "Drive_Gear_m2_54T_J1"
+    }
+   ],
+   "body_group": "UPPER:1",
+   "com_mm": [
+    -160.0,
+    -58.5,
+    215.0
+   ],
+   "component": "Drive_Gear_m2_54T_J1",
+   "mass_g": 48.148,
+   "path": "UPPER:1+Drive_Gear_m2_54T_J1:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:YYaXD_PhSYuKai5g2VsPlg",
+   "source_version": 3,
+   "transform": [
+    -0.939693,
+    0.0,
+    -0.34202,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.34202,
+    0.0,
+    -0.939693,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 64197.084
+  },
+  {
+   "bbox": [
     -248.0793,
     -57.62,
     229.4114,
@@ -6353,12 +6353,12 @@
    "bodies": [],
    "body_group": "UPPER:1",
    "com_mm": [
-    -226.5074,
-    -27.7726,
-    239.1168
+    -225.574,
+    -28.2157,
+    238.7784
    ],
    "component": "UPPER",
-   "mass_g": 184.617,
+   "mass_g": 187.245,
    "path": "UPPER:1",
    "source_id": null,
    "source_version": null,
@@ -6381,7 +6381,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 129700.543
+   "volume_mm3": 129846.182
   },
   {
    "bbox": [
@@ -6430,102 +6430,6 @@
    ],
    "visible": true,
    "volume_mm3": 4921.603
-  },
-  {
-   "bbox": [
-    -182.6015,
-    32.99,
-    192.3985,
-    -137.3985,
-    71.31,
-    237.6015
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC alu",
-     "material": "Aluminum 6061",
-     "name": "J2_Output_Hub_Journal"
-    }
-   ],
-   "body_group": "CRANK:1",
-   "com_mm": [
-    -159.9979,
-    53.8284,
-    215.0004
-   ],
-   "component": "J2_Output_Hub_Journal",
-   "mass_g": 37.053,
-   "path": "CRANK:1+J2_Output_Hub_Journal:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ",
-   "source_version": 3,
-   "transform": [
-    -0.984808,
-    0.0,
-    0.173648,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    -0.173648,
-    0.0,
-    -0.984808,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 13723.304
-  },
-  {
-   "bbox": [
-    -224.8302,
-    53.99,
-    150.1298,
-    -95.1698,
-    63.01,
-    279.8702
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC pom",
-     "material": "PA12 print (effective)",
-     "name": "Drive_Gear_m2_54T_J2"
-    }
-   ],
-   "body_group": "CRANK:1",
-   "com_mm": [
-    -160.0,
-    58.5,
-    215.0
-   ],
-   "component": "Drive_Gear_m2_54T_J2",
-   "mass_g": 49.007,
-   "path": "CRANK:1+Drive_Gear_m2_54T_J2:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:3S8yaur4QmG9W8i_Qld0xA",
-   "source_version": 2,
-   "transform": [
-    -0.984808,
-    0.0,
-    0.173648,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    -0.173648,
-    0.0,
-    -0.984808,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 65343.096
   },
   {
    "bbox": [
@@ -6774,6 +6678,102 @@
   },
   {
    "bbox": [
+    -182.6015,
+    32.99,
+    192.3985,
+    -137.3985,
+    71.31,
+    237.6015
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC alu",
+     "material": "Aluminum 6061",
+     "name": "J2_Output_Hub_Journal"
+    }
+   ],
+   "body_group": "CRANK:1",
+   "com_mm": [
+    -159.9981,
+    54.2851,
+    215.0003
+   ],
+   "component": "J2_Output_Hub_Journal",
+   "mass_g": 40.54,
+   "path": "CRANK:1+J2_Output_Hub_Journal:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ",
+   "source_version": 4,
+   "transform": [
+    -0.984808,
+    0.0,
+    0.173648,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -0.173648,
+    0.0,
+    -0.984808,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 15014.955
+  },
+  {
+   "bbox": [
+    -224.8302,
+    53.99,
+    150.1298,
+    -95.1698,
+    63.01,
+    279.8702
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC pom",
+     "material": "PA12 print (effective)",
+     "name": "Drive_Gear_m2_54T_J2"
+    }
+   ],
+   "body_group": "CRANK:1",
+   "com_mm": [
+    -160.0,
+    58.5,
+    215.0
+   ],
+   "component": "Drive_Gear_m2_54T_J2",
+   "mass_g": 48.148,
+   "path": "CRANK:1+Drive_Gear_m2_54T_J2:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:3S8yaur4QmG9W8i_Qld0xA",
+   "source_version": 3,
+   "transform": [
+    -0.984808,
+    0.0,
+    0.173648,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -0.173648,
+    0.0,
+    -0.984808,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 64197.084
+  },
+  {
+   "bbox": [
     -172.7546,
     71.49,
     202.2454,
@@ -6880,12 +6880,12 @@
    "bodies": [],
    "body_group": "CRANK:1",
    "com_mm": [
-    -166.046,
-    54.0104,
-    213.9339
+    -165.8986,
+    54.1405,
+    213.9599
    ],
    "component": "CRANK",
-   "mass_g": 105.171,
+   "mass_g": 107.799,
    "path": "CRANK:1",
    "source_id": null,
    "source_version": null,
@@ -6908,7 +6908,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 86170.068
+   "volume_mm3": 86315.707
   },
   {
    "bbox": [
@@ -19227,13 +19227,13 @@
  "summary": {
   "document": "ARC Arm Rev B",
   "document_id": "urn:adsk.wipprod:dm.lineage:cGWSAxvSQQaYddhXmTl3HA",
-  "document_version": 35,
-  "exported": "2026-11-29T13:13:45",
+  "document_version": 36,
+  "exported": "2026-11-29T14:22:56",
   "joints": 23,
   "motion_links": 0,
   "occurrences": 380,
   "parts": 118,
   "revision": "rev_b",
-  "total_mass_g": 2029.1
+  "total_mass_g": 2034.4
  }
 }

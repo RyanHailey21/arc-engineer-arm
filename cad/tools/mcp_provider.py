@@ -96,3 +96,206 @@ def insert_shapes(pose, moving, fixed, arm_pose="STOW", which="vis", **_):
             pl.Base = pl.Base + shift
             out.append({"name": n, "shape": s, "placement": pl, "group": grp})
     return out
+
+
+# ---- every part's way in (2026-11-29: the 54T gears' hex bore could not pass the hubs' D20 journal)
+# Assembly by disassembly, in build-guide order (cad/out/<variant>/build/steps.json): in each step, with the parts
+# already built (context + mounted sub-assemblies) and the step's other new parts in place, some new part must be able
+# to slide straight out to free space; remove it and repeat. A part that never can is STUCK: it cannot be fitted in any
+# order. Directions tried: the part's cylinder axes (bores, shafts, screws), then its body-frame axes, both senses;
+# declared non-straight paths (ASSEMBLY_PATHS, the servos) are checked as polylines. Motion uses conservative
+# advancement: while the part is clear it jumps by its distance to the obstacles; in contact it steps STEP_MM and
+# fails when an overlap exceeds TOL_MM3 (line-to-line fits overlap 0).
+ASSEMBLY_PATHS = {      # part: polyline of offsets in its body frame from the seat outwards (the reverse of its way in)
+    "J4_Roll_Servo_STS3215": [[0, 0, 0], [2.8, 0, 0], [2.8, 0, 60]],
+    "Grip_Servo_STS3215": [[0, 0, 0], [40, 0, 0]],
+}
+# snapped, bonded, bent, or pressed onto their own servo spline: not slid on as rigid bodies
+ASSEMBLY_FLEX = ("Torsion_Spring", "Eclip", "Grip_Rubber", "Cable_Clip", "PClip", "Servo_Horn_")
+STEP_MM, TOL_MM3 = 0.5, 0.5
+
+
+def _world_parts(pose="STOW"):
+    q, jaw = M.pose_q(pose)
+    plc = M.placements(*q, jaw=jaw)
+    out = {}
+    for bn, ps in _bodies().items():
+        for p in ps:
+            s = p.chk if (p.chk is not None and not p.chk.isNull()) else p.vis
+            if s is None or s.isNull():
+                continue
+            w = s.copy()
+            w.Placement = plc[bn].multiply(w.Placement)
+            out[p.name] = (w, plc[bn])
+    return out
+
+
+def _directions(shape, body_plc):
+    import FreeCAD as App
+    area = {}
+    for f in shape.Faces:
+        if f.Surface.__class__.__name__ == "Cylinder":
+            a = App.Vector(f.Surface.Axis).normalize()
+            key = tuple(round(abs(c), 3) for c in a)
+            prev = area.get(key, (0.0, a))
+            area[key] = (prev[0] + f.Area, prev[1])
+    dirs = [a for _, (_, a) in sorted(area.items(), key=lambda kv: -kv[1][0])][:3]
+    rot = body_plc.Rotation
+    dirs += [rot.multVec(App.Vector(*e)) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+    out = []
+    for d in dirs:
+        for s in (1, -1):
+            v = App.Vector(d) * s
+            if not any((v - w).Length < 1e-3 for w in out):
+                out.append(v)
+    return out
+
+
+def _overlap(a, b):
+    if not a.BoundBox.intersect(b.BoundBox):
+        return 0.0
+    try:
+        return a.common(b).Volume
+    except Exception:
+        return 0.0
+
+
+def _slide(shape, path, obstacles):
+    """Move `shape` along the world polyline `path` (Vectors, offsets from the seat). Returns (ok, blocker, mm3)."""
+    for a, b in zip(path, path[1:]):
+        seg = b - a
+        L = seg.Length
+        if L < 1e-9:
+            continue
+        u = seg * (1.0 / L)
+        t = STEP_MM
+        while t <= L + 1e-9:
+            m = shape.copy()
+            m.translate(a + u * t)
+            gap = 1e9
+            for n, o in obstacles:
+                if not m.BoundBox.intersect(o.BoundBox):
+                    continue
+                v = _overlap(m, o)
+                if v > TOL_MM3:
+                    return False, n, v
+                try:
+                    gap = min(gap, m.distToShape(o)[0])
+                except Exception:
+                    gap = 0.0
+            if t >= L - 1e-9:
+                break
+            t = min(L, t + max(STEP_MM, gap))
+    return True, None, 0.0
+
+
+def _escapes(name, shape, body_plc, obstacles):
+    """(True, None) if the part can leave its seat: its declared path, else a straight line out along one of its
+    directions; else (False, (direction, blocker, mm3)) for the least-blocked direction."""
+    import FreeCAD as App
+    # far enough to clear its own neighbourhood (what lies within 1 mm of it), not the whole arm
+    near = App.BoundBox(shape.BoundBox)
+    near.enlarge(1.0)
+    loc = App.BoundBox(shape.BoundBox)
+    for _, o in obstacles:
+        if near.intersect(o.BoundBox):
+            loc.add(o.BoundBox)
+    reach = loc.DiagonalLength + 1.0
+    if name in ASSEMBLY_PATHS:
+        rot = body_plc.Rotation
+        path = [rot.multVec(App.Vector(*p)) for p in ASSEMBLY_PATHS[name]]
+        ok, n, v = _slide(shape, path, obstacles)
+        return (True, None) if ok else (False, ("declared path", n, v))
+    worst = None
+    for d in _directions(shape, body_plc):
+        sweep = App.BoundBox(shape.BoundBox)
+        far = shape.copy()
+        far.translate(d * reach)
+        sweep.add(far.BoundBox)
+        obs = [(n, o) for n, o in obstacles if sweep.intersect(o.BoundBox)]
+        if not obs:
+            return True, None
+        ok, n, v = _slide(shape, [App.Vector(), d * reach], obs)
+        if ok:
+            return True, None
+        if worst is None or v < worst[2]:
+            worst = ((round(d.x, 2), round(d.y, 2), round(d.z, 2)), n, v)
+    return False, worst
+
+
+def _clusters(names, world, gap=0.5):
+    """Group parts whose bounding boxes touch (within gap): the separate sub-assemblies of one mount."""
+    import FreeCAD as App
+    parent = {n: n for n in names}
+
+    def root(n):
+        while parent[n] != n:
+            parent[n] = parent[parent[n]]
+            n = parent[n]
+        return n
+    boxes = {}
+    for n in names:
+        bb = App.BoundBox(world[n][0].BoundBox)
+        bb.enlarge(gap)
+        boxes[n] = bb
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if boxes[a].intersect(boxes[b]):
+                parent[root(a)] = root(b)
+    groups = {}
+    for n in names:
+        groups.setdefault(root(n), []).append(n)
+    return list(groups.values())
+
+
+def assembly_check(steps_json=None, only=None, log=print):
+    """Assembly-by-disassembly over the build steps. only: part names to judge (all parts still block).
+    Returns a list of findings {step, part, blocker, mm3, how}."""
+    import json
+    if steps_json is None:
+        import params
+        steps_json = os.path.join(params.out_dir("build"), "steps.json")
+    data = json.load(open(steps_json))
+    world = _world_parts(data.get("pose", "STOW"))
+    findings = []
+    for st in data["steps"]:
+        new = [n for n in st["parts"]["new"] if n in world and not n.startswith(ASSEMBLY_FLEX)]
+        if only is not None and not any(n in only for n in new):
+            continue
+        built = [n for n in st["parts"]["context"] if n in world]
+        mounted = [n for n in st["parts"]["mount"] if n in world]
+        if mounted:     # each sub-assembly mounted in this step moves as one rigid unit, in any order with the new parts
+            import Part
+            for grp in _clusters(mounted, world):
+                biggest = max(grp, key=lambda m: world[m][0].Volume)
+                key = "MOUNT:%s:%s" % (st["key"], biggest)
+                world[key] = (Part.makeCompound([world[m][0] for m in grp]), world[biggest][1])
+                new = new + [key]
+        remaining, why_by = list(new), {}
+        progress = True
+        while remaining and progress:
+            progress = False
+            for n in list(remaining):
+                obstacles = [(m, world[m][0]) for m in built + remaining if m != n]
+                ok, why = _escapes(n, world[n][0], world[n][1], obstacles)
+                if ok:
+                    remaining.remove(n)
+                    progress = True
+                else:
+                    why_by[n] = why
+        for n in remaining:
+            if only is not None and n not in only:
+                continue
+            why = why_by.get(n) or ("", "", 0.0)
+            f = dict(step=st["key"], part=n, how=str(why[0]), blocker=why[1] or "", mm3=round(why[2] or 0.0, 1))
+            findings.append(f)
+            log("  STUCK %-14s %-30s blocked by %s (%.1f mm3) along %s" % (f["step"], n, f["blocker"], f["mm3"], f["how"]))
+    return findings
+
+
+if __name__ == "__main__":
+    import time
+    t0 = time.time()
+    names = set(os.environ["ASM_ONLY"].split(",")) if os.environ.get("ASM_ONLY") else None
+    fs = assembly_check(only=names)
+    print("ASSEMBLY %s: %d stuck part(s) in %.0f s" % ("PASS" if not fs else "FAIL", len(fs), time.time() - t0))

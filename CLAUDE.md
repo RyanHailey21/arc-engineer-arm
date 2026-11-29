@@ -5,7 +5,7 @@ Start with `cad/MAP.md` (generated): every module, parameter file, interface, ke
 
 ## Design inputs and variants
 - Design inputs live in `cad/params/*.toml`, `cad/interfaces/*.toml` (mates; both parts build from the file through `cad/iface.py`), `cad/envelopes/*.toml` (field keep-outs) and `cad/data/catalogue.toml` (purchased parts). **Edit these, not literals in code.** New mates or limits go there first; when you move a part, check its mate is in `interfaces/` (a standoff moved through a parameter once left its plate holes behind).
-- `cad/params/variant.toml` sets the gripper (`GRIP`, only `FOURBAR`) and the J1/J2 base drive (`BASE_DRIVE`: `GEARED` = rev B STS3215 + 3:1 spur stage; `DIRECT` = DM-J4340 direct drive, Fusion "Rev A", outputs and fingerprint `fourbar_direct`). Env vars override it.
+- `cad/params/variant.toml` sets the gripper (`GRIP`, only `FOURBAR`) and the J1/J2 base drive (`BASE_DRIVE`: `GEARED` = rev B STS3215 + 3:1 spur stage; `DIRECT` = DM-J4340 direct drive, Fusion "Rev A", outputs and fingerprint `fourbar_direct`). Env vars override it. **Rev A / `DIRECT` is sidelined (2026-11-29): don't check, record or update it; its outputs stay as they are.**
 - `import arm_model as M` (`cad/arm_model.py`) is the compatibility facade over `cad/arm/`.
 - New gripper: `cad/arm/grippers/<name>.py` with a bodies function and a `placements(Hd, jaw)` function (names are free: FOURBAR's are `fourbar_bodies`, `fb_placements`), paired in `cad/arm/bodies.py` GRIPPERS, mounted on `cad/interfaces/roll_hub__gripper_palm.toml`.
 - Autodesk Fusion is the design master; the team edits there. Fusion work follows the `fusion-change` skill, one Fusion writer at a time (you or Codex, see `codex-fusion`).
@@ -16,7 +16,7 @@ Start with `cad/MAP.md` (generated): every module, parameter file, interface, ke
 - `jaw` = gap between the pad arcs at the TCP: pipe 13.8, donut 100, open 112.
 
 ## Checks (run from the repo root; `cad/tools/run.py` keeps freecadcmd's output and exit code)
-- After a change: `python -I cad/tools/run.py cad/tools/quick_check.py` (about 90 s). PASS and fingerprint MATCH; add `BASE_DRIVE=DIRECT` when the base or a shared module changed. After an *intended* geometry change, re-record with `FP_MODE=record python -I cad/tools/run.py cad/tools/fingerprint.py` (quick_check ignores `FP_MODE`; again with `BASE_DRIVE=DIRECT` if that variant changed) and say which parts changed. The `verify` skill picks the checks for a given diff.
+- After a change: `python -I cad/tools/run.py cad/tools/quick_check.py` (about 90 s). PASS and fingerprint MATCH. After an *intended* geometry change, re-record with `FP_MODE=record python -I cad/tools/run.py cad/tools/fingerprint.py` (quick_check ignores `FP_MODE`) and say which parts changed. The `verify` skill picks the checks for a given diff.
 - Milestones: `python -I cad/tools/run.py --timeout 900 cad/check_interference.py` (about 4 min, ground truth). FEA and renders only on request.
 - `cad/out/<variant>/manifest.json` records each check's status and inputs hash (FRESH/STALE).
 - The FreeCAD working document `cad/out/<variant>/ARC_Arm_<Variant>.FCStd` (Git LFS) is rebuilt by `cad/tools/working_doc.py`. A headless rebuild leaves a copy open in the GUI stale: rebuild in the GUI before showing the model, then run `import check_working_doc as W; W.main()` there.
