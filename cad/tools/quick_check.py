@@ -271,6 +271,20 @@ def main():
             print("  HOLES %s" % r)
         data["holes_changed"] = dict(parts=sorted("/".join(k) for k in changed), fails=rows)
         summary.append(("holes/eng", ok, note, time.time() - t))
+        # every changed part must still go in, in build-guide order (mcp_provider.assembly_check; 2026-11-29: the
+        # gears could not pass the hub journal, the links could not enter their jaw slots, the wrist shaft could not
+        # pass a D-bore). Uses the bodies already built here and the last build guide's steps.json.
+        t = time.time()
+        names = {nm for _, nm in changed}
+        if names:
+            sys.path.insert(0, os.path.join(CAD, "tools"))
+            import mcp_provider
+            mcp_provider._BODIES["b"] = bodies
+            stuck = mcp_provider.assembly_check(only=names, log=lambda s: print("  ASSEMBLY" + s))
+            data["assembly_changed"] = stuck
+            summary.append(("assembly", not stuck, "%d changed parts, %d stuck" % (len(names), len(stuck)), time.time() - t))
+        else:
+            summary.append(("assembly", True, "no changed parts", 0.0))
         # changed printed parts as STEP for the build123d MCP's analyze_printability (thin walls, slivers,
         # overhangs), which the verify skill runs before a commit: no sliver reaches the slicer again (2026-11-28)
         sd = os.path.join(CAD, "out", VARIANT, "changed_step")

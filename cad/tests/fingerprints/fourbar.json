@@ -1817,17 +1817,17 @@
 37.0
 ],
 "com": [
-26.8227,
+26.8304,
 23.5,
-2.8866
+2.8877
 ],
-"edges": 65,
-"faces": 25,
-"fdig": "aae770d8e0fc",
-"vol": 11679.855
+"edges": 57,
+"faces": 21,
+"fdig": "78e2ed60e7c9",
+"vol": 11675.742
 },
 "kind": "CF",
-"mass_g": 18.104,
+"mass_g": 18.097,
 "src": "custom: 3 mm CF plate (DXF), D-bore",
 "vis": {
 "bb": [
@@ -1839,14 +1839,14 @@
 37.0
 ],
 "com": [
-26.8227,
+26.8304,
 23.5,
-2.8866
+2.8877
 ],
-"edges": 65,
-"faces": 25,
-"fdig": "aae770d8e0fc",
-"vol": 11679.855
+"edges": 57,
+"faces": 21,
+"fdig": "78e2ed60e7c9",
+"vol": 11675.742
 }
 },
 "GRIPPER/Eclip_D10_wrist": {
@@ -2591,17 +2591,17 @@
 5.0
 ],
 "com": [
--0.0122,
--6.9599,
--0.0
+-0.0254,
+-6.8343,
+0.0
 ],
-"edges": 40,
-"faces": 19,
-"fdig": "fac8edd78685",
-"vol": 5243.561
+"edges": 34,
+"faces": 16,
+"fdig": "83dc542e1c75",
+"vol": 5228.879
 },
 "kind": "STEEL",
-"mass_g": 41.162,
+"mass_g": 41.047,
 "src": "custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove",
 "vis": {
 "bb": [
@@ -2613,14 +2613,14 @@
 5.0
 ],
 "com": [
--0.0122,
--6.9599,
--0.0
+-0.0254,
+-6.8343,
+0.0
 ],
-"edges": 40,
-"faces": 19,
-"fdig": "fac8edd78685",
-"vol": 5243.561
+"edges": 34,
+"faces": 16,
+"fdig": "83dc542e1c75",
+"vol": 5228.879
 }
 },
 "GROUND/BHCS_M3x12_bracket_L0": {
@@ -13311,7 +13311,7 @@
 }
 },
 "totals": {
-"mass_g": 2039.01,
+"mass_g": 2038.89,
 "n_parts": 275
 },
 "variant": "fourbar"

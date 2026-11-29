@@ -3,7 +3,7 @@ Test_Dovetail.stl,Test_Dovetail,TEST,the filament you will print the arm in,83 x
 Test_Fit_Small.stl,Test_Fit_Small,TEST,the filament you will print the arm in,157 x 32 x 4.0,17.0,flat,,test piece,"bores at modelled size (bearing seats, pin 4.0 with +0.1..+0.3 steps, insert, M3 clearance, shoulder screw, D10 with a +0.2 step): note how much each needs drilling or reaming"
 Test_Fit_Large.stl,Test_Fit_Large,TEST,the filament you will print the arm in,84 x 51 x 7.0,16.8,flat,,test piece,6804 and 6805 bearing seats at modelled size
 Crank_CF3.stl,Crank_CF3,CRANK,PETG (or PLA); print flat,102 x 28 x 3.0,4.9,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), D-bore on journal flat",
-Drive_Gear_m2_54T_J2.stl,Drive_Gear_m2_54T_J2,CRANK,PETG (or PLA),112 x 112 x 9.0,64.2,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 54T, 22.5 AF hex bore",
+Drive_Gear_m2_54T_J2.stl,Drive_Gear_m2_54T_J2,CRANK,PETG (or PLA),112 x 112 x 9.0,64.2,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
 J2_Output_Hub_Journal.stl,J2_Output_Hub_Journal,CRANK,PETG (or PLA),39 x 39 x 38.3,15.0,flat,P1S; K2 Pro; H2D,6061 turned + milled hex,
 Shim_A.stl,Shim_A,CRANK,PETG (or PLA); 0.5 mm = 3 layers at 0.16,8 x 8 x 1.5,0.0,flat,P1S; K2 Pro; H2D,"301 SS shim stock 1.5, laser cut",
 Spacer_6804_J2.stl,Spacer_6804_J2,CRANK,PETG (or PLA),22 x 22 x 3.0,1.1,flat,P1S; K2 Pro; H2D,6061 inner-race retainer,
@@ -76,7 +76,7 @@ Rod_2_CF4_A.stl,Rod_2_CF4,ROD2,PETG (or PLA); print flat,183 x 16 x 4.0,11.2,fla
 Rod_2_CF4_B.stl,Rod_2_CF4,ROD2,PETG (or PLA); print flat,189 x 16 x 4.0,10.2,flat,P1S; K2 Pro; H2D,4 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 175; socket wall 5.00 mm
 Rod_AB_CF3_A.stl,Rod_AB_CF3,ROD_AB,PETG (or PLA); print flat,178 x 17 x 3.0,5.8,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
 Rod_AB_CF3_B.stl,Rod_AB_CF3,ROD_AB,PETG (or PLA); print flat,185 x 17 x 3.0,5.9,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
-Drive_Gear_m2_54T_J1.stl,Drive_Gear_m2_54T_J1,UPPER,PETG (or PLA),112 x 112 x 9.0,64.2,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 54T, 22.5 AF hex bore",
+Drive_Gear_m2_54T_J1.stl,Drive_Gear_m2_54T_J1,UPPER,PETG (or PLA),112 x 112 x 9.0,64.2,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
 J1_Output_Hub.stl,J1_Output_Hub,UPPER,PETG (or PLA),39 x 39 x 26.8,13.7,flat,P1S; K2 Pro; H2D,6061 turned + milled hex,
 Spacer_6804_J1.stl,Spacer_6804_J1,UPPER,PETG (or PLA),22 x 22 x 3.0,1.1,flat,P1S; K2 Pro; H2D,6061 inner-race retainer,
 UA_Standoff_D8_0.stl,UA_Standoff_D8_0,UPPER,PETG (or PLA),88 x 8 x 8.0,4.0,flat,P1S; K2 Pro; H2D,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",D8 x 88 M3 female

@@ -113,6 +113,12 @@ ASSEMBLY_PATHS = {      # part: polyline of offsets in its body frame from the s
 # snapped, bonded, bent, or pressed onto their own servo spline: not slid on as rigid bodies
 ASSEMBLY_FLEX = ("Torsion_Spring", "Eclip", "Grip_Rubber", "Cable_Clip", "PClip", "Servo_Horn_")
 STEP_MM, TOL_MM3 = 0.5, 0.5
+# Known and accepted: not reported. Each with the reason and the date it was judged.
+ASSEMBLY_KNOWN = {
+    "SB5x8_Dv2": "head grazes the _L clevis corner (~3 mm3) pulled straight out; tilt it in (2026-11-29)",
+    "Washer_Dv2_head": "comes off after SB5x8_Dv2",
+    "Washer_PTFE_Dv2": "comes off after SB5x8_Dv2",
+}
 
 
 def _world_parts(pose="STOW"):
@@ -315,7 +321,7 @@ def assembly_check(steps_json=None, only=None, log=print):
                 else:
                     why_by[n] = why
         for n in remaining:
-            if only is not None and n not in only:
+            if (only is not None and n not in only) or n in ASSEMBLY_KNOWN:
                 continue
             why = why_by.get(n) or ("", "", 0.0)
             f = dict(step=st["key"], part=n, how=str(why[0]), blocker=why[1] or "", mm3=round(why[2] or 0.0, 1))

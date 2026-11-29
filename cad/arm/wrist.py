@@ -139,8 +139,9 @@ def body_gripper():
     out = []
     # D10 shaft, stepped to D6 x 2 at the horn end so the coupler clears the commercial horn's PCD14 screws
     sh = ycyl(0, 0, -39.0, 27.0, 5.0).fuse(ycyl(0, 0, -43.0, -39.0, 3.0))     # D6 step clears the M3 BHCS heads too
-    for y0_, y1_ in ((-25.5, -21.5), (21.5, 25.0)):
-        sh = sh.cut(box(4.5, y0_, -6, 6.0, y1_, 6))                       # 0.5 mm drive flats under the clevis plates
+    # one 0.5 mm drive flat, under the _L clevis only: the shaft goes in from the _R side, and a round D10 cannot
+    # pass a D-bore, so the _R clevis bore is round (assembly_check, 2026-11-29). Torque: coupler -> shaft -> _L clevis.
+    sh = sh.cut(box(4.5, -39.0, -6, 6.0, -21.5, 6))       # out to the D6 step, so the _L end passes the D-bore too
     sh = sh.cut(box(2.5, -43.5, -4, 4.0, -39.0, 4))                        # 0.5 mm flat on the D6 step (coupler)
     sh = sh.cut(ycyl(0, 0, 25.0, 25.94, 6.0).cut(ycyl(0, 0, 24.9, 26.0, 3.5)))   # e-clip groove D7 x 0.94
     out.append(Part_("Wrist_Shaft_D10x70", sh, sh, "STEEL", "custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove", "steel"))
@@ -161,7 +162,8 @@ def body_gripper():
         cl = plate([(0, 0, 12), (8, ROLL_Z - 22, 4), (54, ROLL_Z - 22, 4), (54, ROLL_Z + 38, 4), (8, ROLL_Z + 38, 4)], yc,
                    [(0, 0, 5.075)] + [(x, z, 1.65) for (x, z) in cl_holes],
                    pockets=[((28, ROLL_Z + 8, 5), (40, ROLL_Z + 8, 5))])
-        cl = cl.fuse(ycyl(0, 0, yc - 1.5, yc + 1.5, 5.075).common(box(4.6, yc - 1.5, -6, 6.0, yc + 1.5, 6)))   # D-bore at mid-limit (10.15 / 4.6)
+        if side == "L":     # D-bore at mid-limit (10.15 / 4.6); the _R clevis is a plain D10.15 bore
+            cl = cl.fuse(ycyl(0, 0, yc - 1.5, yc + 1.5, 5.075).common(box(4.6, yc - 1.5, -6, 6.0, yc + 1.5, 6)))
         sgn = -1 if side == "L" else 1
         if side == "L":     # belt side: flush countersunk screws (the GT2 belt passes 1.5 mm outboard)
             for (x, z) in cl_holes:

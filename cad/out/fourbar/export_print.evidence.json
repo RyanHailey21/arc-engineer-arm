@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/export_print.inputs.json",
-    "sha256": "49d0f4016544de8fc704b27cf0a1f40b4146abf43f1906ef379e5f6437a66b73"
+    "sha256": "94132099e2cdff194196d2d82f24ddb9f605d856392ccd1762e2c47bca6501d4"
    }
   ],
   "artifacts": [
    {
     "id": "print_list.csv",
     "path": "print/print_list.csv",
-    "sha256": "f91391bacd83a935219ab55a6966db86fb1b09f860f607a0e9e3725d779c551b"
+    "sha256": "bbb52544867f9f1bcf0a3e1813e93abb803752a972456474caa5a1de1dcdf189"
    }
   ],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-29T14:26:19",
-   "inputs_hash": "3fddfac32ade1e43",
+   "time": "2026-11-29T16:25:34",
+   "inputs_hash": "87f0f924ea4fe3b1",
    "external_copies": []
   }
  }

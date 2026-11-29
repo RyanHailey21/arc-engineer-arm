@@ -553,8 +553,8 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1254.5,
-  "past_wrist_g": 544.4,
+  "arm_g": 1254.4,
+  "past_wrist_g": 544.3,
   "head_g": 351.6,
   "worst_static_Nm": {
    "J1": 3.35,
@@ -564,7 +564,7 @@
   },
   "rated_utilisation": {
    "J1": 0.798,
-   "J2": 0.679,
+   "J2": 0.678,
    "J3": 0.585,
    "J4": 0.031
   },
@@ -737,34 +737,41 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [],
+  "parts": [
+   "GRIPPER/Clevis_R_CF3",
+   "GRIPPER/Wrist_Shaft_D10x70"
+  ],
   "fails": []
  },
- "changed_step": [],
+ "assembly_changed": [],
+ "changed_step": [
+  "Wrist_Shaft_D10x70",
+  "Clevis_R_CF3"
+ ],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 2.4
+   "s": 1.3
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "15 sides",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 13.7
+   "s": 10.8
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 544 g (head 352 g); worst static J1 3.35 J2 2.84 J3 0.86 N*m",
-   "s": 4.5
+   "s": 3.5
   },
   {
    "check": "catalogue",
@@ -782,32 +789,38 @@
    "check": "seating",
    "ok": true,
    "note": "117 fasteners, 0 FAIL",
-   "s": 7.4
+   "s": 5.9
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 82 kept",
-   "s": 4.0
+   "s": 3.1
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "MATCH",
-   "s": 62.8
+   "note": "CHANGED (26 differences; re-record if intended)",
+   "s": 52.8
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "no changed parts",
-   "s": 0.0
+   "note": "2 changed parts (2 made): 5 holes, 0 tapped holes; 0 FAIL",
+   "s": 2.6
+  },
+  {
+   "check": "assembly",
+   "ok": true,
+   "note": "2 changed parts, 0 stuck",
+   "s": 182.4
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+   "note": "2 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 177.3
+ "elapsed_s": 331.7
 }
