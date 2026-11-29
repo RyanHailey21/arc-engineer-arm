@@ -137,7 +137,7 @@ def body_gripper():
     """Pitch frame: wrist shaft + pitch horn/coupler, clevis plates, roll
     housing with the J4 roll servo and the 6704 support bearing."""
     out = []
-    # D10 shaft, stepped to D6 x 2 at the horn end so the coupler clears the commercial horn's PCD14 screws
+    # D10 shaft, stepped to D6 x 4 at the horn end so the coupler clears the commercial horn's PCD14 screws
     sh = ycyl(0, 0, -39.0, 27.0, 5.0).fuse(ycyl(0, 0, -43.0, -39.0, 3.0))     # D6 step clears the M3 BHCS heads too
     # one 0.5 mm drive flat, under the _L clevis only: the shaft goes in from the _R side, and a round D10 cannot
     # pass a D-bore, so the _R clevis bore is round (assembly_check, 2026-11-29). Torque: coupler -> shaft -> _L clevis.
@@ -168,8 +168,8 @@ def body_gripper():
         if side == "L":     # belt side: flush countersunk screws (the GT2 belt passes 1.5 mm outboard)
             for (x, z) in cl_holes:
                 cl = cl.cut(Part.makeCone(3.0, 1.5, 1.5, V(x, -25.0, z), V(0, 1, 0)))
-        out.append(Part_("Clevis_%s_CF3" % side, cl, cl, "CF", "custom: 3 mm CF plate (DXF), D-bore" +
-                         (", 4x csk" if side == "L" else ""), "cf"))
+        out.append(Part_("Clevis_%s_CF3" % side, cl, cl, "CF", "custom: 3 mm CF plate (DXF), " +
+                         ("D-bore, 4x csk" if side == "L" else "plain D10.15 bore"), "cf"))
         for j, (x, z) in enumerate(cl_holes):
             if side == "L":
                 out.append(P("CSK_M3x6_clevis_%s%d" % (side, j), at(csk(3, 6, -25.0, 1), x, z), "CAT", "CSK", "steel"))

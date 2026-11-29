@@ -737,35 +737,28 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [
-   "GRIPPER/Clevis_R_CF3",
-   "GRIPPER/Wrist_Shaft_D10x70"
-  ],
+  "parts": [],
   "fails": []
  },
- "assembly_changed": [],
- "changed_step": [
-  "Wrist_Shaft_D10x70",
-  "Clevis_R_CF3"
- ],
+ "changed_step": [],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.3
+   "s": 1.8
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "15 sides",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 10.8
+   "s": 10.7
   },
   {
    "check": "mass/torque",
@@ -789,7 +782,7 @@
    "check": "seating",
    "ok": true,
    "note": "117 fasteners, 0 FAIL",
-   "s": 5.9
+   "s": 6.0
   },
   {
    "check": "bloat",
@@ -800,27 +793,27 @@
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "CHANGED (26 differences; re-record if intended)",
-   "s": 52.8
+   "note": "MATCH",
+   "s": 52.9
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "2 changed parts (2 made): 5 holes, 0 tapped holes; 0 FAIL",
-   "s": 2.6
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "assembly",
    "ok": true,
-   "note": "2 changed parts, 0 stuck",
-   "s": 182.4
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "2 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+   "note": "0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 331.7
+ "elapsed_s": 145.6
 }

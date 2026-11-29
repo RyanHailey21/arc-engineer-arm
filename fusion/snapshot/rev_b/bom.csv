@@ -17,7 +17,7 @@ component,qty,material,mass_g,source_id,source_version
 "COLLAR10",2,"COLLAR10 (catalogue mass)",25.000,urn:adsk.wipprod:dm.lineage:1BoE51w6QTCcgyLrkPwJiQ,3
 "CSK_M3x6",10,"Steel",0.399,urn:adsk.wipprod:dm.lineage:mqyMZP3VTm2AfpCl3NX2oQ,2
 "Clevis_L_CF3",1,"CF plate 3K",18.029,urn:adsk.wipprod:dm.lineage:apV3WtJXQzGm42u8JNvZNA,2
-"Clevis_R_CF3",1,"CF plate 3K",18.104,urn:adsk.wipprod:dm.lineage:BSumk09mSdyNm_HNWyDLbw,2
+"Clevis_R_CF3",1,"CF plate 3K",18.097,urn:adsk.wipprod:dm.lineage:BSumk09mSdyNm_HNWyDLbw,3
 "Crank_CF3",1,"CF plate 3K",7.628,urn:adsk.wipprod:dm.lineage:7CHGS6VTS_SBmQ6dtH8Gaw,2
 "Drive_Frame_L",1,"PETG-CF print (effective)",78.838,urn:adsk.wipprod:dm.lineage:bdVHsxilSuCqq-mmtyTgJQ,4
 "Drive_Frame_R",1,"PETG-CF print (effective)",78.838,urn:adsk.wipprod:dm.lineage:VOWT5u8ES7eDkASYcVVM7g,3
@@ -116,4 +116,4 @@ component,qty,material,mass_g,source_id,source_version
 "Wrist_Level_Member_CF3",1,"CF plate 3K",13.313,urn:adsk.wipprod:dm.lineage:eF2EaZi0QEOVhfQ3vknkMw,2
 "Wrist_Servo_Cradle",1,"PETG-CF print (effective)",17.465,urn:adsk.wipprod:dm.lineage:VhacO3DgSSSOd4n0O6AktQ,2
 "Wrist_Shaft_Coupler",1,"Aluminum 6061",2.103,urn:adsk.wipprod:dm.lineage:QOkekBygRp6UGzp6i6Ko4g,2
-"Wrist_Shaft_D10x70",1,"Steel 7.85",41.162,urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ,2
+"Wrist_Shaft_D10x70",1,"Steel 7.85",41.047,urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ,3

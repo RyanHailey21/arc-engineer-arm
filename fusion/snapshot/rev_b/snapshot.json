@@ -11300,54 +11300,6 @@
   },
   {
    "bbox": [
-    -139.8228,
-    -43.01,
-    387.0537,
-    -129.8028,
-    27.01,
-    397.0737
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC steel",
-     "material": "Steel 7.85",
-     "name": "Wrist_Shaft_D10x70"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -134.825,
-    -6.9599,
-    392.0637
-   ],
-   "component": "Wrist_Shaft_D10x70",
-   "mass_g": 41.162,
-   "path": "GRIPPER:1+Wrist_Shaft_D10x70:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ",
-   "source_version": 2,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -134.812778,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    392.063711,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 5243.561
-  },
-  {
-   "bbox": [
     -144.2692,
     24.99,
     383.5245,
@@ -12065,54 +12017,6 @@
    ],
    "visible": true,
    "volume_mm3": 56.382
-  },
-  {
-   "bbox": [
-    -146.8228,
-    21.99,
-    361.0537,
-    -76.8028,
-    25.01,
-    429.0737
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC cf",
-     "material": "CF plate 3K",
-     "name": "Clevis_R_CF3"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -107.9901,
-    23.5,
-    394.9504
-   ],
-   "component": "Clevis_R_CF3",
-   "mass_g": 18.104,
-   "path": "GRIPPER:1+Clevis_R_CF3:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:BSumk09mSdyNm_HNWyDLbw",
-   "source_version": 2,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -134.812778,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    392.063711,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 11679.855
   },
   {
    "bbox": [
@@ -13634,6 +13538,102 @@
   },
   {
    "bbox": [
+    -139.8228,
+    -43.01,
+    387.0537,
+    -129.8028,
+    27.01,
+    397.0737
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC steel",
+     "material": "Steel 7.85",
+     "name": "Wrist_Shaft_D10x70"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -134.8382,
+    -6.8343,
+    392.0637
+   ],
+   "component": "Wrist_Shaft_D10x70",
+   "mass_g": 41.047,
+   "path": "GRIPPER:1+Wrist_Shaft_D10x70:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ",
+   "source_version": 3,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -134.812778,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    392.063711,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 5228.879
+  },
+  {
+   "bbox": [
+    -146.8228,
+    21.99,
+    361.0537,
+    -76.8028,
+    25.01,
+    429.0737
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC cf",
+     "material": "CF plate 3K",
+     "name": "Clevis_R_CF3"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -107.9823,
+    23.5,
+    394.9514
+   ],
+   "component": "Clevis_R_CF3",
+   "mass_g": 18.097,
+   "path": "GRIPPER:1+Clevis_R_CF3:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:BSumk09mSdyNm_HNWyDLbw",
+   "source_version": 3,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -134.812778,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    392.063711,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 11675.742
+  },
+  {
+   "bbox": [
     -78.8328,
     -13.51,
     373.5537,
@@ -13691,18 +13691,18 @@
     -46.1573,
     361.0437,
     -74.7828,
-    27.01,
+    27.02,
     429.0837
    ],
    "bodies": [],
    "body_group": "GRIPPER:1",
    "com_mm": [
-    -110.3345,
-    -2.4571,
-    395.9556
+    -110.3214,
+    -2.427,
+    395.9582
    ],
    "component": "GRIPPER",
-   "mass_g": 183.088,
+   "mass_g": 182.967,
    "path": "GRIPPER:1",
    "source_id": null,
    "source_version": null,
@@ -13725,7 +13725,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 89301.162
+   "volume_mm3": 89282.368
   },
   {
    "bbox": [
@@ -19227,13 +19227,13 @@
  "summary": {
   "document": "ARC Arm Rev B",
   "document_id": "urn:adsk.wipprod:dm.lineage:cGWSAxvSQQaYddhXmTl3HA",
-  "document_version": 36,
-  "exported": "2026-11-29T14:22:56",
+  "document_version": 37,
+  "exported": "2026-11-29T16:22:02",
   "joints": 23,
   "motion_links": 0,
   "occurrences": 380,
   "parts": 118,
   "revision": "rev_b",
-  "total_mass_g": 2034.4
+  "total_mass_g": 2034.3
  }
 }

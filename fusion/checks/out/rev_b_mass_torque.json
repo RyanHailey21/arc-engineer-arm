@@ -3,14 +3,14 @@
  "snapshot": {
   "document": "ARC Arm Rev B",
   "document_id": "urn:adsk.wipprod:dm.lineage:cGWSAxvSQQaYddhXmTl3HA",
-  "document_version": 35,
-  "exported": "2026-11-29T13:13:45",
+  "document_version": 37,
+  "exported": "2026-11-29T16:22:02",
   "joints": 23,
   "motion_links": 0,
   "occurrences": 380,
   "parts": 118,
   "revision": "rev_b",
-  "total_mass_g": 2029.1
+  "total_mass_g": 2034.3
  },
  "bodies": [
   {
@@ -29,17 +29,17 @@
   },
   {
    "body": "GRIPPER",
-   "fusion_g": 183.1,
-   "code_g": 192.9,
+   "fusion_g": 183.0,
+   "code_g": 192.7,
    "diff_pct": -5.1,
-   "com_offset_mm": 2.43
+   "com_offset_mm": 2.45
   },
   {
    "body": "UPPER",
-   "fusion_g": 184.6,
-   "code_g": 182.3,
+   "fusion_g": 187.2,
+   "code_g": 184.9,
    "diff_pct": 1.3,
-   "com_offset_mm": 12.05
+   "com_offset_mm": 11.86
   },
   {
    "body": "HEAD",
@@ -57,10 +57,10 @@
   },
   {
    "body": "CRANK",
-   "fusion_g": 105.2,
-   "code_g": 98.6,
-   "diff_pct": 6.7,
-   "com_offset_mm": 1.01
+   "fusion_g": 107.8,
+   "code_g": 101.2,
+   "diff_pct": 6.5,
+   "com_offset_mm": 1.16
   },
   {
    "body": "JAW_L",
@@ -91,14 +91,14 @@
    "com_offset_mm": 4.74
   },
   {
-   "body": "ROD_AB",
+   "body": "ROD1",
    "fusion_g": 19.7,
    "code_g": 19.7,
    "diff_pct": 0.0,
    "com_offset_mm": 0.0
   },
   {
-   "body": "ROD1",
+   "body": "ROD_AB",
    "fusion_g": 19.7,
    "code_g": 19.7,
    "diff_pct": 0.0,
@@ -119,14 +119,14 @@
    "com_offset_mm": 0.89
   },
   {
-   "body": "LK_RI",
+   "body": "LK_LI",
    "fusion_g": 7.3,
    "code_g": 7.3,
    "diff_pct": 0.0,
    "com_offset_mm": 0.0
   },
   {
-   "body": "LK_LI",
+   "body": "LK_RI",
    "fusion_g": 7.3,
    "code_g": 7.3,
    "diff_pct": 0.0,
@@ -143,7 +143,7 @@
    ],
    "code": [
     -3.112,
-    2.372,
+    2.371,
     0.42
    ]
   },
@@ -163,7 +163,7 @@
   {
    "pose": "DONUT_PICK",
    "fusion": [
-    -0.315,
+    -0.314,
     1.158,
     0.419
    ],
@@ -181,8 +181,8 @@
     0.419
    ],
    "code": [
-    -1.343,
-    1.905,
+    -1.342,
+    1.904,
     0.416
    ]
   },
@@ -194,8 +194,8 @@
     0.419
    ],
    "code": [
-    -1.343,
-    1.905,
+    -1.342,
+    1.904,
     0.416
    ]
   },
@@ -207,15 +207,15 @@
     0.419
    ],
    "code": [
-    -1.343,
-    1.905,
+    -1.342,
+    1.904,
     0.416
    ]
   },
   {
    "pose": "DONUT_PLACE",
    "fusion": [
-    2.525,
+    2.524,
     0.305,
     0.419
    ],
@@ -228,7 +228,7 @@
   {
    "pose": "PIPE_APPROACH",
    "fusion": [
-    -3.136,
+    -3.135,
     2.065,
     0.425
    ],
@@ -241,9 +241,9 @@
   {
    "pose": "PIPE_GRASP",
    "fusion": [
-    -2.784,
+    -2.783,
     2.289,
-    0.417
+    0.416
    ],
    "code": [
     -2.833,
@@ -254,9 +254,9 @@
   {
    "pose": "PIPE_GRASP_ROLL+",
    "fusion": [
-    -2.784,
+    -2.783,
     2.289,
-    0.417
+    0.416
    ],
    "code": [
     -2.833,
@@ -267,9 +267,9 @@
   {
    "pose": "PIPE_GRASP_ROLL-",
    "fusion": [
-    -2.784,
+    -2.783,
     2.289,
-    0.417
+    0.416
    ],
    "code": [
     -2.833,
@@ -282,11 +282,11 @@
    "fusion": [
     -1.774,
     1.579,
-    0.417
+    0.416
    ],
    "code": [
-    -1.806,
-    1.613,
+    -1.805,
+    1.612,
     0.414
    ]
   },
@@ -294,12 +294,12 @@
    "pose": "PIPE_CHUTE",
    "fusion": [
     -0.426,
-    2.254,
+    2.253,
     -0.021
    ],
    "code": [
     -0.433,
-    2.302,
+    2.301,
     -0.017
    ]
   },
@@ -307,12 +307,12 @@
    "pose": "PIPE_CHUTE_ROLL90",
    "fusion": [
     -0.426,
-    2.254,
+    2.253,
     -0.031
    ],
    "code": [
     -0.433,
-    2.302,
+    2.301,
     -0.026
    ]
   }

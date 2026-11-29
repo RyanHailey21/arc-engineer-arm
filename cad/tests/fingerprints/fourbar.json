@@ -1828,7 +1828,7 @@
 },
 "kind": "CF",
 "mass_g": 18.097,
-"src": "custom: 3 mm CF plate (DXF), D-bore",
+"src": "custom: 3 mm CF plate (DXF), plain D10.15 bore",
 "vis": {
 "bb": [
 -12.0,
