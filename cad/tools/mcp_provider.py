@@ -160,8 +160,12 @@ def _overlap(a, b):
         return 0.0
 
 
-def _slide(shape, path, obstacles):
-    """Move `shape` along the world polyline `path` (Vectors, offsets from the seat). Returns (ok, blocker, mm3)."""
+def _slide(shape, path, obstacles, free_of=None):
+    """Move `shape` along the world polyline `path` (Vectors, offsets from the seat). Returns (ok, blocker, mm3).
+    An overlap the part already has at its seat (modelled thread engagement, press fits: the interference check's
+    business) is the baseline; it blocks only if the overlap grows beyond that by more than TOL_MM3.
+    free_of: shapes the part touches at its seat; once it is 0.5 mm clear of all of them it is out (True)."""
+    base = {n: _overlap(shape, o) for n, o in obstacles if shape.BoundBox.intersect(o.BoundBox)}
     for a, b in zip(path, path[1:]):
         seg = b - a
         L = seg.Length
@@ -176,31 +180,58 @@ def _slide(shape, path, obstacles):
             for n, o in obstacles:
                 if not m.BoundBox.intersect(o.BoundBox):
                     continue
-                v = _overlap(m, o)
+                v = _overlap(m, o) - base.get(n, 0.0)
                 if v > TOL_MM3:
                     return False, n, v
                 try:
                     gap = min(gap, m.distToShape(o)[0])
                 except Exception:
                     gap = 0.0
+            if free_of and t >= 1.0:
+                try:
+                    if all(m.distToShape(c)[0] > 0.5 for c in free_of):
+                        return True, None, 0.0
+                except Exception:
+                    pass
             if t >= L - 1e-9:
                 break
             t = min(L, t + max(STEP_MM, gap))
     return True, None, 0.0
 
 
+def _clear_len(shape, contacts, d):
+    """Travel along d until the part's box has passed every contact's box (box corners projected on d) + 0.5 mm."""
+    import itertools
+    import FreeCAD as App
+
+    def proj(bb):
+        vals = [App.Vector(x, y, z).dot(d) for x, y, z in itertools.product((bb.XMin, bb.XMax), (bb.YMin, bb.YMax),
+                                                                              (bb.ZMin, bb.ZMax))]
+        return min(vals), max(vals)
+    lo, _ = proj(shape.BoundBox)
+    hi = max([proj(o.BoundBox)[1] for o in contacts] + [proj(shape.BoundBox)[1]])
+    return max(STEP_MM, hi - lo + 0.5)
+
+
 def _escapes(name, shape, body_plc, obstacles):
     """(True, None) if the part can leave its seat: its declared path, else a straight line out along one of its
     directions; else (False, (direction, blocker, mm3)) for the least-blocked direction."""
     import FreeCAD as App
-    # far enough to clear its own neighbourhood (what lies within 1 mm of it), not the whole arm
+    # the parts it touches at its seat (within 0.05 mm): it must slide clear of them; beyond that it can be tilted away
     near = App.BoundBox(shape.BoundBox)
-    near.enlarge(1.0)
-    loc = App.BoundBox(shape.BoundBox)
+    near.enlarge(0.1)
+    contacts = []
     for _, o in obstacles:
         if near.intersect(o.BoundBox):
-            loc.add(o.BoundBox)
-    reach = loc.DiagonalLength + 1.0
+            try:
+                if shape.distToShape(o)[0] < 0.05:
+                    contacts.append(o)
+            except Exception:
+                contacts.append(o)
+    loc = App.BoundBox(shape.BoundBox)
+    for o in contacts:
+        loc.add(o.BoundBox)
+    reach = loc.DiagonalLength + 1.0           # for a declared path; straight lines use _clear_len per direction
     if name in ASSEMBLY_PATHS:
         rot = body_plc.Rotation
         path = [rot.multVec(App.Vector(*p)) for p in ASSEMBLY_PATHS[name]]
@@ -215,7 +246,7 @@ def _escapes(name, shape, body_plc, obstacles):
         obs = [(n, o) for n, o in obstacles if sweep.intersect(o.BoundBox)]
         if not obs:
             return True, None
-        ok, n, v = _slide(shape, [App.Vector(), d * reach], obs)
+        ok, n, v = _slide(shape, [App.Vector(), d * _clear_len(shape, contacts, d)], obs, free_of=contacts)
         if ok:
             return True, None
         if worst is None or v < worst[2]:
