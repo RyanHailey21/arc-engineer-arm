@@ -13,8 +13,19 @@ records the pages checked and stops.
 Repo: `C:\Users\ryanh\light_weight_arm`, branch `main`, pushed to the PUBLIC GitHub repo
 RyanHailey21/arc-engineer-arm (never put secrets or the user's email anywhere). The user works on `main` and wants
 fast-forward merges, not pull requests. `*.FCStd` files are in Git LFS. Run FreeCAD scripts with
-`python -I cad/tools/run.py SCRIPT` (shows tracebacks). FOURBAR is the only gripper; `BASE_DRIVE=DIRECT` selects
-the direct-drive base (fingerprint `fourbar_direct`).
+`python -I cad/tools/run.py SCRIPT` (shows tracebacks). FOURBAR is the only gripper. Rev A (`BASE_DRIVE=DIRECT`) is sidelined: never check, record or update it.
+
+## Unattended: never wait on the user
+This run starts on a schedule, usually with nobody at the computer. Nothing may stop it to wait for an answer:
+- Never call AskUserQuestion, never end a turn on a question, and never set `blocked` in wrap_up. Where a choice
+  comes up, take the conservative default (change less, keep what exists, don't publish), carry on, and say what you
+  chose and why in the report.
+- Anything only the user can decide goes in a **Needs you** list at the end of the report (one line each: the
+  decision, your default, what changes if they pick otherwise) and, for this repo, as a TI row `open: needs the user`.
+  The run still finishes everything else.
+- wrap_up gets the recap only, no ask and no actions.
+- A tool call that is refused or would need a permission prompt: don't retry it or work around it. Skip that step,
+  record it (repo: a TI row, as TI-026), and finish the rest.
 
 ## 0. Worktree and context
 1. `git -C C:\Users\ryanh\light_weight_arm fetch origin`, then
@@ -97,7 +108,7 @@ Always: `python -I cad/tools/validate_data.py`; `python -I cad/tests/test_agent_
 `python -I cad/tests/test_no_checkout_paths.py`; `python -I cad/tests/test_tests_exit_code.py`;
 `python -I cad/tools/bloat_report.py --counts` (no new findings).
 If anything outside `.claude/`, `CLAUDE.md`, `cad/docs/` and `cad/tools/hooks/` changed, also:
-- `cad/tools/quick_check.py` as is and with `BASE_DRIVE=DIRECT`: no FAIL, fingerprint MATCH for both (CHANGED
+- `cad/tools/quick_check.py`: no FAIL, fingerprint MATCH (CHANGED
   means you changed geometry: revert it);
 - every test in `cad/tests/`, each as its docstring says, including new ones. A new check needs a negative test you
   watched fail with the defect injected;
@@ -117,4 +128,4 @@ Otherwise remove the worktree and the local branch.
 ## 4. Report (short)
 What landed in each phase (files as file:function, why, numbers), each suggestion with its URL and exact change,
 rejected candidates, bloat counts before and after, scratch files the user could delete (`*.bak`, `*.FCBak`, with
-sizes; list only, never delete), gate results, and whether main moved (if so: `git pull --ff-only`).
+sizes; list only, never delete), gate results, whether main moved (if so: `git pull --ff-only`), and the **Needs you** list (or "none").
