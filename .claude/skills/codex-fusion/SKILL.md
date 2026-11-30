@@ -21,17 +21,18 @@ briefs and reports).
    No double quotes anywhere in the brief: it is passed as one argument. Give every file as an absolute path:
    Codex starts in the project folder (`C:\Users\ryanh\light_weight_arm`, never the home folder), with the
    codex-fusion folder added as a writable directory, so `work\...` is not relative to its working directory.
-2. Stop any earlier Codex window first: find `powershell.exe` processes whose command line contains
-   `run_codex_visible.ps1` (`Get-CimInstance Win32_Process`) and end each with `taskkill /PID <id> /T /F`.
-3. Launch it outside this session's job object, so it survives the turn:
-   `Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{CommandLine = 'powershell.exe -NoExit -ExecutionPolicy Bypass -File C:\Users\ryanh\tools\_agent\codex-fusion\run_codex_visible.ps1'}`.
-   The script runs the newest `work\resume_prompt_*.txt`, in the project folder (`codex resume ... -C <project>
-   --add-dir <codex-fusion>`). For any other Codex use, start it the same way: `cd C:\Users\ryanh\light_weight_arm; codex`.
-4. Wait for the report file with a background loop (`run_in_background`), not by polling. Typing into the Codex
-   window does not work when the laptop lid is closed; to steer it, write a new brief and restart it.
-5. Check its work yourself: re-snapshot and run the checks (the `fusion-change` skill, steps 3 to 7). A report
+2. Launch and wait in ONE background command (Bash `run_in_background`), so you are notified when Codex is done:
+   `powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\ryanh\tools\_agent\codex-fusion\launch_and_wait.ps1`.
+   It ends any earlier Codex window, launches `run_codex_visible.ps1` outside this session's job (so it survives the
+   turn; it runs the newest `work\resume_prompt_*.txt` in the project folder), then blocks until the report named in
+   the brief ends with the brief's last `... DONE` marker, and prints `CODEX DONE ...`. Never launch Codex any other
+   way for a brief: a launch without the wait leaves you un-notified (2026-11-29). Typing into the Codex window does
+   not work when the laptop lid is closed; to steer it, write a new brief and run step 2 again. For other Codex use:
+   `cd C:\Users\ryanh\light_weight_arm; codex`.
+3. Check its work yourself: re-snapshot and run the checks (the `fusion-change` skill, steps 3 to 7). A report
    is a claim, not evidence.
-6. The window closes by itself: `run_codex_visible.ps1` starts a hidden `close_when_done.ps1` that waits for the
+4. The window closes by itself: `run_codex_visible.ps1` starts a hidden `close_when_done.ps1` that waits for the
    report file named in the brief to end with the brief's last `... DONE` marker (e.g. `FUSION DONE`), then ends
    the window 30 s later. So every brief names its report by absolute path and ends with a `<WORD> DONE` line.
-   If a window is still open after its report is done, close it with step 2.
+   If a window is still open after its report is done, end it with `taskkill /PID <id> /T /F` (find it by
+   `run_codex_visible.ps1` in the `powershell.exe` command lines).

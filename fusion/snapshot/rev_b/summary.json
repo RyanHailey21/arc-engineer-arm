@@ -1,13 +1,13 @@
 {
  "document": "ARC Arm Rev B",
  "document_id": "urn:adsk.wipprod:dm.lineage:cGWSAxvSQQaYddhXmTl3HA",
- "document_version": 37,
- "exported": "2026-11-29T16:22:02",
+ "document_version": 38,
+ "exported": "2026-11-29T18:17:33",
  "joints": 23,
  "motion_links": 0,
- "occurrences": 380,
- "parts": 118,
+ "occurrences": 358,
+ "parts": 116,
  "revision": "rev_b",
- "seconds": 25.9,
- "total_mass_g": 2034.3
+ "seconds": 30.3,
+ "total_mass_g": 2019.8
 }
