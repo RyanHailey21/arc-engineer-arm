@@ -2,17 +2,17 @@
 
 Regenerate with `cad/tools/make_map.py` (once per variant).  Search here first: every part links to the
 file:line that builds it; parameters, interfaces and keep-outs are data files.  Active variant comes from
-`params/variant.toml` (override with GRIP and BASE_DRIVE).  Inputs hash at generation: `d854a5cb66865647`.
+`params/variant.toml` (override with GRIP and BASE_DRIVE).  Inputs hash at generation: `099ba82e2295ed36`.
 
 ## Model modules (`cad/arm/`)
 
 | Module | What it holds | Builders and key functions |
 |---|---|---|
-| [arm/base.py](arm/base.py) | Base: GROUND body (chassis deck, towers, J1/J2 drives) and the J1/J2 output hubs (motor_hub, joint_drive_parts). Two base drives (params/variant.toml base_drive, $BASE_DRIVE): GEARED (rev B): STS3215 servo + printed m2 18T/54T spur stage on a printed drive frame per tower; the hubs carry the 54T gears. Mates: interfaces/drive_frame__tower.toml, base_hub__drive.toml, sts3215__cradle.toml; sizes from params/base_drive.toml. DIRECT (Fusion "Rev A"): a Damiao DM-J4340-2EC per tower, stator bolted to the tower's outboard face, output flange bolted to the hub flange. Mates: interfaces/dm_j4340__tower.toml, dm_j4340__output_hub.toml. | `drive_layout` :13, `drive_frame` :26, `body_ground` :54, `motor_hub` :170, `joint_drive_parts` :215, `drive_gear_parts` :221, `dm_split` :259, `dm_hub` :306, `dm_output_parts` :327 |
+| [arm/base.py](arm/base.py) | Base: GROUND body (chassis deck, towers, J1/J2 drives) and the J1/J2 output hubs (motor_hub, joint_drive_parts). Two base drives (params/variant.toml base_drive, $BASE_DRIVE): GEARED (rev B): STS3215 servo + printed m2 18T/54T spur stage on a printed drive frame per tower; the hubs carry the 54T gears. Mates: interfaces/drive_frame__tower.toml, base_hub__drive.toml, sts3215__cradle.toml; sizes from params/base_drive.toml. DIRECT (Fusion "Rev A"): a Damiao DM-J4340-2EC per tower, stator bolted to the tower's outboard face, output flange bolted to the hub flange. Mates: interfaces/dm_j4340__tower.toml, dm_j4340__output_hub.toml. | `drive_layout` :13, `drive_frame` :26, `body_ground` :54, `motor_hub` :170, `joint_drive_parts` :216, `drive_gear_parts` :222, `dm_split` :260, `dm_hub` :307, `dm_output_parts` :328 |
 | [arm/bodies.py](arm/bodies.py) | Body registry: the arm bodies plus the active gripper variant's bodies (GRIPPERS[GRIP]), and build_bodies(). | `build_bodies` :33 |
 | [arm/core.py](arm/core.py) | Shared core of the arm model: frames and global parameters (K, Y, T), jaw/pad geometry shared by every gripper, actuators (STS_R, BASE_R) and base-drive interfaces, purchased-part catalogue (CAT), materials (MAT), the Part_ record and the geometry helpers (box, ycyl, plate, at, to_z, ...). Every other arm module star-imports this one. | `u` :85, `add` :90, `ycyl` :94, `ring` :99, `box` :103, `hexhole` :108, `plate` :137, `link_pockets` :192, `fillet_z` :211, `at` :220, `to_z` :229, `P` :240, `mirror_y` :244, `csk` :253, `sts_place` :280, `sts_xz` :292, `sts_pocket` :300, `sts_case_screws` :316 |
 | [arm/forearm.py](arm/forearm.py) | Forearm: FOREARM, ROCKER, ROD2 and the level-keeping hubs. | `level_hub` :15, `v2_pin` :35, `body_rod2` :54, `body_forearm` :68, `body_rocker` :103 |
-| [arm/grippers/fourbar.py](arm/grippers/fourbar.py) | Gripper variant FOURBAR (concept): gear-synchronised parallel four-bar, STS3215 direct drive, torsion-spring release. API: fourbar_bodies(), fb_placements(Hd, jaw). Parameters in FB. | `fb_theta` :23, `zc` :32, `zprism` :37, `zlink` :42, `stadium` :50, `fb_pivots` :64, `body_fb_palm` :72, `body_fb_link` :191, `body_fb_jaw` :276, `fb_placements` :424, `fourbar_bodies` :443 |
+| [arm/grippers/fourbar.py](arm/grippers/fourbar.py) | Gripper variant FOURBAR (concept): gear-synchronised parallel four-bar, STS3215 direct drive, torsion-spring release. API: fourbar_bodies(), fb_placements(Hd, jaw). Parameters in FB. | `fb_theta` :23, `zc` :32, `zprism` :37, `zlink` :42, `stadium` :50, `fb_pivots` :64, `body_fb_palm` :72, `body_fb_link` :191, `body_fb_jaw` :276, `fb_placements` :412, `fourbar_bodies` :431 |
 | [arm/kinematics.py](arm/kinematics.py) | Kinematics and poses: joints, ik, placements (arm + active gripper), placed, part_mass_g, static_torques, POSES / SEQUENCES / pose_q. | `joints` :11, `ik` :21, `placements` :41, `placed` :55, `part_mass_g` :67, `static_torques` :76, `torques_from_coms` :92, `pose_q` :139 |
 | [arm/upper_arm.py](arm/upper_arm.py) | Upper arm: UPPER (J1-driven upper-arm plates), CRANK (J2-driven crank) and the parallel rods (body_rod). | `body_upper` :13, `body_crank` :49, `body_rod` :69 |
 | [arm/wrist.py](arm/wrist.py) | Wrist: LEVEL (level member + J3 pitch STS3215 in its printed cradle), GRIPPER (pitch frame: shaft, clevis plates, roll housing with the J4 roll STS3215, 6704 bearing) and the roll hub shared by every gripper variant (roll_hub_parts, built from interfaces/roll_*.toml). Roll-stage constants: HX, ROLL_Z, ROLL_XS. | `j3_cradle` :26, `body_level` :46, `xcyl` :86, `roll_hub_parts` :106, `body_gripper` :136 |
@@ -22,7 +22,7 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 - [actuators.toml](params/actuators.toml): `STS3215` (rated_Nm, stall_Nm, hold_frac); `BASE` (ratio, efficiency); `DM_J4340` (rated_Nm, peak_Nm, hold_frac, rotor_share); `BUS` (baud, J1, J2, J3, J4, GRIP)
 - [arm.toml](params/arm.toml): `T`; `K` (SX, SZ, L1, L2, L3, GRIP, DROP, V1_LEN, V1_ANG, V2_LEN, V2_ANG, DECK_Z); `Y` (FL, ROD2, ROCK, ROD1, UA, TW, RAB, CRANK); `level_keeping` (ROD2_T, ROD2_W); `j1_hub` (HUB_R, UA_HUB_SCREWS); `harness` (UA_CLIP_YZ); `base_plate` (x, half_width, thickness, corner_r, chassis_holes, window, clips_x); `tower_bracket` (bolt_length)
 - [base_drive.toml](params/base_drive.toml): `GEAR` (module, z_gear, z_pinion, face, y0, pinion_angle, lightening); `FRAME` (lip, lip_d, boss_r, leg_d)
-- [gripper_fourbar.toml](params/gripper_fourbar.toml): `FB` (XG, YG, L, S, E, TEETH, XMAX, PIN_R, ZL0, ZL1, ZG, ZSEC, ZPAD, ZFT, ZFB, WALL_GAP, WALL_INSERTS, ZLB, ZGB, SEAT_Z, Y_OUT, ZLUG); `servo_mount` (cap_seat_allowance, rail_half_width, head_recess, head_clearance_d, lead_slot_y, lead_slot_back, plug_half_x, plug_half_y, plug_x, plug_y, lead_drop); `horn_link` (pilot_bottom, pilot_d, assembly_gap, ear_radius, through_d, countersink_d, head_rim, head_pocket_d, head_pocket_depth, fastener_length, pin_length); `SPRING` (pn, od, wire, length, arbor_d, max_torque_Nm, rate_Nm_per_deg, preload_deg)
+- [gripper_fourbar.toml](params/gripper_fourbar.toml): `FB` (XG, YG, L, S, E, TEETH, XMAX, PIN_R, ZL0, ZL1, ZG, ZSEC, ZPAD, ZFT, ZFB, WALL_GAP, ZLB, ZGB, SEAT_Z, Y_OUT, ZLUG); `servo_mount` (cap_seat_allowance, rail_half_width, head_recess, head_clearance_d, lead_slot_y, lead_slot_back, plug_half_x, plug_half_y, plug_x, plug_y, lead_drop); `horn_link` (pilot_bottom, pilot_d, assembly_gap, ear_radius, through_d, countersink_d, head_rim, head_pocket_d, head_pocket_depth, fastener_length, pin_length); `SPRING` (pn, od, wire, length, arbor_d, max_torque_Nm, rate_Nm_per_deg, preload_deg)
 - [materials.toml](params/materials.toml): `CF`; `PRINT`; `AL`; `STEEL`; `TPU`; `BRASS`; `SHIM`; `PTFE`; `RUBBER`
 - [pads.toml](params/pads.toml): `PAD_R`; `NOTCH`; `WRAP`; `RUBBER_T`; `PIPE_OD`
 - [variant.toml](params/variant.toml): `grip`; `base_drive`; `release`; `release_base_drive`
@@ -32,7 +32,7 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 
 ## Interfaces (`cad/interfaces/`)
 
-- [base_hub__drive.toml](interfaces/base_hub__drive.toml): Hub stub: D28 collar, 19 AF hex carrying the 54T gear, D20 journal in a 6804 bearing in the drive frame; an M4 screw and retaining spacer clamp the inner race
+- [base_hub__drive.toml](interfaces/base_hub__drive.toml): Hub stub: D28 collar, 22.5 AF hex carrying the 54T gear, D20 journal in a 6804 bearing in the drive frame; an M4 screw and retaining spacer clamp the inner race
 - [dm_j4340__output_hub.toml](interfaces/dm_j4340__output_hub.toml): Hub flange bolts to the DM-J4340 output flange: 6x M3 SHCS on PCD 27, counterbored from the hub's inboard side, + 3x D4 dowels on PCD 24 - parts: J1_Output_Hub / J2_Output_Hub_Journal / J1_Motor_DM-J4340_rotor / J2_Motor_DM-J4340_rotor
 - [dm_j4340__tower.toml](interfaces/dm_j4340__tower.toml): DM-J4340 stator front face bolts to the tower's outboard face: 6x M3 BHCS on PCD 50 from inside the tower + 2x D3 dowels - parts: Tower_L_CF3 / Tower_R_CF3 / J1_Motor_DM-J4340_stator / J2_Motor_DM-J4340_stator
 - [drive_frame__tower.toml](interfaces/drive_frame__tower.toml): Drive frame bolts to the tower's outboard face over 3 printed D10 spacers: M3x30 BHCS from inside the tower, through spacer and frame wall, nyloc on the wall's outboard face - parts: Tower_L_CF3 / Tower_R_CF3 / Drive_Frame_L / Drive_Frame_R
@@ -56,7 +56,7 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 
 ## Parts by variant
 
-### Parts - variant FOURBAR (281 parts)
+### Parts - variant FOURBAR (253 parts)
 
 | Body | Part | Kind | Source / note | Mass g | Built at |
 |---|---|---|---|---|---|
@@ -94,24 +94,24 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 | GROUND | Cable_Clip_Base (x2) | CAT | CLIP | 2.0 | [arm/base.py:99](arm/base.py#L99) body_ground |
 | UPPER | Upper_Arm_L_CF3 | CF | custom: 3 mm CF plate (DXF) | 32.0 | [arm/upper_arm.py:27](arm/upper_arm.py#L27) body_upper |
 | UPPER | Upper_Arm_R_CF3 | CF | custom: 3 mm CF plate (DXF) | 31.4 | [arm/upper_arm.py:27](arm/upper_arm.py#L27) body_upper |
-| UPPER | J1_Output_Hub | AL | custom: 6061 turned + milled hex | 33.6 | [arm/base.py:188](arm/base.py#L188) motor_hub |
-| UPPER | Drive_Gear_m2_54T_J1 | PRINT | custom: PA12 / PETG-CF print, m2 54T, 19 AF hex bore | 43.8 | [arm/base.py:233](arm/base.py#L233) drive_gear_parts |
-| UPPER | Spacer_6804_J1 | AL | custom: 6061 inner-race retainer | 3.0 | [arm/base.py:238](arm/base.py#L238) drive_gear_parts |
+| UPPER | J1_Output_Hub | AL | custom: 6061 turned + milled hex | 37.1 | [arm/base.py:189](arm/base.py#L189) motor_hub |
+| UPPER | Drive_Gear_m2_54T_J1 | PRINT | custom: PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore | 42.9 | [arm/base.py:234](arm/base.py#L234) drive_gear_parts |
+| UPPER | Spacer_6804_J1 | AL | custom: 6061 inner-race retainer | 3.0 | [arm/base.py:239](arm/base.py#L239) drive_gear_parts |
 | UPPER | UA_Standoff_D8_0 | AL | custom: 6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer) | 10.7 | [arm/upper_arm.py:37](arm/upper_arm.py#L37) body_upper |
 | UPPER | UA_Standoff_D8_1 | AL | custom: 6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer) | 10.7 | [arm/upper_arm.py:37](arm/upper_arm.py#L37) body_upper |
 | UPPER | Brg_6700_Elbow_UA_L | CAT | 6700ZZ | 2.0 | [arm/upper_arm.py:28](arm/upper_arm.py#L28) body_upper |
 | UPPER | Brg_6700_Elbow_UA_R | CAT | 6700ZZ | 2.0 | [arm/upper_arm.py:29](arm/upper_arm.py#L29) body_upper |
 | UPPER | Brg_6701_Shoulder_UA_R | CAT | 6701ZZ | 3.0 | [arm/upper_arm.py:30](arm/upper_arm.py#L30) body_upper |
-| UPPER | SHCS_M4x8_hub_J1 | CAT | SHCS | 1.0 | [arm/base.py:239](arm/base.py#L239) drive_gear_parts |
+| UPPER | SHCS_M4x8_hub_J1 | CAT | SHCS | 1.0 | [arm/base.py:240](arm/base.py#L240) drive_gear_parts |
 | UPPER | BHCS_M3x6_UA_hub (x3) | CAT | BHCS | 3.0 | [arm/upper_arm.py:35](arm/upper_arm.py#L35) body_upper |
 | UPPER | PClip_UA (x2) | CAT | PCLIP | 2.0 | [arm/upper_arm.py:41](arm/upper_arm.py#L41) body_upper |
 | UPPER | BHCS_M3x8_UA_st_0L (x4) | CAT | BHCS | 4.0 | [arm/upper_arm.py:44](arm/upper_arm.py#L44) body_upper |
 | CRANK | Crank_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore on journal flat | 7.6 | [arm/upper_arm.py:56](arm/upper_arm.py#L56) body_crank |
-| CRANK | J2_Output_Hub_Journal | AL | custom: 6061 turned + milled hex | 37.1 | [arm/base.py:188](arm/base.py#L188) motor_hub |
-| CRANK | Drive_Gear_m2_54T_J2 | PRINT | custom: PA12 / PETG-CF print, m2 54T, 19 AF hex bore | 43.8 | [arm/base.py:233](arm/base.py#L233) drive_gear_parts |
-| CRANK | Spacer_6804_J2 | AL | custom: 6061 inner-race retainer | 3.0 | [arm/base.py:238](arm/base.py#L238) drive_gear_parts |
+| CRANK | J2_Output_Hub_Journal | AL | custom: 6061 turned + milled hex | 40.5 | [arm/base.py:189](arm/base.py#L189) motor_hub |
+| CRANK | Drive_Gear_m2_54T_J2 | PRINT | custom: PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore | 42.9 | [arm/base.py:234](arm/base.py#L234) drive_gear_parts |
+| CRANK | Spacer_6804_J2 | AL | custom: 6061 inner-race retainer | 3.0 | [arm/base.py:239](arm/base.py#L239) drive_gear_parts |
 | CRANK | Shim_A | SHIM | custom: 301 SS shim stock 1.5, laser cut | 0.4 | [arm/upper_arm.py:62](arm/upper_arm.py#L62) body_crank |
-| CRANK | SHCS_M4x8_hub_J2 | CAT | SHCS | 1.0 | [arm/base.py:239](arm/base.py#L239) drive_gear_parts |
+| CRANK | SHCS_M4x8_hub_J2 | CAT | SHCS | 1.0 | [arm/base.py:240](arm/base.py#L240) drive_gear_parts |
 | CRANK | Washer_M4_crank | CAT | WASHER | 0.3 | [arm/upper_arm.py:59](arm/upper_arm.py#L59) body_crank |
 | CRANK | SHCS_M4x8_crank | CAT | SHCS | 1.0 | [arm/upper_arm.py:60](arm/upper_arm.py#L60) body_crank |
 | CRANK | SB5x8_A | CAT | SB5 | 4.0 | [arm/upper_arm.py:64](arm/upper_arm.py#L64) body_crank |
@@ -159,20 +159,20 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 | LEVEL | PAN_M2x12_J (x4) | CAT | PAN-M2x12 | 1.2 | [arm/core.py:325](arm/core.py#L325) sts_case_screws |
 | LEVEL | Insert_M3_j3cradle (x4) | CAT | INSERT | 1.2 | [arm/wrist.py:67](arm/wrist.py#L67) body_level |
 | LEVEL | CSK_M3x6_level (x4) | CAT | CSK | 4.0 | [arm/wrist.py:69](arm/wrist.py#L69) body_level |
-| GRIPPER | Wrist_Shaft_D10x70 | STEEL | custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove | 41.2 | [arm/wrist.py:146](arm/wrist.py#L146) body_gripper |
-| GRIPPER | Wrist_Shaft_Coupler | AL | custom: 6061, D6 D-bore on the shaft step, 4x M3 clearance (horn) | 2.1 | [arm/wrist.py:155](arm/wrist.py#L155) body_gripper |
-| GRIPPER | Clevis_L_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore, 4x csk | 18.0 | [arm/wrist.py:169](arm/wrist.py#L169) body_gripper |
-| GRIPPER | Clevis_R_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore | 18.1 | [arm/wrist.py:169](arm/wrist.py#L169) body_gripper |
-| GRIPPER | Roll_Housing | PRINT | custom: PETG-CF print, M3 inserts | 28.6 | [arm/wrist.py:206](arm/wrist.py#L206) body_gripper |
-| GRIPPER | Eclip_D10_wrist | CAT | ECLIP | 0.3 | [arm/wrist.py:148](arm/wrist.py#L148) body_gripper |
-| GRIPPER | Servo_Horn_25T_pitch | CAT | HORN-25T | 3.0 | [arm/wrist.py:149](arm/wrist.py#L149) body_gripper |
-| GRIPPER | BHCS_M3x5_horn (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:158](arm/wrist.py#L158) body_gripper |
-| GRIPPER | CSK_M3x6_clevis_L (x4) | CAT | CSK | 4.0 | [arm/wrist.py:173](arm/wrist.py#L173) body_gripper |
-| GRIPPER | Insert_M3_clevis_L (x8) | CAT | INSERT | 2.4 | [arm/wrist.py:177](arm/wrist.py#L177) body_gripper |
-| GRIPPER | BHCS_M3x6_clevis_R (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:175](arm/wrist.py#L175) body_gripper |
-| GRIPPER | J4_Roll_Servo_STS3215 | CAT | STS3215 | 60.0 | [arm/wrist.py:209](arm/wrist.py#L209) body_gripper |
-| GRIPPER | PAN_M2x12_J (x4) | CAT | PAN-M2x12 | 1.2 | [arm/wrist.py:212](arm/wrist.py#L212) body_gripper |
-| GRIPPER | Brg_Roll_6704 | CAT | 6704ZZ | 6.0 | [arm/wrist.py:217](arm/wrist.py#L217) body_gripper |
+| GRIPPER | Wrist_Shaft_D10x70 | STEEL | custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove | 41.0 | [arm/wrist.py:147](arm/wrist.py#L147) body_gripper |
+| GRIPPER | Wrist_Shaft_Coupler | AL | custom: 6061, D6 D-bore on the shaft step, 4x M3 clearance (horn) | 2.1 | [arm/wrist.py:156](arm/wrist.py#L156) body_gripper |
+| GRIPPER | Clevis_L_CF3 | CF | custom: 3 mm CF plate (DXF), D-bore, 4x csk | 18.0 | [arm/wrist.py:171](arm/wrist.py#L171) body_gripper |
+| GRIPPER | Clevis_R_CF3 | CF | custom: 3 mm CF plate (DXF), plain D10.15 bore | 18.1 | [arm/wrist.py:171](arm/wrist.py#L171) body_gripper |
+| GRIPPER | Roll_Housing | PRINT | custom: PETG-CF print, M3 inserts | 28.6 | [arm/wrist.py:208](arm/wrist.py#L208) body_gripper |
+| GRIPPER | Eclip_D10_wrist | CAT | ECLIP | 0.3 | [arm/wrist.py:149](arm/wrist.py#L149) body_gripper |
+| GRIPPER | Servo_Horn_25T_pitch | CAT | HORN-25T | 3.0 | [arm/wrist.py:150](arm/wrist.py#L150) body_gripper |
+| GRIPPER | BHCS_M3x5_horn (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:159](arm/wrist.py#L159) body_gripper |
+| GRIPPER | CSK_M3x6_clevis_L (x4) | CAT | CSK | 4.0 | [arm/wrist.py:175](arm/wrist.py#L175) body_gripper |
+| GRIPPER | Insert_M3_clevis_L (x8) | CAT | INSERT | 2.4 | [arm/wrist.py:179](arm/wrist.py#L179) body_gripper |
+| GRIPPER | BHCS_M3x6_clevis_R (x4) | CAT | BHCS | 4.0 | [arm/wrist.py:177](arm/wrist.py#L177) body_gripper |
+| GRIPPER | J4_Roll_Servo_STS3215 | CAT | STS3215 | 60.0 | [arm/wrist.py:211](arm/wrist.py#L211) body_gripper |
+| GRIPPER | PAN_M2x12_J (x4) | CAT | PAN-M2x12 | 1.2 | [arm/wrist.py:214](arm/wrist.py#L214) body_gripper |
+| GRIPPER | Brg_Roll_6704 | CAT | 6704ZZ | 6.0 | [arm/wrist.py:219](arm/wrist.py#L219) body_gripper |
 | HEAD | Roll_Hub | AL | custom: 6061 turned, D20 journal in 6704 | 17.3 | [arm/wrist.py:126](arm/wrist.py#L126) roll_hub_parts |
 | HEAD | Gripper_Palm | PRINT | custom: PETG-CF print (concept) | 61.6 | [arm/grippers/fourbar.py:169](arm/grippers/fourbar.py#L169) body_fb_palm |
 | HEAD | Servo_Horn_25T_roll | CAT | HORN-25T | 3.0 | [arm/wrist.py:112](arm/wrist.py#L112) roll_hub_parts |
@@ -184,30 +184,14 @@ file:line that builds it; parameters, interfaces and keep-outs are data files.  
 | HEAD | Pin_D4x30_ground_RD | CAT | PIN-D4x30 | 3.0 | [arm/grippers/fourbar.py:179](arm/grippers/fourbar.py#L179) body_fb_palm |
 | HEAD | Pin_D4x8_ground_bot_LD (x4) | CAT | PIN-D4x8 | 3.2 | [arm/grippers/fourbar.py:183](arm/grippers/fourbar.py#L183) body_fb_palm |
 | HEAD | Torsion_Spring_Open | CAT | 9271K56 | 3.5 | [arm/grippers/fourbar.py:186](arm/grippers/fourbar.py#L186) body_fb_palm |
-| JAW_L | Jaw_Block_L | PRINT | custom: PETG-CF print (concept) | 30.6 | [arm/grippers/fourbar.py:381](arm/grippers/fourbar.py#L381) body_fb_jaw |
-| JAW_L | Finger_L_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 6.9 | [arm/grippers/fourbar.py:390](arm/grippers/fourbar.py#L390) body_fb_jaw |
-| JAW_L | Pad_L | PRINT | custom: PLA/PETG print, R50 arc + 90 deg V, faces 1.6 mm under the rubber | 13.6 | [arm/grippers/fourbar.py:401](arm/grippers/fourbar.py#L401) body_fb_jaw |
-| JAW_L | Grip_Rubber_L | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA), strips on the  | 4.8 | [arm/grippers/fourbar.py:404](arm/grippers/fourbar.py#L404) body_fb_jaw |
-| JAW_L | Standoff_D6_L0 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:409](arm/grippers/fourbar.py#L409) body_fb_jaw |
-| JAW_L | Standoff_D6_L1 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:409](arm/grippers/fourbar.py#L409) body_fb_jaw |
-| JAW_L | Insert_M3_wall_L (x3) | CAT | INSERT | 0.9 | [arm/grippers/fourbar.py:392](arm/grippers/fourbar.py#L392) body_fb_jaw |
-| JAW_L | BHCS_M3x6_wall_L (x3) | CAT | BHCS | 3.0 | [arm/grippers/fourbar.py:394](arm/grippers/fourbar.py#L394) body_fb_jaw |
-| JAW_L | BHCS_M3x6_fingtopL (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:411](arm/grippers/fourbar.py#L411) body_fb_jaw |
-| JAW_L | BHCS_M3x6_fingbotL (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:412](arm/grippers/fourbar.py#L412) body_fb_jaw |
-| JAW_L | Pin_D4x14_coupler_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:416](arm/grippers/fourbar.py#L416) body_fb_jaw |
-| JAW_L | Pin_D4x14_coupler_bot_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:419](arm/grippers/fourbar.py#L419) body_fb_jaw |
-| JAW_R | Jaw_Block_R | PRINT | custom: PETG-CF print (concept) | 30.6 | [arm/grippers/fourbar.py:381](arm/grippers/fourbar.py#L381) body_fb_jaw |
-| JAW_R | Finger_R_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 6.9 | [arm/grippers/fourbar.py:390](arm/grippers/fourbar.py#L390) body_fb_jaw |
-| JAW_R | Pad_R | PRINT | custom: PLA/PETG print, R50 arc + 90 deg V, faces 1.6 mm under the rubber | 13.6 | [arm/grippers/fourbar.py:401](arm/grippers/fourbar.py#L401) body_fb_jaw |
-| JAW_R | Grip_Rubber_R | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA), strips on the  | 4.8 | [arm/grippers/fourbar.py:404](arm/grippers/fourbar.py#L404) body_fb_jaw |
-| JAW_R | Standoff_D6_R0 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:409](arm/grippers/fourbar.py#L409) body_fb_jaw |
-| JAW_R | Standoff_D6_R1 | AL | custom: 6061 D6 standoff, M3 both ends | 2.9 | [arm/grippers/fourbar.py:409](arm/grippers/fourbar.py#L409) body_fb_jaw |
-| JAW_R | Insert_M3_wall_R (x3) | CAT | INSERT | 0.9 | [arm/grippers/fourbar.py:392](arm/grippers/fourbar.py#L392) body_fb_jaw |
-| JAW_R | BHCS_M3x6_wall_R (x3) | CAT | BHCS | 3.0 | [arm/grippers/fourbar.py:394](arm/grippers/fourbar.py#L394) body_fb_jaw |
-| JAW_R | BHCS_M3x6_fingtopR (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:411](arm/grippers/fourbar.py#L411) body_fb_jaw |
-| JAW_R | BHCS_M3x6_fingbotR (x2) | CAT | BHCS | 2.0 | [arm/grippers/fourbar.py:412](arm/grippers/fourbar.py#L412) body_fb_jaw |
-| JAW_R | Pin_D4x14_coupler_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:416](arm/grippers/fourbar.py#L416) body_fb_jaw |
-| JAW_R | Pin_D4x14_coupler_bot_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:419](arm/grippers/fourbar.py#L419) body_fb_jaw |
+| JAW_L | Jaw_Block_L | PRINT | custom: PETG-CF print (concept) | 52.4 | [arm/grippers/fourbar.py:393](arm/grippers/fourbar.py#L393) body_fb_jaw |
+| JAW_L | Grip_Rubber_L | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA) on the jaw bloc | 4.8 | [arm/grippers/fourbar.py:398](arm/grippers/fourbar.py#L398) body_fb_jaw |
+| JAW_L | Pin_D4x14_coupler_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:404](arm/grippers/fourbar.py#L404) body_fb_jaw |
+| JAW_L | Pin_D4x14_coupler_bot_L (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:407](arm/grippers/fourbar.py#L407) body_fb_jaw |
+| JAW_R | Jaw_Block_R | PRINT | custom: PETG-CF print (concept) | 52.4 | [arm/grippers/fourbar.py:393](arm/grippers/fourbar.py#L393) body_fb_jaw |
+| JAW_R | Grip_Rubber_R | RUBBER | custom: 1.6 mm solid neoprene sheet (40-60A), bonded (transfer tape or CA) on the jaw bloc | 4.8 | [arm/grippers/fourbar.py:398](arm/grippers/fourbar.py#L398) body_fb_jaw |
+| JAW_R | Pin_D4x14_coupler_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:404](arm/grippers/fourbar.py#L404) body_fb_jaw |
+| JAW_R | Pin_D4x14_coupler_bot_R (x2) | CAT | PIN-D4x14 | 2.8 | [arm/grippers/fourbar.py:407](arm/grippers/fourbar.py#L407) body_fb_jaw |
 | LK_LD | Link_LD_lo_CF3 | CF | custom: 3 mm CF plate (concept) | 2.6 | [arm/grippers/fourbar.py:215](arm/grippers/fourbar.py#L215) body_fb_link |
 | LK_LD | Link_LD_hi_CF3 | CF | custom: 3 mm CF plate (concept) | 2.4 | [arm/grippers/fourbar.py:215](arm/grippers/fourbar.py#L215) body_fb_link |
 | LK_LD | Link_LD_bot_CF3 | CF | custom: 3 mm CF plate (concept) | 2.4 | [arm/grippers/fourbar.py:215](arm/grippers/fourbar.py#L215) body_fb_link |

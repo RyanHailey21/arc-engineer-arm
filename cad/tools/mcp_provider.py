@@ -286,7 +286,8 @@ def _clusters(names, world, gap=0.5):
 
 
 def assembly_check(steps_json=None, only=None, log=print):
-    """Assembly-by-disassembly over the build steps. only: part names to judge (all parts still block).
+    """Assembly-by-disassembly over the build steps. only: changed part names; every step that has one of them as a
+    new or a mounted part is judged in full (a changed part can trap its neighbours), the others are skipped.
     Returns a list of findings {step, part, blocker, mm3, how}."""
     import json
     if steps_json is None:
@@ -297,7 +298,7 @@ def assembly_check(steps_json=None, only=None, log=print):
     findings = []
     for st in data["steps"]:
         new = [n for n in st["parts"]["new"] if n in world and not n.startswith(ASSEMBLY_FLEX)]
-        if only is not None and not any(n in only for n in new):
+        if only is not None and not any(n in only for n in st["parts"]["new"] + st["parts"]["mount"]):
             continue
         built = [n for n in st["parts"]["context"] if n in world]
         mounted = [n for n in st["parts"]["mount"] if n in world]
@@ -321,7 +322,7 @@ def assembly_check(steps_json=None, only=None, log=print):
                 else:
                     why_by[n] = why
         for n in remaining:
-            if (only is not None and n not in only) or n in ASSEMBLY_KNOWN:
+            if n in ASSEMBLY_KNOWN:
                 continue
             why = why_by.get(n) or ("", "", 0.0)
             f = dict(step=st["key"], part=n, how=str(why[0]), blocker=why[1] or "", mm3=round(why[2] or 0.0, 1))

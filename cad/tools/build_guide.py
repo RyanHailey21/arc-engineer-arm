@@ -83,7 +83,7 @@ STEPS = [
          axes=[("wrist", "Wrist_Shaft_D10x70", "y", 11.0, 6.0), ("Dv2 (level member, rod 2)", "SB5x8_Dv2", "y", 6.0, 3.0)],
          view=(0.6, 1.3, 0.9)),
     dict(key="jaws", title="Jaws and grip rubber", bench=True,
-         parts=[r"^Jaw_Block", r"^Finger_", r"^Insert_M3_wall", r"^BHCS_M3x6_wall", r"^Grip_Rubber"], view=(1.0, -0.9, 1.0)),
+         parts=[r"^Jaw_Block", r"^Grip_Rubber"], view=(1.0, -0.9, 1.0)),
     dict(key="head", title="Gripper head: palm, servo, links, spring", bench=True, mount=["jaws"],
          parts=[r"^Gripper_Palm", r"^Grip_Servo", r"^PAN_M2x12_grip", r"^CSK_M3x6_grip", r"^BHCS_M3x6_grip", r"^Pin_D4x14_ground", r"^Pin_D4x30", r"^Pin_D4x8", r"^Pin_D4x17", r"^Torsion_Spring",
                 r"^Link_", r"^Sector_", r"^Washer_[LR]D$", r"^Servo_Horn_STS_disc",

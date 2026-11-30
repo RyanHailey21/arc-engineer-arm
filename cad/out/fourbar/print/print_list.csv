@@ -16,7 +16,7 @@ Forearm_R_CF3_A.stl,Forearm_R_CF3,FOREARM,PETG (or PLA); print flat,266 x 28 x 3
 Forearm_R_CF3_B.stl,Forearm_R_CF3,FOREARM,PETG (or PLA); print flat,191 x 26 x 3.0,9.1,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 176; socket wall 4.50 mm
 Spacer_B.stl,Spacer_B,FOREARM,PETG (or PLA),9 x 9 x 8.0,0.3,flat,P1S; K2 Pro; H2D,D9/D5.2 x 8 alu,
 Clevis_L_CF3.stl,Clevis_L_CF3,GRIPPER,PETG (or PLA); print flat,70 x 68 x 3.0,11.6,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), D-bore, 4x csk",
-Clevis_R_CF3.stl,Clevis_R_CF3,GRIPPER,PETG (or PLA); print flat,70 x 68 x 3.0,11.7,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), D-bore",
+Clevis_R_CF3.stl,Clevis_R_CF3,GRIPPER,PETG (or PLA); print flat,70 x 68 x 3.0,11.7,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), plain D10.15 bore",
 Roll_Housing.stl,Roll_Housing,GRIPPER,PETG (or PLA),62 x 51 x 44.0,38.1,flat,P1S; K2 Pro; H2D,"PETG-CF print, M3 inserts",Print on tray floor; locally support the 2 to 2.65 mm projecting bosses.
 Wrist_Shaft_Coupler.stl,Wrist_Shaft_Coupler,GRIPPER,PETG (or PLA),24 x 24 x 2.0,0.8,flat,P1S; K2 Pro; H2D,"6061, D6 D-bore on the shaft step, 4x M3 clearance (horn)",
 Wrist_Shaft_D10x70.stl,Wrist_Shaft_D10x70,GRIPPER,"PETG (or PLA), or cut from the D10 rod",70 x 10 x 10.0,5.2,flat,P1S; K2 Pro; H2D,"cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove",
@@ -40,10 +40,8 @@ Tower_L_CF3.stl,Tower_L_CF3,GROUND,PETG (or PLA); print flat,152 x 141 x 3.0,44.
 Tower_R_CF3.stl,Tower_R_CF3,GROUND,PETG (or PLA); print flat,152 x 126 x 3.0,41.5,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),
 Gripper_Palm.stl,Gripper_Palm,HEAD,PETG (or PLA),137 x 54 x 32.0,82.2,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),
 Roll_Hub.stl,Roll_Hub,HEAD,PETG (or PLA),36 x 36 x 16.0,6.4,flat,P1S; K2 Pro; H2D,"6061 turned, D20 journal in 6704",
-Finger_L_bot_CF3.stl,Finger_L_bot_CF3,JAW_L,PETG (or PLA); print flat,59 x 38 x 3.0,4.5,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
-Jaw_Block_L.stl,Jaw_Block_L,JAW_L,PETG (or PLA),59 x 59 x 38.0,64.9,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),"print lying on its flat outer face (the side away from the pad), no supports; ream the D4 pin bores 4.1"
-Finger_R_bot_CF3.stl,Finger_R_bot_CF3,JAW_R,PETG (or PLA); print flat,59 x 38 x 3.0,4.5,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
-Jaw_Block_R.stl,Jaw_Block_R,JAW_R,PETG (or PLA),59 x 59 x 38.0,64.9,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),"print lying on its flat outer face (the side away from the pad), no supports; ream the D4 pin bores 4.1"
+Jaw_Block_L.stl,Jaw_Block_L,JAW_L,PETG (or PLA),62 x 59 x 38.0,69.8,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),"print lying on its flat outer face (the side away from the pad), no supports; ream the upper D4 pin bores 4.1; the floor's pin bores are a press fit"
+Jaw_Block_R.stl,Jaw_Block_R,JAW_R,PETG (or PLA),62 x 59 x 38.0,69.8,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),"print lying on its flat outer face (the side away from the pad), no supports; ream the upper D4 pin bores 4.1; the floor's pin bores are a press fit"
 Level_Hub_Wrist.stl,Level_Hub_Wrist,LEVEL,PETG (or PLA),22 x 19 x 14.5,1.3,flat,P1S; K2 Pro; H2D,"6061 turned hub, hex key af19, 6700 seat",
 Washer_Dv2_head.stl,Washer_Dv2_head,LEVEL,PETG (or PLA); 0.5 mm = 3 layers at 0.16,7 x 7 x 0.5,0.0,flat,P1S; K2 Pro; H2D,"301 SS shim stock 0.5, laser cut",
 Washer_PTFE_Dv2.stl,Washer_PTFE_Dv2,LEVEL,PETG (or PLA),9 x 9 x 1.0,0.0,flat,P1S; K2 Pro; H2D,"PTFE sheet 1.0, laser cut",

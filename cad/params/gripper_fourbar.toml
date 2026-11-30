@@ -21,14 +21,12 @@ ZG = [27.0, 33.0]     # palm ground-pivot layer z (between the link layers)
 ZSEC = [37.0, 42.0]   # sector gear layer z (above the upper links, clear of the roll housing)
 ZPAD = [-26.0, 20.0]  # pad z (printed pad + rubber)
 ZFT = [20.0, 23.0]    # top finger (printed jaw block) z
-ZFB = [-29.0, -26.0]  # bottom CF finger z (>= -29: 3.5 mm over the pole base plate at the donut pick)
+ZFB = [-29.0, -26.0]  # bottom finger z, the jaw block's floor (>= -29: 3.5 mm over the pole base plate at the donut pick)
 # C-frame jaw (2026-11-18): a printed rear wall, integral with the jaw block, fills the finger outline behind the pad
 # from the top finger down to the bottom finger, so the pad is held at top AND bottom. Without it the three D6 posts
 # cantilever from the 3 mm printed top finger: the stall grip low on the pad moved the pad bottom 1.35 mm vs its top
 # (tilt 1.7 deg) and overstressed the top finger (SF 0.53), fea/run_fea_jaw.py.
 WALL_GAP = 1.0        # radial gap from the pad's back arc (R PAD_R + 16) to the wall
-WALL_INSERTS = [[-14.0, 25.0], [2.0, 25.0], [10.0, 23.0]]   # M3 heat-set inserts in the wall base (x from the TCP, y
-                      # from the pad face): the bottom finger screws to the wall (the third replaces the old rear post)
 # Bottom link layer (2026-11-18): each drive and idler link gets a third CF plate low down, so the linkage holds the
 # jaw at the bottom as well as the top and a grip load low on the pad is not carried as a bending moment up the jaw.
 # Below the pad there is no room (pole base plate 3.5 mm under the bottom finger), so the bottom links run in the

@@ -276,7 +276,7 @@ def _pad_zone(o, z0, z1, gap):
 def body_fb_jaw(s):
     """Jaw (left built, mirrored for s=-1) at the pipe grip: printed jaw block (coupler-pin layer between the
     link layers, riser beyond the link ends, top finger, and the grip faces: R50 arc + 90 deg V, RUBBER_T under the
-    bonded rubber), CF bottom finger on five inserts, two coupler pins."""
+    bonded rubber, and the bottom finger under the bottom-link slot), two coupler pins."""
     XT = K["GRIP"]
     o = O_REF
     nm = "L" if s > 0 else "R"
@@ -287,8 +287,6 @@ def body_fb_jaw(s):
     top_y = ci[1] + r_ear                         # the outline's outer edge runs straight into the ears' tangent
     k = (top_y - (o + 16)) / 14.0
     poly = [(XT - 26, o - 8), (XT + 26, o - 8), (XT + 26, o + 16), (XT + 26 - 18 * k, top_y), (XT - 26, top_y)]
-    pad_holes = [(XT - 12.0, o + 9.0), (XT + 12.0, o + 9.0)]   # where the pad's standoffs were: now two more inserts
-    ins = [(XT + dx, o + dy) for dx, dy in FB["WALL_INSERTS"]]
 
     def outline(z0, z1, block=False):
         """The jaw's one plan outline, shared by the printed block and the CF bottom finger: the finger plate,
@@ -384,23 +382,17 @@ def body_fb_jaw(s):
     # link layer, and above the lug plate it keeps the fill clear of the pin bore
     fill = fill.cut(zc(cd[0], cd[1], -100, 100, r_ear + FB["WALL_GAP"]))
     blk = blk.fuse(fill)
-    for (x, y) in ins + pad_holes:
-        blk = blk.cut(zc(x, y, zb0 - 1, zb0 + 4.0, 2.0))                                  # heat-set insert bores
-    blk = blk.removeSplitter()
-    out.append(Part_("Jaw_Block_" + nm, blk, blk, "PRINT", "custom: PETG-CF print (concept)", "pla",
-                     "print lying on its flat outer face (the side away from the pad), no supports; ream the D4 pin bores 4.1"))
-    # CF bottom finger: the same outline, so the plate and the block above it line up edge for edge; the lower
-    # coupler pins press in here (double shear with the block above the bottom link)
-    fb = outline(*FB["ZFB"])
+    # The bottom finger is part of the block (2026-11-29): the old CF plate, its five inserts and five screws are gone.
+    # Same outline and z (ZFB) as the plate was, under the bottom-link slot, which stays open sideways: the bottom
+    # link slides into the slot, then the lower coupler pin presses up through this floor (nominal bore, press fit)
+    # into the link and the lug plate above (double shear as before).
+    floor = outline(FB["ZFB"][0], FB["ZFB"][1], block=True)
     for p in (cd, ci):
-        fb = fb.cut(zc(p[0], p[1], FB["ZFB"][0] - 1, FB["ZFB"][1] + 1, FB["PIN_R"]))      # press fit (nominal bore)
-    for (x, y) in ins + pad_holes:
-        fb = fb.cut(zc(x, y, FB["ZFB"][0] - 1, FB["ZFB"][1] + 1, 1.65))
-    out.append(Part_("Finger_%s_bot_CF3" % nm, fb, fb, "CF", "custom: 3 mm CF plate (concept)", "cf"))
-    for i, (x, y) in enumerate(ins + pad_holes):    # the bottom CF finger: five M3 screws into the block's inserts
-        out.append(P("Insert_M3_wall_%s%d" % (nm, i), to_z((ring(0, 0, 0, 4, 2.0, 1.25),) * 2, x, y, FB["ZFB"][1]),
-                     "CAT", "INSERT", "brass"))
-        out.append(P("BHCS_M3x6_wall_%s%d" % (nm, i), to_z(H.screw("BHCS", 3, 6, 0, 1), x, y, FB["ZFB"][0]), "CAT", "BHCS", "steel"))
+        floor = floor.cut(zc(p[0], p[1], FB["ZFB"][0] - 1, FB["ZFB"][1] + 1, FB["PIN_R"]))
+    blk = blk.fuse(floor).removeSplitter()
+    out.append(Part_("Jaw_Block_" + nm, blk, blk, "PRINT", "custom: PETG-CF print (concept)", "pla",
+                     "print lying on its flat outer face (the side away from the pad), no supports; ream the upper D4 pin "
+                     "bores 4.1; the floor's pin bores are a press fit"))
     # rubber sheet bonded on the block's grip faces (arc and both V flanks): its face is the grip surface PAD_R / NOTCH
     skin = _pad_shape(o, *FB["ZPAD"]).cut(_pad_shape(o, FB["ZPAD"][0] - 1, FB["ZPAD"][1] + 1, t=RUBBER_T))
     out.append(Part_("Grip_Rubber_%s" % nm, skin, skin, "RUBBER",
