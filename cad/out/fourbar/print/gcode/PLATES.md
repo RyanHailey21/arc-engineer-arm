@@ -29,15 +29,22 @@ Each plate's `*_preview/` folder holds the slicer's first-layer, top and isometr
 | `plate13a_palm_housing_hubs_K1SE_PLA.gcode` | `Gripper_Palm`, `Roll_Housing`, `Link_LD_lo_CF3`, `Level_Hub_Elbow/Wrist`, `Spacer_6804` x2 (7; reprints after the 11-28 servo-fit change) | - | 4h 11m | 111 g | **Printed** on `k1se-home` 11-29 except `Roll_Housing`, which stopped partway up: the filament had come out of the extruder's grip (feed loss, not the slice) |
 | `plate13b_jaws_output_hubs_K1SE_PLA.gcode` | `Jaw_Block_L/R`, `J1_Output_Hub`, `J2_Output_Hub_Journal` (4) | - | 3h 36m | 77 g | **Printing** on `k1se-home` 11-29 |
 | `plate13c_roll_housing_K2_PETG.gcode` | `Roll_Housing` (6805 seat) | - | 1h 56m | 38 g | **Printing** on `k2-home` 11-29, **superseded** by plate 15 (the K1 SE PLA version was not used). K2 slices override `retraction_distances_when_cut` to 18 (OrcaSlicer/OrcaSlicer#17996) |
-| `plate15_roll6704_hub_housing_K1SE_PLA.gcode` / `_K2_PETG.gcode` | `Roll_Housing` (D27 seat + 3 mm rear lip), `Roll_Hub` (D20 journal, flange down) (2): J4 roll support moved to a 6704ZZ 20x27x4 (J1/J2 keep the 6804s) | 310 / 62.0 mm | 1h 41m (K1 SE) / 2h 07m (K2) | 44 / 45 g | Sliced 11-29: tree(auto) supports, 5 mm brim, 3 walls, 25% gyroid |
+| `plate15_roll6704_hub_housing_K1SE_PLA.gcode` / `_K2_PETG.gcode` | `Roll_Housing` (D27 seat + 3 mm rear lip), `Roll_Hub` (D20 journal, flange down) (2): J4 roll support moved to a 6704ZZ 20x27x4 (J1/J2 keep the 6804s) | 310 / 62.0 mm | 1h 41m (K1 SE) / 2h 07m (K2) | 44 / 45 g | Never printed at home; printing at ERB 335 on `steve` as `plate18_roll6704_S1Pro_PLA.gcode` |
+| `plate15_forearmL_A_brim_S1Pro_PLA.gcode` | `Forearm_L_CF3_A` (diagonal, 5 mm brim; tight Ender interference reprint) | 15 / 3.0 mm | 1h 43m | 18.4 g | **Printed** on `steve` 11-28 (`M420 S1 Z10`, 0.24 mm L1, 65 C L1 bed) |
+| `plate16_forearmR_A_brim_S1Pro_PLA.gcode` | `Forearm_R_CF3_A` (diagonal, 5 mm brim; tight Ender interference reprint) | 15 / 3.0 mm | 1h 43m | 18.4 g | **Printed** on `saed` 11-28 |
+| `plate17_forearmLR_B_brim_S1Pro_PLA.gcode` | `Forearm_L_CF3_B`, `Forearm_R_CF3_B` (2, flat, 5 mm brim; tight Ender interference reprint) | 15 / 3.0 mm | 2h 20m | 22.1 g | **Printed** on `kate` 11-28 |
+| `plate18_roll6704_S1Pro_PLA.gcode` | `Roll_Housing` (6704ZZ, tray floor down), `Roll_Hub` (D20 journal, flange down) (2) | 310 / 62.0 mm | 5h 46m | 46.3 g | **Printing** on `steve` 11-29 (tree(auto) supports, 5 mm brim, `M420 S1 Z10`) |
+| `plate19_jawL_fingerL_S1Pro_PLA.gcode` | `Jaw_Block_L` (integrated grip faces, `d1389da`, outer face down), `Finger_L_bot_CF3` (2) | 189 / 38.0 mm | 5h 09m | 42.0 g | **Printing** on `saed` 11-29 (no supports, 5 mm brim, `M420 S1 Z10`) |
+| `plate20_jawR_fingerR_S1Pro_PLA.gcode` | `Jaw_Block_R` (integrated grip faces, `d1389da`, outer face down), `Finger_R_bot_CF3` (2) | 189 / 38.0 mm | 5h 10m | 42.1 g | **Printing** on `kate` 11-29 (no supports, 5 mm brim, `M420 S1 Z10`) |
 
-## Bambu Lab Plates (2026-11-26 to 2026-11-28, PLA 220 C / 45-65 C PEI/CryoGrip, 3 walls, 25% gyroid)
+## Bambu Lab Plates (2026-11-26 to 2026-11-29, PLA 220 C / 45-65 C PEI/CryoGrip, 3 walls, 25% gyroid)
 - **Printed on `p1s-2` (11-26):** `Roll_Housing`, `Wrist_Servo_Cradle`, `J2_Output_Hub_Journal`, `Elbow_Shaft_D10x101`, `Wrist_Shaft_D10x70`, `FA_Standoff_D8_0/1`, `UA_Standoff_D8_0/1` (9 parts, tree auto supports, 3h 55m, 112.7 g)
 - **Printed on `a1` (11-27):** `a1_plate7_drive_frame_R_spacers_PLA.gcode.3mf` (`Drive_Frame_R` reworked + `Spacer_DF_L0-2` + `Spacer_DF_R0-2`, tree(auto) supports, 3h 03m, 79.7 g)
 - **Printed on `p1s-2` (11-27):** `p1s_plateD_base_plate_PLA.gcode.3mf` (`Base_Plate_AL5`, 1h 58m, 64.4 g)
-- **Printing on `a1` (11-28):** `a1_plate8_drive_frame_L_PLA.gcode.3mf` (`Drive_Frame_L` reworked reprint with full tree(auto) supports replacing unsupported plate 8 frame, 2h 49m, 74.5 g)
-- **Printing on `p1s-2` (11-28):** `p1s2_plateC1_gripper_palm_PLA.gcode.3mf` (`Gripper_Palm` solo, 5 mm brim, full tree(auto) supports, 2h 27m, 69.0 g)
-- **Printing on `p1s-1` (11-28):** `p1s1_plateC2_jaws_v2_cryo_PLA.gcode.3mf` (`Jaw_Block_L`, `Jaw_Block_R` v4 commit `2f80c87`, outer face down, zero supports, 5 mm brim, 45 C CryoGrip bed, 2h 00m, 52.3 g; ream D4 pin bores 4.1 after printing)
+- **Printed on `a1` (11-28):** `a1_plate8_drive_frame_L_PLA.gcode.3mf` (`Drive_Frame_L` reworked reprint with full tree(auto) supports replacing unsupported plate 8 frame, 2h 49m, 74.5 g)
+- **Printed on `p1s-2` (11-28):** `p1s2_plateC1_gripper_palm_PLA.gcode.3mf` (`Gripper_Palm` solo; superseded by `plate13a` on `k1se-home`)
+- **Printed on `p1s-1` (11-28):** `p1s1_plateC2_jaws_v2_cryo_PLA.gcode.3mf` (`Jaw_Block_L/R` v4; superseded by integrated-grip `d1389da` on `saed`/`kate`)
+- **Printing / queued on `a1` (11-29):** `a1_plate9_all4_matched_PLA.gcode.3mf` (`Drive_Gear_m2_54T_J1`, `Drive_Gear_m2_54T_J2`, `J1_Output_Hub`, `J2_Output_Hub_Journal` matched 22.5/22.7 AF set, compact center diamond, no brim on gears, full tree(auto) supports on hubs, 4h 49m, 104.0 g)
 - **Superseded:** `p1s_plateC_gripper_rigid_PLA.gcode.3mf` failed on `p1s-1` 11-27 (wood PLA) and was split across `p1s-2` (C1), `p1s-1` (C2 v2), `steve` (plate 13), and `saed` (plate 14).
 
 ## Remaining Un-Sliced Parts
