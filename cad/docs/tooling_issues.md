@@ -12,7 +12,7 @@ against its `tool_use` (142 errors in 19,040 lines up to 2026-11-17 04:30Z).
 | TI-003 | 2026-11-16 | `print()` crashes on cp1252 console (UnicodeEncodeError) | fixed 2026-11-21: `PYTHONUTF8=1` in `.claude/settings.json` `env` |
 | TI-004 | 2026-11-16 | Auto-mode classifier can't review commands that start with `cd`; `sleep N; cat` blocked | fixed 2026-11-21: CLAUDE.md line |
 | TI-005 | 2026-11-16 | Quick tier misses hole-wall and thread-engagement defects (found only in the full run) | fixed 2026-11-21: quick_check `holes/eng` step on the changed parts + test |
-| TI-006 | 2026-11-16 | Status tools (`get_rpc_status`, `get_async_status`) hang when FreeCAD is stuck | open: plan |
+| TI-006 | 2026-11-16 | Status tools (`get_rpc_status`, `get_async_status`) hang when FreeCAD is stuck | fixed 2026-12-04: catalog PR #2 merged (servers/freecad 07f12a8), 5 s bound, "unresponsive" reply; machines pick it up at the next 03:00 update |
 | TI-007 | 2026-11-16 | Eval case YAML frontmatter colon bug | open: needs a check in the plugin |
 | TI-008 | 2026-11-16 | `claude` CLI too old for `plugin eval` | fixed (2.1.326) |
 | TI-009 | 2026-11-16 | Fingerprint misses a hole moved inside a generic-Shape part (bbox-centre "com") | fixed; baselines re-recorded |
@@ -58,6 +58,7 @@ against its `tool_use` (142 errors in 19,040 lines up to 2026-11-17 04:30Z).
 | TI-049 | 2026-11-29 | `tools/grip_hold.py` (the grip margins the paper's clamp table reads) was the only check in `cad/tools/` with no test at all: nothing proved an overload, an over-wound spring or a weak servo turns it to FAIL, or that its WARN band (rated SF between 1 and 1.5) is reachable | fixed 2026-11-29: status logic moved from `main()` into `grip_hold.evaluate(G, mu)` and `spring_wind()` (report and JSON byte-identical, WARN as before); `cad/tests/test_grip_hold_defects.py` (plain Python, 0.3 s) injects 8 defects in memory, checks SF scales 1/load and falls with MU; watched it FAIL with each of 5 weakenings (spring check off, WARN band removed, SF_RATED 1.0, spring not netted out of the clamp, stall margin off) |
 | TI-050 | 2026-12-04 | The daily upkeep stopped at step 0 on 11-30, 12-01, 12-02, 12-03 and 12-04 (about a minute each, nothing done): the blocked 11-29 run's worktree was still there, and the skill said to stop on any leftover. A leftover would have stayed, since every run would also have been blocked by TI-048 on main. The MCP maintenance task meanwhile opened 12 PRs that nobody reviewed | fixed 2026-12-04: the 11-29 branch cherry-picked onto main (668cc86) and removed; repo-upkeep picks up an earlier run's commits instead of stopping, and only overlaps main does not already have block it (9d90250). The maintenance task merges its own PRs after local gates (user: no human reviewer); scheduled prompts forbid questions (2eb8458) |
 | TI-051 | 2026-12-04 | Nothing stopped a part being printed from a design that had not passed the full checks: the gear/journal, wrist shaft and coupler-pin problems were found at the bench (2026-11-29), and the TI-048 overlaps sat on main for 5 days with STLs on GitHub. Fits (bearing seats, pin bores, the gear hex) were first tried on full parts | fixed 2026-12-04: `cad/tools/print_gate.py` (quick, interference_full, assembly_full, export_print all PASS/WARN and FRESH); `export_print.py` refuses arm STLs on a FAIL and writes `print/GATE.md`; PreToolUse hook `hooks/print_gate_hook.py` blocks the slicer MCP; `mcp_provider.py` records assembly_full. `cad/tools/fit_coupons.py` + `export_print.py --coupons`: every fit of a printed part found in the assembled model (coaxial cylinders, facing flats) cut from the real part, deduplicated (64 coupons); exempt from the gate. `cad/tests/test_print_gate.py` |
+| TI-052 | 2026-12-04 | The MCP maintenance task (now told to merge its own PRs after rebasing them) has `git push --force-with-lease` of a rebased PR branch refused by the permission classifier. Today's 5 merges went ahead because each squash produced the tested tree (checked by diff), but a PR whose squash would differ from the tested rebase can't be merged. Also open, both into catalog `main` (mcp-manager and workflow code), outside the task's merge scope: #1 (propose_upstream lock conflicts) and #5 (adopt an unmanaged add-on) | open: needs the user (allow `git push --force-with-lease origin HEAD:agent/*` for the task, or keep squash-only; review #1/#5) |
 
 ---
 
@@ -177,7 +178,7 @@ the first blind tapped hole pushed 1 mm past its thread both FAIL on both varian
 edit. The plan's < 40 s total is not
 reachable here: the model build alone is about 31 s and the whole quick check about 72 s on this machine.
 
-## TI-006: status tools hang when FreeCAD is stuck  (open: plan)
+## TI-006: status tools hang when FreeCAD is stuck  (fixed 2026-12-04, catalog PR #2)
 
 **What happened.** `get_rpc_status` and `get_async_status` timed out or reported "Server freecad unavailable"
 at L11614–L11940 and L15241–L15268. Those are the tools meant to diagnose a stuck GUI.
