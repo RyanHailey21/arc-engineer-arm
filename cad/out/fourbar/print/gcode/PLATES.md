@@ -54,8 +54,8 @@ Each plate's `*_preview/` folder holds the slicer's first-layer, top and isometr
 
 | G-code | Parts | Time | Filament | Status |
 |---|---|---|---|---|
-| `plate20_housing_cradle_coupons_K2_PETG.gcode` | `Roll_Housing` on its rear face (y +90°: D27 seat axis vertical, the bearing bore prints round), `Wrist_Servo_Cradle` pillars up (x +90°), and its coupons flat: D27 (6704) seat, clevis insert, cradle insert (0.20 Standard K2) | 3h 17m | 77.8 g | Uploaded to `k2-home` |
-| `plate21_shaft_coupler_sleeve_coupons_K1SE_PLA.gcode` | `Wrist_Shaft_D10x71` upright, D10 end down (no supports); `Wrist_Shaft_Coupler` and `Sleeve_E_outer` flat; coupons: shaft D10 on the 6700, D6 in the coupler, D10 in Clevis_L, coupler D6 bore (0.16 Optimal K1 SE) | 57m | 6.8 g | Uploaded to `k1se-home` |
+| `plate20_housing_cradle_coupons_K2_PETG.gcode` | `Roll_Housing` on its rear face (y +90°: D27 seat axis vertical, the bearing bore prints round), `Wrist_Servo_Cradle` pillars up (x +90°), and its coupons flat: D27 (6704) seat, clevis insert, cradle insert (0.20 Standard K2) | 3h 17m | 77.8 g | **Printing** on `k2-home` 12-04 (started 12:2x) |
+| `plate21_shaft_coupler_sleeve_coupons_K1SE_PLA.gcode` | `Wrist_Shaft_D10x71` upright, D10 end down (no supports); `Wrist_Shaft_Coupler` and `Sleeve_E_outer` flat; coupons: shaft D10 on the 6700, D6 in the coupler, D10 in Clevis_L, coupler D6 bore (0.16 Optimal K1 SE) | 57m | 6.8 g | **Printing** on `k1se-home` 12-04 |
 
 Orientation rule: bearing seats and shafts print with their axis vertical, and round parts never stand on their rim. A first slice stood the housing in its body frame (D27 axis horizontal) and stood its coupons on their rims to match; that was wrong and was replaced before printing. The housing's clevis insert holes now run horizontal, so their coupon (flat) only checks the nominal bore.
 
