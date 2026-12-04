@@ -5,9 +5,15 @@ SERVO_ANG = 150.0   # J3 pitch servo body angle on the level member (deg)
 HX = 35.0           # head (palm + jaws) offset forward of the old palm datum, to make room for the roll stage
 ROLL_Z = -5.0       # roll axis height (15 above the TCP, so the roll stage stays above the finger plane)
 ROLL_XS = 47.0      # J4 roll servo spline face (x)
+J3_HORN_FACE = -44.0   # J3 horn disc face = the coupler's outboard face (y). -43 until 2026-12-04: the wrist level
+                       # hub's bearing moved to -40 (2026-11-28) and hit the coupler's M3 heads; 1 mm out, they
+                       # clear it by 0.35 again (a counterbore would have left 0.8 mm round the D6 bore)
 
 [roll_tray]
 boss_flat = 2.55    # mm from upper screw axis toward connector, retaining 1.35 mm round the clearance bore
+forearm_notch_gap = 0.5  # the tray's back wall is cut through, above the floor, in the forearm plates' layers (each side of
+                         # the 3 mm plate + this): the plates hit it at STOW (lobe) and at PIPE_CHUTE (their sides) (2026-12-04)
+
 
 [roll_bearing]      # J4 roll support: 6704ZZ 20x27x4 thin section (what the prototype has; J1/J2 keep the 6804s), pressed into the housing from the front onto a rear lip
 d = 20.0

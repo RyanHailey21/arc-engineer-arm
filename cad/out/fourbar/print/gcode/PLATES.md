@@ -47,5 +47,9 @@ Each plate's `*_preview/` folder holds the slicer's first-layer, top and isometr
 - **Printing / queued on `a1` (11-29):** `a1_plate9_all4_matched_PLA.gcode.3mf` (`Drive_Gear_m2_54T_J1`, `Drive_Gear_m2_54T_J2`, `J1_Output_Hub`, `J2_Output_Hub_Journal` matched 22.5/22.7 AF set, compact center diamond, no brim on gears, full tree(auto) supports on hubs, 4h 49m, 104.0 g)
 - **Superseded:** `p1s_plateC_gripper_rigid_PLA.gcode.3mf` failed on `p1s-1` 11-27 (wood PLA) and was split across `p1s-2` (C1), `p1s-1` (C2 v2), `steve` (plate 13), and `saed` (plate 14).
 
+## 2026-12-04: overlap fixes (reprint) and fit coupons
+- **Reprint (the full interference check found them clashing):** `Roll_Housing` (back wall cut through in the forearm plates' layers), `Wrist_Servo_Cradle` (J3 servo 1 mm outboard: pillars 1 mm longer), `Wrist_Shaft_Coupler` (1 mm outboard), `Wrist_Shaft_D10x71` (was D10x70: D10 now under the wrist hub bearing's whole race), `Sleeve_E_outer` (4 mm, was 5).
+- **Print first:** the fit coupons in `../coupons/` (`coupons.csv` says what each one tests). They are exempt from the print gate; the arm STLs are written only when `../GATE.md` says PASS.
+
 ## Remaining Un-Sliced Parts
 None: every STL is on a plate. `Forearm_R_CF3_A`, `Pad_L/R` and the 9 small parts printed on plate 12 (`k1se-home`); two small round parts separated slightly and need a quick reprint. Bond 1.6 mm (1/16 in) solid neoprene (3M 300LSE transfer tape or CA) on each pad's R50 arc and both V flanks after printing (`Grip_Rubber_L/R` in the BOM).

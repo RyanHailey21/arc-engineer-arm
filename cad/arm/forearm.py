@@ -112,8 +112,9 @@ def body_rocker():
     out = [Part_("Level_Rocker_CF3", pl, pl, "CF", "custom: 3 mm CF plate (DXF), hex af19", "cf")]
     out += level_hub("Level_Hub_Elbow")
     out += v2_pin("Ev2", *v2)
-    out.append(P("Sleeve_E_outer", (ring(0, 0, -44.0, -39.0, 6.5, 5.05),) * 2,
-                 "AL", "custom: D13/D10 sleeve", "alu"))
+    # ends on the hub bearing's outboard face (-40 since the 2026-11-28 seat move; it overlapped the bearing 1 mm)
+    out.append(P("Sleeve_E_outer", (ring(0, 0, -44.0, -40.0, 6.5, 5.05),) * 2,
+                 "AL", "custom: D13/D10 x 4 sleeve", "alu"))
     out.append(P("Washer_PTFE_E", (ring(0, 0, -25.5, -19.5, 6.5, 5.05),) * 2, "PTFE", "custom: PTFE rod D13, turned thrust sleeve", "pad"))
     out.append(P("Shim_Ev1", at((ring(0, 0, -39.5, -39.0, 4.0, 2.55),) * 2, *v1), "SHIM", "custom: 301 SS shim stock 0.5, laser cut", "steel"))
     # stock 5 mm shoulder (SHLD050-005): step ends 0.5 mm inside the rocker's D5.1 hole, nyloc clamps the stack

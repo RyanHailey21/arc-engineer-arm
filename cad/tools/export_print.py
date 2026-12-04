@@ -3,7 +3,13 @@
 Fully printed fit-and-motion prototype of the ACTIVE variant: one STL per custom part, written under
 cad/out/<variant>/print/ (the released package and the model are untouched; geometry is the model's, unchanged).
 
-    python -I cad/tools/run.py cad/tools/export_print.py
+    python -I cad/tools/run.py cad/tools/export_print.py              the arm (refused unless the print gate passes)
+    python -I cad/tools/run.py cad/tools/export_print.py --coupons    fit coupons and test pieces only (any time)
+
+Print gate (cad/tools/print_gate.py): arm STLs are written only when the quick check, the full interference check and
+the whole-build assembly check are PASS/WARN on the current design inputs; print/GATE.md records what they passed on.
+Fit coupons (cad/tools/fit_coupons.py, print/coupons/): every fit of a printed part, cut from the real part, to print
+and try first.
 
 Every custom part (CF plates, aluminium, steel shafts, shims, PTFE washers and the printed parts) is printed at its
 modelled size. Purchased parts (servos, bearings, fasteners, pins, inserts, collars, e-clips, the spring) are bought.
@@ -17,6 +23,8 @@ where the model has them, so nothing new can collide.
 cad/out/<variant>/print/
   stl/<part>.stl, stl/<part>_A.stl + _B.stl   body frame, mm
   print_list.csv                              file, part, material, size, the beds it fits (flat or diagonal)
+  GATE.md                                     the print gate's checks and inputs hash for these STLs
+  coupons/Coupon_<part>_<fit>_<mate>.stl, coupons/coupons.csv, test pieces
 """
 import csv
 import math
@@ -25,6 +33,7 @@ import sys
 
 CAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if "__file__" in globals() else r"C:\Users\ryanh\light_weight_arm\cad"
 sys.path.insert(0, CAD)
+sys.path.insert(0, os.path.join(CAD, "tools"))
 import FreeCAD as App   # noqa: E402
 import Part             # noqa: E402
 import MeshPart         # noqa: E402
@@ -40,7 +49,6 @@ FONT = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "arial.ttf"
 DOVETAIL_CLEARS = (0.10, 0.15, 0.20, 0.25)
 FIT_SMALL = (("MR105", 10.0), ("6700", 15.0), ("6701", 18.0), ("pin", 4.0), ("", 4.1), ("", 4.2), ("", 4.3),
              ("insert", 4.0), ("M3", 3.3), ("SB5", 5.0), ("D10", 10.0), ("", 10.2))
-FIT_LARGE = (("6804", 32.0), ("6805", 37.0))
 STL = "%s.stl"                                              # file name per part (and _A / _B halves)
 # dovetail sizes (mm), largest first; glued, clearance per side. Each split takes the largest that fits with WALL.
 TAILS = (dict(length=8.0, neck=8.0, head=12.0), dict(length=7.0, neck=5.0, head=8.0),
@@ -238,8 +246,7 @@ def test_pieces(sd):
                            "glue, then set CLEAR in export_print.py" % ", ".join("%g" % c for c in DOVETAIL_CLEARS)),
                           ("Test_Fit_Small", fit_test(FIT_SMALL, 4.0),
                            "bores at modelled size (bearing seats, pin 4.0 with +0.1..+0.3 steps, insert, M3 clearance, "
-                           "shoulder screw, D10 with a +0.2 step): note how much each needs drilling or reaming"),
-                          ("Test_Fit_Large", fit_test(FIT_LARGE, 7.0), "6804 and 6805 bearing seats at modelled size")):
+                           "shoulder screw, D10 with a +0.2 step): note how much each needs drilling or reaming")):
         fn = STL % name
         MeshPart.meshFromShape(Shape=s, LinearDeflection=0.02, AngularDeflection=0.2).write(os.path.join(sd, fn))
         d = dims_of(s)
@@ -248,15 +255,68 @@ def test_pieces(sd):
     return rows
 
 
+def coupon_parts(bodies):
+    """{name: (kind, src, world vis, body placement, body vis)} at STOW, for fit_coupons."""
+    q, jaw = M.pose_q("STOW")
+    plc = M.placements(*q, jaw=jaw)
+    parts = {}
+    for bn, ps in bodies.items():
+        for p in ps:
+            s = p.vis if (p.vis is not None and not p.vis.isNull()) else p.chk
+            if s is None or s.isNull():
+                continue
+            w = s.copy()
+            w.Placement = plc[bn].multiply(w.Placement)
+            parts[p.name] = (p.kind, p.src, w, plc[bn], s)
+    return parts
+
+
+def write_coupons(out, bodies):
+    """Fit coupons and test pieces into print/coupons/ (no gate: they test fits, not the build)."""
+    import fit_coupons as FC
+    cd = os.path.join(out, "coupons")
+    os.makedirs(cd, exist_ok=True)
+    for f in os.listdir(cd):
+        if f.endswith(".stl"):
+            os.remove(os.path.join(cd, f))
+    rows = test_pieces(cd)
+    for stem, part, mate, shape, what in FC.coupons(coupon_parts(bodies)):
+        fn = stem + ".stl"
+        MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.02, AngularDeflection=0.2).write(os.path.join(cd, fn))
+        d = dims_of(shape)
+        rows.append([fn, part, "COUPON", "the filament you will print the arm in", "%.0f x %.0f x %.1f" % tuple(d),
+                     round(shape.Volume / 1000.0, 1), fit(d, TARGET), "", "coupon of %s, in its frame: print it the way "
+                     "the part prints" % part, what])
+    with open(os.path.join(cd, "coupons.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["file", "part", "body", "print in", "size_mm", "volume_cm3", TARGET[0], "also fits",
+                    "production part", "note"])
+        w.writerows(rows)
+    n = sum(1 for r in rows if r[2] == "COUPON")
+    params.record("coupons", "PASS", [os.path.join(cd, "coupons.csv")], "%d fit coupons, %d test pieces" % (n, len(rows) - n))
+    print("COUPONS %s: %d fit coupons + %d test pieces -> %s" % (M.VARIANT, n, len(rows) - n, cd))
+    return rows
+
+
 def main():
     out = params.out_dir("print")
+    bodies = M.build_bodies()
+    if "--coupons" in sys.argv:
+        write_coupons(out, bodies)
+        return 0
+    import print_gate
+    ok, text = print_gate.report({k: v for k, v in print_gate.REQUIRED.items() if k != "export_print"})
+    print(text)
+    if not ok:
+        print("PRINT refused: the arm STLs are not rewritten until the gate passes (coupons: --coupons)")
+        return 1
     sd = os.path.join(out, "stl")
     os.makedirs(sd, exist_ok=True)
     for f in os.listdir(sd):
         if f.endswith(".stl"):
             os.remove(os.path.join(sd, f))
     rows, unfit, cuts, walls = [], [], [], []
-    for bn, parts in M.build_bodies().items():
+    for bn, parts in bodies.items():
         for p in parts:
             if p.kind in ("CAT", "RUBBER"):      # bought / cut from sheet, not printed
                 continue
@@ -290,7 +350,7 @@ def main():
                 rows.append([fn, p.name, bn, MATERIAL.get(p.kind, p.kind), "%.0f x %.0f x %.1f" % tuple(d),
                              round(s.Volume / 1000.0, 1), on, "; ".join(others), p.src.replace("custom: ", ""), note])
     rows.sort(key=lambda r: (r[2], r[0]))
-    rows = test_pieces(sd) + rows
+    write_coupons(out, bodies)
     with open(os.path.join(out, "print_list.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["file", "part", "body", "print in", "size_mm", "volume_cm3", TARGET[0], "also fits",
@@ -301,6 +361,10 @@ def main():
         len(rows), len({r[1] for r in rows}), TARGET[0], ", ".join(cuts) or "none", min(walls or [0]),
         sum(r[5] for r in rows), ", ".join(unfit) or "none")
     params.record("export_print", st, [os.path.join(out, "print_list.csv")], note)
+    with open(os.path.join(out, "GATE.md"), "w", encoding="utf-8") as f:
+        f.write("# Print gate for these STLs\n\nWritten by cad/tools/export_print.py; slice and print the arm STLs in "
+                "stl/ only when this says PASS and the inputs hash matches `python -I cad/tools/print_gate.py`. Fit "
+                "coupons (coupons/) can be printed any time.\n\n```\n%s\nexport_print       %s\n```\n" % (text, st))
     print("PRINT %s: %s %s -> %s" % (M.VARIANT, st, note, out))
     return 1 if unfit else 0
 

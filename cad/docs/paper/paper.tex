@@ -251,9 +251,14 @@ and \ProtoHalves{} are printed in two halves and glued. The neoprene grip faces 
 
 \subsection{Prepare the parts}
 \begin{enumerate}\itemsep0pt
-  \item \textbf{Fits.} Use what the printed \texttt{Test\_Fit\_Small} and \texttt{Test\_Fit\_Large} pieces showed. Drill or
-  ream each D4 pin bore to the size that held a pin. The pins press into one part and run freely in the other, as the
-  catalogue notes for each pin say.
+  \item \textbf{Fits, before the parts.} Print the fit coupons in \texttt{print/coupons/} first (see
+  \texttt{coupons.csv}). Each one is a small piece of a real part around one fit: a bearing seat, a pin or shaft bore,
+  an insert hole, or the gear's hex. Print each the way its part prints, then try it on the bearing, pin or shaft it
+  carries, or on its partner coupon. Adjust the slicer, or plan the drilling and reaming, before you print the full
+  part. \texttt{Test\_Fit\_Small} gives the oversize steps for the pin, insert and screw holes. Drill or ream each D4
+  pin bore to the size that held a pin. The pins press into one part and run freely in the other, as the catalogue
+  notes for each pin say. The arm's STLs are written only after the whole build has passed the assembly and
+  interference checks; \texttt{print/GATE.md} shows which run they come from.
   \item \textbf{Glue the halves.} Dry-fit each dovetail pair (upper arms, forearms, rods). Glue it flat on glass with CA
   or epoxy, and check the end holes against the mating plate before the glue sets.
   \item \textbf{Inserts.} Set every M3 heat-set insert square and flush before assembly: the roll housing, the jaw blocks

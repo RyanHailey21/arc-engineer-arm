@@ -80,7 +80,7 @@ STEPS = [
          view=(0.7, 1.3, 0.8)),
     dict(key="wrist", title="Wrist: shaft, pitch drive and rod 2", mount=["roll_housing", "level_member"],
          parts=[r"^Wrist_Shaft_D10", r"^Eclip_D10_wrist", r"^Washer_Dv2_head", r"^Washer_PTFE_Dv2", r"^SB5x8_Dv2", r"^Nyloc_M4_Dv2"],
-         axes=[("wrist", "Wrist_Shaft_D10x70", "y", 11.0, 6.0), ("Dv2 (level member, rod 2)", "SB5x8_Dv2", "y", 6.0, 3.0)],
+         axes=[("wrist", "Wrist_Shaft_D10x71", "y", 11.0, 6.0), ("Dv2 (level member, rod 2)", "SB5x8_Dv2", "y", 6.0, 3.0)],
          view=(0.6, 1.3, 0.9)),
     dict(key="jaws", title="Jaws and grip rubber", bench=True,
          parts=[r"^Jaw_Block", r"^Grip_Rubber"], view=(1.0, -0.9, 1.0)),

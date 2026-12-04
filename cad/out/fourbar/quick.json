@@ -553,8 +553,8 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1234.7,
-  "past_wrist_g": 524.6,
+  "arm_g": 1234.3,
+  "past_wrist_g": 524.2,
   "head_g": 331.9,
   "worst_static_Nm": {
    "J1": 3.29,
@@ -583,7 +583,7 @@
     "pose": "DONUT_APPROACH",
     "payload_g": 0.0,
     "tau": [
-     -1.41,
+     -1.4,
      1.91,
      0.38,
      0.04
@@ -604,7 +604,7 @@
     "payload_g": 300.0,
     "tau": [
      -1.72,
-     2.67,
+     2.66,
      0.83,
      0.04
     ]
@@ -614,7 +614,7 @@
     "payload_g": 300.0,
     "tau": [
      -1.72,
-     2.67,
+     2.66,
      0.83,
      0.04
     ]
@@ -624,7 +624,7 @@
     "payload_g": 300.0,
     "tau": [
      -1.72,
-     2.67,
+     2.66,
      0.83,
      0.03
     ]
@@ -737,41 +737,34 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [
-   "JAW_L/Jaw_Block_L",
-   "JAW_R/Jaw_Block_R"
-  ],
+  "parts": [],
   "fails": []
  },
- "assembly_changed": [],
- "changed_step": [
-  "Jaw_Block_L",
-  "Jaw_Block_R"
- ],
+ "changed_step": [],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.7
+   "s": 1.0
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "15 sides",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 8.3
+   "s": 5.0
   },
   {
    "check": "mass/torque",
    "ok": true,
-   "note": "past wrist 525 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m",
-   "s": 3.3
+   "note": "past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m",
+   "s": 1.8
   },
   {
    "check": "catalogue",
@@ -789,7 +782,7 @@
    "check": "seating",
    "ok": true,
    "note": "107 fasteners, 0 FAIL",
-   "s": 3.8
+   "s": 3.4
   },
   {
    "check": "bloat",
@@ -800,27 +793,27 @@
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "CHANGED (58 differences; re-record if intended)",
-   "s": 28.3
+   "note": "MATCH",
+   "s": 26.4
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "2 changed parts (2 made): 8 holes, 0 tapped holes; 0 FAIL",
-   "s": 2.4
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "assembly",
    "ok": true,
-   "note": "2 changed parts, 0 stuck",
-   "s": 273.8
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "2 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+   "note": "0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 375.1
+ "elapsed_s": 78.3
 }

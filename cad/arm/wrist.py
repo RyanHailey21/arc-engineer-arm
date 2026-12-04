@@ -15,7 +15,7 @@ HX = _W["HX"]
 ROLL_Z = _W["ROLL_Z"]
 ROLL_XS = _W["ROLL_XS"]
 IF_J3 = iface.load("level_member__j3_cradle")
-J3_SEAT = -45.0 + 2.0 - H.STS["horn_t"]          # J3 horn seat: the horn's disc face stays at y=-43 (coupler face)
+J3_SEAT = _W["J3_HORN_FACE"] - H.STS["horn_t"]   # J3 horn seat: the horn's disc face is the coupler face
 J4_SEAT = ROLL_XS + 2.0 - H.STS["horn_t"]        # J4 horn seat: the horn's disc face stays at x=49 (roll hub rear face)
 
 
@@ -138,25 +138,28 @@ def body_gripper():
     housing with the J4 roll servo and the 6704 support bearing."""
     out = []
     # D10 shaft, stepped to D6 x 4 at the horn end so the coupler clears the commercial horn's PCD14 screws
-    sh = ycyl(0, 0, -39.0, 27.0, 5.0).fuse(ycyl(0, 0, -43.0, -39.0, 3.0))     # D6 step clears the M3 BHCS heads too
+    YF = _W["J3_HORN_FACE"]
+    y_d10 = YF + 4.0                 # D10 from the wrist hub bearing's outboard face (-40): its whole inner race on D10
+    sh = ycyl(0, 0, y_d10, 27.0, 5.0).fuse(ycyl(0, 0, YF, y_d10, 3.0))     # D6 step clears the M3 BHCS heads too
     # one 0.5 mm drive flat, under the _L clevis only: the shaft goes in from the _R side, and a round D10 cannot
     # pass a D-bore, so the _R clevis bore is round (assembly_check, 2026-11-29). Torque: coupler -> shaft -> _L clevis.
-    sh = sh.cut(box(4.5, -39.0, -6, 6.0, -21.5, 6))       # out to the D6 step, so the _L end passes the D-bore too
-    sh = sh.cut(box(2.5, -43.5, -4, 4.0, -39.0, 4))                        # 0.5 mm flat on the D6 step (coupler)
+    sh = sh.cut(box(4.5, y_d10, -6, 6.0, -21.5, 6))       # out to the D6 step, so the _L end passes the D-bore too
+    sh = sh.cut(box(2.5, YF - 0.5, -4, 4.0, y_d10, 4))                     # 0.5 mm flat on the D6 step (coupler)
     sh = sh.cut(ycyl(0, 0, 25.0, 25.94, 6.0).cut(ycyl(0, 0, 24.9, 26.0, 3.5)))   # e-clip groove D7 x 0.94
-    out.append(Part_("Wrist_Shaft_D10x70", sh, sh, "STEEL", "custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove", "steel"))
+    out.append(Part_("Wrist_Shaft_D10x71", sh, sh, "STEEL", "custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove", "steel"))
     ec = H.eclip(10, 25.0, 1)
     out.append(P("Eclip_D10_wrist", (ec[0], ycyl(0, 0, 25.0, 25.9, 8.5).cut(ycyl(0, 0, 24, 27, 3.5))), "CAT", "ECLIP", "steel"))
     out.append(P("Servo_Horn_25T_pitch", H.sts_horn(J3_SEAT, -1), "CAT", "HORN-25T", "alu", "supplied with the J3 STS3215"))
-    cp = ring(0, 0, -43.0, -41.0, 12.0, 3.075)               # D6 bore on the stepped shaft end (mid-limit 6.15)
-    cp = cp.fuse(ycyl(0, 0, -43.0, -41.0, 3.075).common(box(2.6, -43.0, -4, 4.0, -41.0, 4)))   # D-bore flat at mid-limit 2.6
+    cp = ring(0, 0, YF, YF + 2.0, 12.0, 3.075)               # D6 bore on the stepped shaft end (mid-limit 6.15)
+    cp = cp.fuse(ycyl(0, 0, YF, YF + 2.0, 3.075).common(box(2.6, YF, -4, 4.0, YF + 2.0, 4)))   # D-bore flat at mid-limit 2.6
+    y_head = YF + 2.0                               # screw head face = coupler's inboard face (0.35 clear of the hub)
     for k in range(4):
         p = u(45 + 90 * k, H.HORN_PCD / 2)
-        cp = cp.cut(ycyl(p[0], p[1], -44, -40, 1.65))
+        cp = cp.cut(ycyl(p[0], p[1], YF - 1, y_head + 1, 1.65))
     out.append(Part_("Wrist_Shaft_Coupler", cp, cp, "AL", "custom: 6061, D6 D-bore on the shaft step, 4x M3 clearance (horn)", "alu"))
     for k in range(4):
         p = u(45 + 90 * k, H.HORN_PCD / 2)
-        out.append(P("BHCS_M3x5_horn_%d" % k, at(H.screw("BHCS", 3, 5, -41.0, -1), p[0], p[1]), "CAT", "BHCS", "steel"))   # 92095A177
+        out.append(P("BHCS_M3x5_horn_%d" % k, at(H.screw("BHCS", 3, 5, y_head, -1), p[0], p[1]), "CAT", "BHCS", "steel"))   # 92095A177
     cl_holes = [(20, ROLL_Z - 15), (30, ROLL_Z + 30), (48, ROLL_Z - 15), (48, ROLL_Z + 30)]   # #1 at x30: its boss clears the forearm sweep
     for side, yc in (("L", -23.5), ("R", 23.5)):
         cl = plate([(0, 0, 12), (8, ROLL_Z - 22, 4), (54, ROLL_Z - 22, 4), (54, ROLL_Z + 38, 4), (8, ROLL_Z + 38, 4)], yc,
@@ -196,6 +199,11 @@ def body_gripper():
             boss = boss.cut(box(inner - 1, -22, hz0, boss_end + 1, 22, z - _W["roll_tray"]["boss_flat"]))
         back = back.fuse(boss).cut(xcyl(rear - 1, boss_end + 1, IF_STS["case_screw"]["clearance_d"] / 2, y, z))
     hs = hs.fuse(back)
+    RT = _W["roll_tray"]
+    fy0, fy1 = abs(Y["FL"]) - 1.5 - RT["forearm_notch_gap"], abs(Y["FL"]) + 1.5 + RT["forearm_notch_gap"]
+    for sg in (-1, 1):      # the forearm plates swing through the back wall as the wrist pitches (bosses are inside |y| 13.8)
+        y0_, y1_ = sorted((sg * fy0, sg * fy1))
+        hs = hs.cut(box(rear - 1, y0_, hz0 + 3, inner, y1_, hz1 + 1))
     RB = _W["roll_bearing"]
     x_lip = RB["x0"] - RB["lip_t"]
     hs = hs.fuse(box(x_lip, -22, hz0, RB["x0"], 22, hz1)).cut(xcyl(x_lip - 1, RB["x0"] + 1, RB["lip_d"] / 2))   # rear lip

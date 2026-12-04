@@ -309,7 +309,9 @@ def assembly_check(steps_json=None, only=None, log=print):
                 key = "MOUNT:%s:%s" % (st["key"], biggest)
                 world[key] = (Part.makeCompound([world[m][0] for m in grp]), world[biggest][1])
                 new = new + [key]
-        remaining, why_by = list(new), {}
+        # an accepted part goes in last by hand (tilted, as its reason says), so it comes out first and never blocks
+        # the others: SB5x8_Dv2 stayed as an obstacle and trapped the roll housing unit (2026-12-04)
+        remaining, why_by = [n for n in new if n not in ASSEMBLY_KNOWN], {}
         progress = True
         while remaining and progress:
             progress = False
@@ -336,4 +338,11 @@ if __name__ == "__main__":
     t0 = time.time()
     names = set(os.environ["ASM_ONLY"].split(",")) if os.environ.get("ASM_ONLY") else None
     fs = assembly_check(only=names)
-    print("ASSEMBLY %s: %d stuck part(s) in %.0f s" % ("PASS" if not fs else "FAIL", len(fs), time.time() - t0))
+    st = "PASS" if not fs else "FAIL"
+    print("ASSEMBLY %s: %d stuck part(s) in %.0f s" % (st, len(fs), time.time() - t0))
+    if names is None:       # the whole build: evidence for the print gate (cad/tools/print_gate.py)
+        import json
+        import params
+        rep = os.path.join(params.out_dir(), "assembly_full.json")
+        json.dump(dict(stuck=fs, seconds=round(time.time() - t0)), open(rep, "w"), indent=1)
+        params.record("assembly_full", st, [rep], "%d stuck part(s) over the build-guide steps" % len(fs))

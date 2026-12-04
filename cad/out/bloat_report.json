@@ -1,28 +1,20 @@
 {
  "findings": [
   {
-   "kind": "dead-def",
-   "path": "cad/tools/mcp_provider.py",
-   "line": 63,
-   "name": "insert_poses",
-   "detail": "function `insert_poses` is never referenced",
-   "id": "dead-def:cad/tools/mcp_provider.py:insert_poses"
+   "kind": "unused-import",
+   "path": "cad/tools/fit_coupons.py",
+   "line": 20,
+   "name": "math",
+   "detail": "`math` imported, never used",
+   "id": "unused-import:cad/tools/fit_coupons.py:math"
   },
   {
-   "kind": "dead-def",
-   "path": "cad/tools/mcp_provider.py",
-   "line": 72,
-   "name": "insert_shapes",
-   "detail": "function `insert_shapes` is never referenced",
-   "id": "dead-def:cad/tools/mcp_provider.py:insert_shapes"
-  },
-  {
-   "kind": "orphan-param",
-   "path": "cad/params/wrist.toml",
-   "line": 11,
-   "name": "roll_tray.entry_offset",
-   "detail": "params/wrist.toml key `roll_tray.entry_offset` is read by no code",
-   "id": "orphan-param:cad/params/wrist.toml:roll_tray.entry_offset"
+   "kind": "unused-import",
+   "path": "cad/tools/fit_coupons.py",
+   "line": 21,
+   "name": "os",
+   "detail": "`os` imported, never used",
+   "id": "unused-import:cad/tools/fit_coupons.py:os"
   }
  ],
  "kept": [
@@ -34,6 +26,24 @@
    "detail": "function `use_release_variant` is never referenced",
    "id": "dead-def:cad/params.py:use_release_variant",
    "kept": "used only by frozen/release code: cad/export_fab.py, cad/fea/run_fea.py, cad/render/export_render.py"
+  },
+  {
+   "kind": "dead-def",
+   "path": "cad/tools/mcp_provider.py",
+   "line": 63,
+   "name": "insert_poses",
+   "detail": "function `insert_poses` is never referenced",
+   "id": "dead-def:cad/tools/mcp_provider.py:insert_poses",
+   "kept": "poses_function the FreeCAD MCP interference_check calls by name for assembly insertion paths (roll housing, gripper palm)"
+  },
+  {
+   "kind": "dead-def",
+   "path": "cad/tools/mcp_provider.py",
+   "line": 72,
+   "name": "insert_shapes",
+   "detail": "function `insert_shapes` is never referenced",
+   "id": "dead-def:cad/tools/mcp_provider.py:insert_shapes",
+   "kept": "shape provider the FreeCAD MCP interference_check calls by name for assembly insertion paths"
   },
   {
    "kind": "dead-def",
@@ -90,6 +100,15 @@
    "id": "duplicate:cad/tools/amazon_buy_list.py:near-5ff04b8050",
    "other": "cad/tools/amazon_buy_list.py",
    "kept": "data table: one row per purchased line (section, item, ASIN, packs, price), alike by design, not copied code"
+  },
+  {
+   "kind": "orphan-catalogue",
+   "path": "cad/data/catalogue.toml",
+   "line": 122,
+   "name": "PIN-D4x20",
+   "detail": "catalogue key `PIN-D4x20`: no part uses it as its src",
+   "id": "orphan-catalogue:cad/data/catalogue.toml:PIN-D4x20",
+   "kept": "used only by frozen/release code: cad/fab/make_procurement.py"
   },
   {
    "kind": "out-unindexed",
@@ -170,6 +189,222 @@
    "name": "cad/out/fourbar/print/gcode/plate12_final_K1SE_PLA_preview/plate12_final_K1SE_PLA_top.png",
    "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
    "id": "out-unindexed:cad/out/fourbar/print/gcode/plate12_final_K1SE_PLA_preview/plate12_final_K1SE_PLA_top.png:cad/out/fourbar/print/gcode/plate12_final_K1SE_PLA_preview/plate12_final_K1SE_PLA_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA.gcode:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_first_layer.png:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_iso.png:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_top.png:cad/out/fourbar/print/gcode/plate13a_palm_housing_hubs_K1SE_PLA_preview/plate13a_palm_housing_hubs_K1SE_PLA_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA.gcode:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_first_layer.png:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_iso.png:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_top.png:cad/out/fourbar/print/gcode/plate13b_jaws_output_hubs_K1SE_PLA_preview/plate13b_jaws_output_hubs_K1SE_PLA_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA.gcode:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_first_layer.png:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_iso.png:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_top.png:cad/out/fourbar/print/gcode/plate13c_roll_housing_K1SE_PLA_preview/plate13c_roll_housing_K1SE_PLA_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG.gcode:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_first_layer.png:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_iso.png:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_top.png:cad/out/fourbar/print/gcode/plate13c_roll_housing_K2_PETG_preview/plate13c_roll_housing_K2_PETG_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA.gcode:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_first_layer.png:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_iso.png:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_top.png:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K1SE_PLA_preview/plate15_roll6704_hub_housing_K1SE_PLA_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG.gcode:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_first_layer.png:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_iso.png:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_top.png:cad/out/fourbar/print/gcode/plate15_roll6704_hub_housing_K2_PETG_preview/plate15_roll6704_hub_housing_K2_PETG_top.png",
    "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
   },
   {
@@ -525,30 +760,24 @@
   }
  ],
  "counts": {
-  "unused-import": 0,
+  "unused-import": 2,
   "unused-variable": 0,
-  "dead-def": 2,
+  "dead-def": 0,
   "duplicate": 0,
-  "orphan-param": 1,
+  "orphan-param": 0,
   "orphan-catalogue": 0,
   "orphan-interface": 0,
   "orphan-envelope": 0,
   "out-unindexed": 0,
   "scratch": 0
  },
- "scanned": 91,
+ "scanned": 97,
  "stale_keep": [],
  "notes": [
   "fourbar/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
   "fourbar_direct/map_parts.md is older than the model inputs (rerun tools/make_map.py)"
  ],
- "new": [
-  "dead-def:cad/tools/mcp_provider.py:insert_poses",
-  "dead-def:cad/tools/mcp_provider.py:insert_shapes",
-  "orphan-param:cad/params/wrist.toml:roll_tray.entry_offset"
- ],
- "resolved": [
-  "scratch:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak:cad/out/fourbar/ARC_Arm_Fourbar.20261121-064204.FCBak"
- ],
+ "new": [],
+ "resolved": [],
  "keep_file": "cad/tools/bloat_keep.toml"
 }

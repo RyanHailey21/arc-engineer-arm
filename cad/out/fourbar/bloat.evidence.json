@@ -5,25 +5,25 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "bloat",
   "status": "pass",
-  "reason": "WARN: BLOAT 3 findings (dead-def 2, orphan-param 1), 55 kept",
-  "scope": "BLOAT 3 findings (dead-def 2, orphan-param 1), 55 kept",
+  "reason": "WARN: BLOAT 2 findings (unused-import 2), 82 kept",
+  "scope": "BLOAT 2 findings (unused-import 2), 82 kept",
   "versions": {
    "python": "3.14.10",
    "platform": "Windows"
   },
-  "implementation_sha256": "bb1dc2e64aca31a5e6828079ac545db85773086c927b089e7d95031a6bfc2e9f",
+  "implementation_sha256": "bf32a6f761c789d690ae1bd44d7f51b82217bb736bac3b9944f0684567e1d1af",
   "inputs": [
    {
     "id": "design-inputs",
     "path": "evidence/bloat.inputs.json",
-    "sha256": "ebb5f0406de92665e163f8a704710c8b1f4157ac873da3269e34255f96eab42d"
+    "sha256": "b388f1e7bc26006d11e686e3b669d57706842f9cf3e054ec3c3e234007bfb021"
    }
   ],
   "artifacts": [],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-11-28T16:20:49",
-   "inputs_hash": "226d48fc38c4715f",
+   "time": "2026-12-04T08:16:33",
+   "inputs_hash": "93b2b4c3d1d5d063",
    "external_copies": [
     "out/bloat_report.md",
     "out/bloat_report.json"

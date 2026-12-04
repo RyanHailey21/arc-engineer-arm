@@ -41,7 +41,7 @@ printed,Level_Rocker_CF3,1,ROCKER,PETG (or PLA); print flat,Level_Rocker_CF3.stl
 printed,Level_Hub_Elbow,1,ROCKER,PETG (or PLA),Level_Hub_Elbow.stl,"6061 turned hub, hex key af19, 6700 seat",printed in place of the production part
 printed,Washer_Ev2_head,1,ROCKER,PETG (or PLA); 0.5 mm = 3 layers at 0.16,Washer_Ev2_head.stl,"301 SS shim stock 0.5, laser cut",printed in place of the production part
 printed,Washer_PTFE_Ev2,1,ROCKER,PETG (or PLA),Washer_PTFE_Ev2.stl,"PTFE sheet 1.0, laser cut",printed in place of the production part
-printed,Sleeve_E_outer,1,ROCKER,PETG (or PLA),Sleeve_E_outer.stl,D13/D10 sleeve,printed in place of the production part
+printed,Sleeve_E_outer,1,ROCKER,PETG (or PLA),Sleeve_E_outer.stl,D13/D10 x 4 sleeve,printed in place of the production part
 printed,Washer_PTFE_E,1,ROCKER,PETG (or PLA),Washer_PTFE_E.stl,"PTFE rod D13, turned thrust sleeve",printed in place of the production part
 printed,Shim_Ev1,1,ROCKER,PETG (or PLA); 0.5 mm = 3 layers at 0.16,Shim_Ev1.stl,"301 SS shim stock 0.5, laser cut",printed in place of the production part
 printed,Rod_2_CF4,1,ROD2,PETG (or PLA); print flat,Rod_2_CF4_A.stl + Rod_2_CF4_B.stl,4 mm CF plate (DXF),printed in place of the production part
@@ -50,7 +50,7 @@ printed,Level_Hub_Wrist,1,LEVEL,PETG (or PLA),Level_Hub_Wrist.stl,"6061 turned h
 printed,Washer_Dv2_head,1,LEVEL,PETG (or PLA); 0.5 mm = 3 layers at 0.16,Washer_Dv2_head.stl,"301 SS shim stock 0.5, laser cut",printed in place of the production part
 printed,Washer_PTFE_Dv2,1,LEVEL,PETG (or PLA),Washer_PTFE_Dv2.stl,"PTFE sheet 1.0, laser cut",printed in place of the production part
 printed,Wrist_Servo_Cradle,1,LEVEL,PETG (or PLA),Wrist_Servo_Cradle.stl,"PETG-CF print, 4x M3 heat-set inserts",
-printed,Wrist_Shaft_D10x70,1,GRIPPER,"PETG (or PLA), or cut from the D10 rod",Wrist_Shaft_D10x70.stl,"cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove",printed in place of the production part
+printed,Wrist_Shaft_D10x71,1,GRIPPER,"PETG (or PLA), or cut from the D10 rod",Wrist_Shaft_D10x71.stl,"cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove",printed in place of the production part
 printed,Wrist_Shaft_Coupler,1,GRIPPER,PETG (or PLA),Wrist_Shaft_Coupler.stl,"6061, D6 D-bore on the shaft step, 4x M3 clearance (horn)",printed in place of the production part
 printed,Clevis_L_CF3,1,GRIPPER,PETG (or PLA); print flat,Clevis_L_CF3.stl,"3 mm CF plate (DXF), D-bore, 4x csk",printed in place of the production part
 printed,Clevis_R_CF3,1,GRIPPER,PETG (or PLA); print flat,Clevis_R_CF3.stl,"3 mm CF plate (DXF), plain D10.15 bore",printed in place of the production part

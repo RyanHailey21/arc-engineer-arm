@@ -73,6 +73,16 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "mcp__creality-slicer__slice_3d_model|mcp__creality-slicer__slice_plate",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/cad/tools/hooks/print_gate_hook.py\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
         "matcher": "Edit|Write|NotebookEdit",
         "hooks": [
           {
