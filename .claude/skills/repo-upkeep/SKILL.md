@@ -29,9 +29,13 @@ This run starts on a schedule, usually with nobody at the computer. Nothing may 
 
 ## 0. Worktree and context
 1. `git -C C:\Users\ryanh\light_weight_arm fetch origin`, then
-   `git -C C:\Users\ryanh\light_weight_arm worktree add C:\Users\ryanh\light_weight_arm-upkeep -b upkeep/<YYYY-MM-DD> origin/main`.
-   If the folder or branch exists from an earlier run, report it and stop. Work only there: never edit, check out,
-   stash or clean the user's checkout, and never delete their untracked files.
+   `git -C C:\Users\ryanh\light_weight_arm worktree add C:\Users\ryanh\light_weight_arm-upkeep-<YYYY-MM-DD> -b upkeep/<YYYY-MM-DD> origin/main`.
+   Work only there: never edit, check out, stash or clean the user's checkout, and never delete their untracked
+   files. A worktree or branch left by an EARLIER run never stops this one (from 11-30 to 12-04 five runs stopped
+   at this step and did nothing): if its commits are not on origin/main, cherry-pick them into today's branch
+   (they then pass today's gates with today's work; on a conflict, drop them and list the branch under Needs you),
+   then remove the old worktree and branch. Today's folder or branch already existing means a second run today:
+   report it and stop.
 2. The post-commit hook auto-pushes every commit, and the worktree shares it: make EVERY commit with
    `GIT_NO_AUTOPUSH=1`. Only the fast-forward in step 3 publishes anything.
 3. Read `CLAUDE.md`, `cad/MAP.md`, `cad/tools/bloat_keep.toml` (deliberate survivors; never touch them) and
@@ -112,7 +116,11 @@ If anything outside `.claude/`, `CLAUDE.md`, `cad/docs/` and `cad/tools/hooks/` 
   means you changed geometry: revert it);
 - every test in `cad/tests/`, each as its docstring says, including new ones. A new check needs a negative test you
   watched fail with the defect injected;
-- `cad/check_interference.py` (about 4 min, in the background): 0 overlaps.
+- `cad/check_interference.py` (about 4 min, in the background): no overlap that origin/main does not already
+  have. If it finds any, run it once on origin/main too, in a second detached worktree
+  `C:\Users\ryanh\light_weight_arm-upkeep-<YYYY-MM-DD>-main` that you remove afterwards (or compare with the
+  newest full-check result recorded on origin/main). Overlaps main already has are not yours: record
+  them in a TI row `open: needs the user` (or update the existing one) and do not let them block the publish.
 
 ## 2. Record
 Add one row to the "Upkeep runs" table in `cad/docs/tooling_issues.md`, "no change" runs included: date, CLI
@@ -122,8 +130,8 @@ with numbers), suggestions, gate results. Add or update a TI row for any issue f
 ## 3. Publish
 Commit with `GIT_NO_AUTOPUSH=1`, message ending with the attribution line the session gives (else `Co-Authored-By: Claude <noreply@anthropic.com>`). Then
 fast-forward main: `git push origin upkeep/<date>:main` (never force, never rewrite history). If a gate failed or
-it is not a fast-forward, leave the branch and worktree and record the run as "blocked" with the reason.
-Otherwise remove the worktree and the local branch.
+it is not a fast-forward, record the run as "blocked" with the reason and leave the branch (the next run picks
+its commits up, step 0). Otherwise remove the worktree and the local branch.
 
 ## 4. Report (short)
 What landed in each phase (files as file:function, why, numbers), each suggestion with its URL and exact change,
