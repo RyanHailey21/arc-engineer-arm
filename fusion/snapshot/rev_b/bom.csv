@@ -72,7 +72,7 @@ component,qty,material,mass_g,source_id,source_version
 "Rod_1_CF3",1,"CF plate 3K",17.340,urn:adsk.wipprod:dm.lineage:-9fZ7ryVRFqErvXzhkiShA,2
 "Rod_2_CF4",1,"CF plate 3K",33.088,urn:adsk.wipprod:dm.lineage:vFasrF19S22bF7hA2NctWA,2
 "Rod_AB_CF3",1,"CF plate 3K",17.340,urn:adsk.wipprod:dm.lineage:ab7wjp0zQsSkBCRWsmF13A,2
-"Roll_Housing",1,"PETG-CF print (effective)",28.555,urn:adsk.wipprod:dm.lineage:A9aSUxOfT3SbtlkV7AdlYQ,5
+"Roll_Housing",1,"PETG-CF print (effective)",27.493,urn:adsk.wipprod:dm.lineage:A9aSUxOfT3SbtlkV7AdlYQ,6
 "Roll_Hub",1,"Aluminum 6061",17.278,urn:adsk.wipprod:dm.lineage:aUDmXxMFRoqpT70BPKBBXg,4
 "SB5x10",1,"Steel",4.017,urn:adsk.wipprod:dm.lineage:fmcBAtHvRVSSF-FtFC9f2Q,2
 "SB5x12",1,"Steel",4.323,urn:adsk.wipprod:dm.lineage:99nuskZpSKK3EtyBmoF1IA,2
@@ -88,7 +88,7 @@ component,qty,material,mass_g,source_id,source_version
 "SetScrew_M3x5",4,"Steel",0.173,urn:adsk.wipprod:dm.lineage:0cxmBhECQY6MRdU7augtUg,1
 "Shim_A",1,"Shim steel 7.90",0.354,urn:adsk.wipprod:dm.lineage:BioWRYorSle-n_GQhwl1bw,2
 "Shim_Ev1",1,"Shim steel 7.90",0.118,urn:adsk.wipprod:dm.lineage:J3TN1AW3RxmQDQGW5Tjsvg,2
-"Sleeve_E_outer",1,"Aluminum 6061",0.710,urn:adsk.wipprod:dm.lineage:enhJZSq2Rxqam4HvVVJvcw,2
+"Sleeve_E_outer",1,"Aluminum 6061",0.568,urn:adsk.wipprod:dm.lineage:enhJZSq2Rxqam4HvVVJvcw,3
 "Spacer_6804",2,"Aluminum 6061",2.961,urn:adsk.wipprod:dm.lineage:JLB562UyTMe7m62tuWAoNg,1
 "Spacer_B",1,"Aluminum 6061",0.915,urn:adsk.wipprod:dm.lineage:yxXJTcXERkW0kFV-DDWOEA,2
 "Spacer_DF",6,"PETG-CF print (effective)",0.630,urn:adsk.wipprod:dm.lineage:31FAH9fhRIqqaEGd2EW9nQ,1
@@ -112,6 +112,6 @@ component,qty,material,mass_g,source_id,source_version
 "Washer_PTFE_E",1,"PTFE 2.20",0.695,urn:adsk.wipprod:dm.lineage:k5Q6IV5cSQy2s7oxXv1-Mw,2
 "Washer_PTFE_Ev2",1,"PTFE 2.20",0.093,urn:adsk.wipprod:dm.lineage:qGHRtly3TLeubv74dwsavA,2
 "Wrist_Level_Member_CF3",1,"CF plate 3K",13.313,urn:adsk.wipprod:dm.lineage:eF2EaZi0QEOVhfQ3vknkMw,2
-"Wrist_Servo_Cradle",1,"PETG-CF print (effective)",17.465,urn:adsk.wipprod:dm.lineage:VhacO3DgSSSOd4n0O6AktQ,2
-"Wrist_Shaft_Coupler",1,"Aluminum 6061",2.103,urn:adsk.wipprod:dm.lineage:QOkekBygRp6UGzp6i6Ko4g,2
-"Wrist_Shaft_D10x70",1,"Steel 7.85",41.047,urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ,3
+"Wrist_Servo_Cradle",1,"PETG-CF print (effective)",17.616,urn:adsk.wipprod:dm.lineage:VhacO3DgSSSOd4n0O6AktQ,3
+"Wrist_Shaft_Coupler",1,"Aluminum 6061",2.103,urn:adsk.wipprod:dm.lineage:QOkekBygRp6UGzp6i6Ko4g,3
+"Wrist_Shaft_D10x71",1,"Steel 7.85",41.652,urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ,5

@@ -405,6 +405,54 @@
   },
   {
    "bbox": [
+    -221.4356,
+    -103.46,
+    146.3337,
+    -56.6637,
+    -64.49,
+    276.4356
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC pla",
+     "material": "PETG-CF print (effective)",
+     "name": "Drive_Frame_L"
+    }
+   ],
+   "body_group": "GROUND:1",
+   "com_mm": [
+    -135.3175,
+    -71.721,
+    201.7438
+   ],
+   "component": "Drive_Frame_L",
+   "mass_g": 78.838,
+   "path": "GROUND:1+Drive_Frame_L:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:bdVHsxilSuCqq-mmtyTgJQ",
+   "source_version": 4,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 105117.799
+  },
+  {
+   "bbox": [
     -176.01,
     -71.52,
     198.99,
@@ -1669,54 +1717,6 @@
    ],
    "visible": true,
    "volume_mm3": 2196.948
-  },
-  {
-   "bbox": [
-    -221.4356,
-    -103.46,
-    146.3337,
-    -56.6637,
-    -64.49,
-    276.4356
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC pla",
-     "material": "PETG-CF print (effective)",
-     "name": "Drive_Frame_L"
-    }
-   ],
-   "body_group": "GROUND:1",
-   "com_mm": [
-    -135.3175,
-    -71.721,
-    201.7438
-   ],
-   "component": "Drive_Frame_L",
-   "mass_g": 78.838,
-   "path": "GROUND:1+Drive_Frame_L:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:bdVHsxilSuCqq-mmtyTgJQ",
-   "source_version": 4,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 105117.799
   },
   {
    "bbox": [
@@ -5613,6 +5613,102 @@
   },
   {
    "bbox": [
+    -185.0062,
+    -71.31,
+    189.9938,
+    -134.9938,
+    -44.49,
+    240.0062
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC alu",
+     "material": "Aluminum 6061",
+     "name": "J1_Output_Hub"
+    }
+   ],
+   "body_group": "UPPER:1",
+   "com_mm": [
+    -160.0,
+    -55.6687,
+    215.0
+   ],
+   "component": "J1_Output_Hub",
+   "mass_g": 37.097,
+   "path": "UPPER:1+J1_Output_Hub:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ",
+   "source_version": 4,
+   "transform": [
+    -0.939693,
+    0.0,
+    -0.34202,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.34202,
+    0.0,
+    -0.939693,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 13739.481
+  },
+  {
+   "bbox": [
+    -231.7354,
+    -63.01,
+    143.2351,
+    -88.2646,
+    -53.99,
+    286.7649
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC pom",
+     "material": "PA12 print (effective)",
+     "name": "Drive_Gear_m2_54T_J1"
+    }
+   ],
+   "body_group": "UPPER:1",
+   "com_mm": [
+    -160.0,
+    -58.5,
+    215.0
+   ],
+   "component": "Drive_Gear_m2_54T_J1",
+   "mass_g": 48.148,
+   "path": "UPPER:1+Drive_Gear_m2_54T_J1:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:YYaXD_PhSYuKai5g2VsPlg",
+   "source_version": 3,
+   "transform": [
+    -0.939693,
+    0.0,
+    -0.34202,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.34202,
+    0.0,
+    -0.939693,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 64197.084
+  },
+  {
+   "bbox": [
     -173.5138,
     -50.1473,
     209.5978,
@@ -6045,102 +6141,6 @@
   },
   {
    "bbox": [
-    -185.0062,
-    -71.31,
-    189.9938,
-    -134.9938,
-    -44.49,
-    240.0062
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC alu",
-     "material": "Aluminum 6061",
-     "name": "J1_Output_Hub"
-    }
-   ],
-   "body_group": "UPPER:1",
-   "com_mm": [
-    -160.0,
-    -55.6687,
-    215.0
-   ],
-   "component": "J1_Output_Hub",
-   "mass_g": 37.097,
-   "path": "UPPER:1+J1_Output_Hub:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:I8ZvIK3SRYquDsug7Hr2OQ",
-   "source_version": 4,
-   "transform": [
-    -0.939693,
-    0.0,
-    -0.34202,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.34202,
-    0.0,
-    -0.939693,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 13739.481
-  },
-  {
-   "bbox": [
-    -231.7354,
-    -63.01,
-    143.2351,
-    -88.2646,
-    -53.99,
-    286.7649
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC pom",
-     "material": "PA12 print (effective)",
-     "name": "Drive_Gear_m2_54T_J1"
-    }
-   ],
-   "body_group": "UPPER:1",
-   "com_mm": [
-    -160.0,
-    -58.5,
-    215.0
-   ],
-   "component": "Drive_Gear_m2_54T_J1",
-   "mass_g": 48.148,
-   "path": "UPPER:1+Drive_Gear_m2_54T_J1:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:YYaXD_PhSYuKai5g2VsPlg",
-   "source_version": 3,
-   "transform": [
-    -0.939693,
-    0.0,
-    -0.34202,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.34202,
-    0.0,
-    -0.939693,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 64197.084
-  },
-  {
-   "bbox": [
     -248.0793,
     -57.62,
     229.4114,
@@ -6433,6 +6433,102 @@
   },
   {
    "bbox": [
+    -182.6015,
+    32.99,
+    192.3985,
+    -137.3985,
+    71.31,
+    237.6015
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC alu",
+     "material": "Aluminum 6061",
+     "name": "J2_Output_Hub_Journal"
+    }
+   ],
+   "body_group": "CRANK:1",
+   "com_mm": [
+    -159.9981,
+    54.2851,
+    215.0003
+   ],
+   "component": "J2_Output_Hub_Journal",
+   "mass_g": 40.54,
+   "path": "CRANK:1+J2_Output_Hub_Journal:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ",
+   "source_version": 4,
+   "transform": [
+    -0.984808,
+    0.0,
+    0.173648,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -0.173648,
+    0.0,
+    -0.984808,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 15014.955
+  },
+  {
+   "bbox": [
+    -224.8302,
+    53.99,
+    150.1298,
+    -95.1698,
+    63.01,
+    279.8702
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC pom",
+     "material": "PA12 print (effective)",
+     "name": "Drive_Gear_m2_54T_J2"
+    }
+   ],
+   "body_group": "CRANK:1",
+   "com_mm": [
+    -160.0,
+    58.5,
+    215.0
+   ],
+   "component": "Drive_Gear_m2_54T_J2",
+   "mass_g": 48.148,
+   "path": "CRANK:1+Drive_Gear_m2_54T_J2:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:3S8yaur4QmG9W8i_Qld0xA",
+   "source_version": 3,
+   "transform": [
+    -0.984808,
+    0.0,
+    0.173648,
+    -160.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -0.173648,
+    0.0,
+    -0.984808,
+    215.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 64197.084
+  },
+  {
+   "bbox": [
     -165.2246,
     32.19,
     209.7754,
@@ -6675,102 +6771,6 @@
    ],
    "visible": true,
    "volume_mm3": 154.397
-  },
-  {
-   "bbox": [
-    -182.6015,
-    32.99,
-    192.3985,
-    -137.3985,
-    71.31,
-    237.6015
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC alu",
-     "material": "Aluminum 6061",
-     "name": "J2_Output_Hub_Journal"
-    }
-   ],
-   "body_group": "CRANK:1",
-   "com_mm": [
-    -159.9981,
-    54.2851,
-    215.0003
-   ],
-   "component": "J2_Output_Hub_Journal",
-   "mass_g": 40.54,
-   "path": "CRANK:1+J2_Output_Hub_Journal:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:hRJJLmMYQ1ine1DUHbnzTQ",
-   "source_version": 4,
-   "transform": [
-    -0.984808,
-    0.0,
-    0.173648,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    -0.173648,
-    0.0,
-    -0.984808,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 15014.955
-  },
-  {
-   "bbox": [
-    -224.8302,
-    53.99,
-    150.1298,
-    -95.1698,
-    63.01,
-    279.8702
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC pom",
-     "material": "PA12 print (effective)",
-     "name": "Drive_Gear_m2_54T_J2"
-    }
-   ],
-   "body_group": "CRANK:1",
-   "com_mm": [
-    -160.0,
-    58.5,
-    215.0
-   ],
-   "component": "Drive_Gear_m2_54T_J2",
-   "mass_g": 48.148,
-   "path": "CRANK:1+Drive_Gear_m2_54T_J2:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:3S8yaur4QmG9W8i_Qld0xA",
-   "source_version": 3,
-   "transform": [
-    -0.984808,
-    0.0,
-    0.173648,
-    -160.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    -0.173648,
-    0.0,
-    -0.984808,
-    215.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 64197.084
   },
   {
    "bbox": [
@@ -8707,7 +8707,7 @@
     -44.01,
     324.7768,
     -472.9855,
-    -38.99,
+    -39.99,
     337.7968
    ],
    "bodies": [
@@ -8720,14 +8720,14 @@
    "body_group": "ROCKER:1",
    "com_mm": [
     -479.4955,
-    -41.5,
+    -42.0,
     331.2868
    ],
    "component": "Sleeve_E_outer",
-   "mass_g": 0.71,
+   "mass_g": 0.568,
    "path": "ROCKER:1+Sleeve_E_outer:1",
    "source_id": "urn:adsk.wipprod:dm.lineage:enhJZSq2Rxqam4HvVVJvcw",
-   "source_version": 2,
+   "source_version": 3,
    "transform": [
     1.0,
     0.0,
@@ -8747,7 +8747,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 263.069
+   "volume_mm3": 210.455
   },
   {
    "bbox": [
@@ -9081,12 +9081,12 @@
    "bodies": [],
    "body_group": "ROCKER:1",
    "com_mm": [
-    -497.3516,
-    -36.7871,
-    339.0203
+    -497.4309,
+    -36.775,
+    339.0546
    ],
    "component": "ROCKER",
-   "mass_g": 32.129,
+   "mass_g": 31.987,
    "path": "ROCKER:1",
    "source_id": null,
    "source_version": null,
@@ -9109,7 +9109,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 13673.062
+   "volume_mm3": 13620.448
   },
   {
    "bbox": [
@@ -9622,902 +9622,8 @@
   },
   {
    "bbox": [
-    -171.2643,
-    -54.41,
-    376.4393,
-    -120.012,
-    -44.6196,
-    420.1881
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -148.4245,
-    -48.7433,
-    399.9393
-   ],
-   "component": "SJ-WK00-0021TOPCABINETCASE_104",
-   "mass_g": 13.08,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1+SJ-WK00-0021TOPCABINETCASE_104:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -156.896429,
-    -0.0,
-    1.0,
-    0.0,
-    -52.200004,
-    0.5,
-    0.0,
-    -0.866025,
-    404.813714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 4268.099
-  },
-  {
-   "bbox": [
-    -167.9305,
-    -78.71,
-    394.2372,
-    -144.6124,
-    -48.19,
-    417.5553
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -156.2714,
-    -63.6287,
-    405.8962
-   ],
-   "component": "MOTOR-1723_3_1",
-   "mass_g": 16.198,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1+MOTOR-1723_3_1:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    0.5,
-    -0.0,
-    -0.866025,
-    -156.271424,
-    -0.0,
-    1.0,
-    -0.0,
-    -75.050004,
-    0.866025,
-    0.0,
-    0.5,
-    405.896242,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 5285.832
-  },
-  {
-   "bbox": [
-    -157.855,
-    -66.71,
-    378.7635,
-    -122.3361,
-    -65.49,
-    411.4639
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -139.9415,
-    -66.1,
-    394.8907
-   ],
-   "component": "PCB-CHAZUO_92_2",
-   "mass_g": 1.955,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1+PCB-CHAZUO_92_2:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -156.896429,
-    -0.0,
-    1.0,
-    0.0,
-    -52.200004,
-    0.5,
-    0.0,
-    -0.866025,
-    404.813714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 637.987
-  },
-  {
-   "bbox": [
-    -171.2643,
-    -78.72,
-    376.4393,
-    -120.0119,
-    -44.6196,
-    420.1881
-   ],
-   "bodies": [],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -151.9631,
-    -57.5498,
-    402.7127
-   ],
-   "component": "ASM-_____ASM_5_ASM_14_ASM",
-   "mass_g": 31.233,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -156.896429,
-    -0.0,
-    1.0,
-    0.0,
-    -52.200004,
-    0.5,
-    0.0,
-    -0.866025,
-    404.813714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 10191.919
-  },
-  {
-   "bbox": [
-    -171.4126,
-    -80.41,
-    376.291,
-    -119.8636,
-    -66.29,
-    420.3364
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -145.7761,
-    -73.8278,
-    398.3829
-   ],
-   "component": "SJ-WK00-0023BOTTOMCASE_12",
-   "mass_g": 10.961,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+SJ-WK00-0023BOTTOMCASE_12:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -156.896429,
-    -0.0,
-    1.0,
-    0.0,
-    -52.200004,
-    0.5,
-    0.0,
-    -0.866025,
-    404.813714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 3576.759
-  },
-  {
-   "bbox": [
-    -171.4161,
-    -67.31,
-    376.2875,
-    -119.8601,
-    -53.39,
-    420.34
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -144.1293,
-    -60.4659,
-    397.4983
-   ],
-   "component": "SJ-WK00-0022MIDDLECASE_68",
-   "mass_g": 8.637,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+SJ-WK00-0022MIDDLECASE_68:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -156.896429,
-    -0.0,
-    1.0,
-    0.0,
-    -52.200004,
-    0.5,
-    0.0,
-    -0.866025,
-    404.813714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 2818.243
-  },
-  {
-   "bbox": [
-    -171.0009,
-    -72.31,
-    396.9029,
-    -165.3493,
-    -46.1458,
-    402.654
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -168.1751,
-    -58.2475,
-    399.7785
-   ],
-   "component": "LUOSI-2-25_1_2",
-   "mass_g": 0.273,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -168.175108,
-    -0.0,
-    1.0,
-    0.0,
-    -79.300006,
-    0.5,
-    0.0,
-    -0.866025,
-    399.778456,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 89.156
-  },
-  {
-   "bbox": [
-    -153.986,
-    -72.71,
-    389.1148,
-    -144.7151,
-    -63.29,
-    400.2524
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -149.4865,
-    -69.011,
-    394.7987
-   ],
-   "component": "3PIN-1_1",
-   "mass_g": 0.409,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+3PIN-1_1:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.5,
-    0.0,
-    -0.866025,
-    -149.350531,
-    0.0,
-    -1.0,
-    -0.0,
-    -69.700001,
-    -0.866025,
-    -0.0,
-    0.5,
-    394.683584,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 133.534
-  },
-  {
-   "bbox": [
-    -141.6566,
-    -51.01,
-    385.2199,
-    -127.969,
-    -48.49,
-    398.9075
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -134.8128,
-    -49.75,
-    392.0637
-   ],
-   "component": "CHOUCHENGMR106_3",
-   "mass_g": 0.358,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+CHOUCHENGMR106_3:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -134.812781,
-    -0.0,
-    1.0,
-    0.0,
-    -49.749998,
-    0.5,
-    0.0,
-    -0.866025,
-    392.063714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 116.681
-  },
-  {
-   "bbox": [
-    -146.6546,
-    -65.31,
-    380.2231,
-    -122.971,
-    -43.79,
-    403.9043
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -134.8222,
-    -53.9171,
-    392.0472
-   ],
-   "component": "OUTPUTGEAR_20",
-   "mass_g": 2.475,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+OUTPUTGEAR_20:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.5,
-    0.0,
-    -134.81278,
-    -0.0,
-    0.0,
-    -1.0,
-    -57.499998,
-    0.5,
-    -0.866025,
-    -0.0,
-    392.063712,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 807.677
-  },
-  {
-   "bbox": [
-    -148.4525,
-    -47.51,
-    378.424,
-    -121.173,
-    -42.9899,
-    405.7035
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -134.8128,
-    -44.455,
-    392.0637
-   ],
-   "component": "FK-AP-019-25T_11",
-   "mass_g": 2.295,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+FK-AP-019-25T_11:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.5,
-    0.0,
-    -178.62666,
-    -0.0,
-    0.0,
-    -1.0,
-    -78.624007,
-    0.5,
-    -0.866025,
-    -0.0,
-    394.381129,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 748.964
-  },
-  {
-   "bbox": [
-    -148.4525,
-    -79.735,
-    378.4239,
-    -121.173,
-    -76.49,
-    405.7035
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -134.8128,
-    -78.4634,
-    392.0638
-   ],
-   "component": "WJ-DP00-0002-FK-AP-020_7",
-   "mass_g": 1.773,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+WJ-DP00-0002-FK-AP-020_7:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.5,
-    0.0,
-    -178.626662,
-    -0.0,
-    0.0,
-    -1.0,
-    -68.124007,
-    0.5,
-    -0.866025,
-    -0.0,
-    394.381131,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 578.431
-  },
-  {
-   "bbox": [
-    -161.0009,
-    -72.31,
-    414.2234,
-    -155.3493,
-    -46.1458,
-    419.9745
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -158.1751,
-    -58.2475,
-    417.099
-   ],
-   "component": "LUOSI-2-25_1_2",
-   "mass_g": 0.273,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:2",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -158.175107,
-    -0.0,
-    1.0,
-    0.0,
-    -79.300007,
-    0.5,
-    0.0,
-    -0.866025,
-    417.098964,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 89.156
-  },
-  {
-   "bbox": [
-    -136.1648,
-    -73.81,
-    377.5408,
-    -130.5132,
-    -47.6458,
-    383.2919
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -133.339,
-    -59.7475,
-    380.4164
-   ],
-   "component": "LUOSI-2-25_1_2",
-   "mass_g": 0.273,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:3",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -133.338995,
-    -0.0,
-    1.0,
-    0.0,
-    -80.799996,
-    0.5,
-    0.0,
-    -0.866025,
-    380.416371,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 89.156
-  },
-  {
-   "bbox": [
-    -126.8148,
-    -73.81,
-    393.7355,
-    -121.1632,
-    -47.6458,
-    399.4866
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -123.989,
-    -59.7475,
-    396.611
-   ],
-   "component": "LUOSI-2-25_1_2",
-   "mass_g": 0.273,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:4",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -123.988995,
-    -0.0,
-    1.0,
-    0.0,
-    -80.799997,
-    0.5,
-    0.0,
-    -0.866025,
-    396.611046,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 89.156
-  },
-  {
-   "bbox": [
-    -148.986,
-    -72.71,
-    397.7751,
-    -139.7151,
-    -63.29,
-    408.9126
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -144.4865,
-    -69.011,
-    403.459
-   ],
-   "component": "3PIN-1_1",
-   "mass_g": 0.409,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+3PIN-1_1:2",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.5,
-    0.0,
-    -0.866025,
-    -144.350531,
-    0.0,
-    -1.0,
-    -0.0,
-    -69.700002,
-    -0.866025,
-    -0.0,
-    0.5,
-    403.343838,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 133.534
-  },
-  {
-   "bbox": [
-    -141.6566,
-    -57.71,
-    385.2199,
-    -127.969,
-    -55.19,
-    398.9075
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC motor",
-     "material": "STS3215 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -134.8128,
-    -56.45,
-    392.0637
-   ],
-   "component": "CHOUCHENGMR106_3",
-   "mass_g": 0.358,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1+CHOUCHENGMR106_3:2",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    0.866025,
-    0.0,
-    -0.5,
-    -134.81278,
-    0.0,
-    -1.0,
-    0.0,
-    -56.449998,
-    -0.5,
-    -0.0,
-    -0.866025,
-    392.063713,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 116.681
-  },
-  {
-   "bbox": [
-    -171.4298,
-    -80.42,
-    376.2738,
-    -119.8464,
-    -42.9799,
-    420.3536
-   ],
-   "bodies": [],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -147.4531,
-    -61.04,
-    399.7562
-   ],
-   "component": "SCS215_ASM_74_ASM",
-   "mass_g": 60.0,
-   "path": "LEVEL:1+STS3215:3+SCS215_ASM_74_ASM:1",
-   "source_id": null,
-   "source_version": null,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -156.896429,
-    -0.0,
-    1.0,
-    0.0,
-    -52.200004,
-    0.5,
-    0.0,
-    -0.866025,
-    404.813714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 19579.047
-  },
-  {
-   "bbox": [
-    -171.4298,
-    -80.42,
-    376.2738,
-    -119.8464,
-    -42.9799,
-    420.3536
-   ],
-   "bodies": [],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -147.4531,
-    -61.04,
-    399.7562
-   ],
-   "component": "STS3215",
-   "mass_g": 60.0,
-   "path": "LEVEL:1+STS3215:3",
-   "source_id": "urn:adsk.wipprod:dm.lineage:zVdLcx9aQgi-rGq-hnovGQ",
-   "source_version": 3,
-   "transform": [
-    -0.866025,
-    -0.0,
-    -0.5,
-    -156.896429,
-    -0.0,
-    1.0,
-    0.0,
-    -52.200004,
-    0.5,
-    0.0,
-    -0.866025,
-    404.813714,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 19579.047
-  },
-  {
-   "bbox": [
     -182.0219,
-    -83.46,
+    -84.46,
     368.3024,
     -109.2543,
     -38.99,
@@ -10532,15 +9638,15 @@
    ],
    "body_group": "LEVEL:1",
    "com_mm": [
-    -145.4802,
-    -64.2288,
-    398.2226
+    -145.4816,
+    -65.0182,
+    398.2233
    ],
    "component": "Wrist_Servo_Cradle",
-   "mass_g": 17.465,
+   "mass_g": 17.616,
    "path": "LEVEL:1+Wrist_Servo_Cradle:1",
    "source_id": "urn:adsk.wipprod:dm.lineage:VhacO3DgSSSOd4n0O6AktQ",
-   "source_version": 2,
+   "source_version": 3,
    "transform": [
     1.0,
     0.0,
@@ -10560,199 +9666,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 23286.52
-  },
-  {
-   "bbox": [
-    -149.1358,
-    -85.0611,
-    385.327,
-    -145.1158,
-    -71.29,
-    389.347
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "PAN-M2x12 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -147.1228,
-    -80.1197,
-    387.3379
-   ],
-   "component": "PAN-M2x12",
-   "mass_g": 0.3,
-   "path": "LEVEL:1+PAN-M2x12:9",
-   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
-   "source_version": 3,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -147.125788,
-    0.0,
-    0.0,
-    -1.0,
-    -77.45,
-    0.0,
-    1.0,
-    0.0,
-    387.336951,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 44.795
-  },
-  {
-   "bbox": [
-    -138.8858,
-    -85.0611,
-    403.0805,
-    -134.8658,
-    -71.29,
-    407.1005
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "PAN-M2x12 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -136.8728,
-    -80.1197,
-    405.0914
-   ],
-   "component": "PAN-M2x12",
-   "mass_g": 0.3,
-   "path": "LEVEL:1+PAN-M2x12:10",
-   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
-   "source_version": 3,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -136.875788,
-    0.0,
-    0.0,
-    -1.0,
-    -77.45,
-    0.0,
-    1.0,
-    0.0,
-    405.090471,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 44.795
-  },
-  {
-   "bbox": [
-    -170.3101,
-    -85.0611,
-    397.552,
-    -166.2901,
-    -71.29,
-    401.572
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "PAN-M2x12 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -168.2971,
-    -80.1197,
-    399.5629
-   ],
-   "component": "PAN-M2x12",
-   "mass_g": 0.3,
-   "path": "LEVEL:1+PAN-M2x12:11",
-   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
-   "source_version": 3,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -168.300108,
-    0.0,
-    0.0,
-    -1.0,
-    -77.45,
-    0.0,
-    1.0,
-    0.0,
-    399.561951,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 44.795
-  },
-  {
-   "bbox": [
-    -160.0601,
-    -85.0611,
-    415.3055,
-    -156.0401,
-    -71.29,
-    419.3255
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "PAN-M2x12 (catalogue mass)",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "LEVEL:1",
-   "com_mm": [
-    -158.0471,
-    -80.1197,
-    417.3164
-   ],
-   "component": "PAN-M2x12",
-   "mass_g": 0.3,
-   "path": "LEVEL:1+PAN-M2x12:12",
-   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
-   "source_version": 3,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -158.050108,
-    0.0,
-    0.0,
-    -1.0,
-    -77.45,
-    0.0,
-    1.0,
-    0.0,
-    417.315471,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 44.795
+   "volume_mm3": 23487.582
   },
   {
    "bbox": [
@@ -11258,8 +10172,1094 @@
   },
   {
    "bbox": [
+    -171.2643,
+    -55.41,
+    376.4393,
+    -120.012,
+    -45.6196,
+    420.1881
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -148.4245,
+    -49.7433,
+    399.9393
+   ],
+   "component": "SJ-WK00-0021TOPCABINETCASE_104",
+   "mass_g": 13.08,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1+SJ-WK00-0021TOPCABINETCASE_104:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -156.896429,
+    -0.0,
+    1.0,
+    0.0,
+    -53.200004,
+    0.5,
+    0.0,
+    -0.866025,
+    404.813714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 4268.099
+  },
+  {
+   "bbox": [
+    -167.9305,
+    -79.71,
+    394.2372,
+    -144.6124,
+    -49.19,
+    417.5553
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -156.2714,
+    -64.6287,
+    405.8962
+   ],
+   "component": "MOTOR-1723_3_1",
+   "mass_g": 16.198,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1+MOTOR-1723_3_1:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    0.5,
+    -0.0,
+    -0.866025,
+    -156.271424,
+    -0.0,
+    1.0,
+    -0.0,
+    -76.050004,
+    0.866025,
+    0.0,
+    0.5,
+    405.896242,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 5285.832
+  },
+  {
+   "bbox": [
+    -157.855,
+    -67.71,
+    378.7635,
+    -122.3361,
+    -66.49,
+    411.4639
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -139.9415,
+    -67.1,
+    394.8907
+   ],
+   "component": "PCB-CHAZUO_92_2",
+   "mass_g": 1.955,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1+PCB-CHAZUO_92_2:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -156.896429,
+    -0.0,
+    1.0,
+    0.0,
+    -53.200004,
+    0.5,
+    0.0,
+    -0.866025,
+    404.813714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 637.987
+  },
+  {
+   "bbox": [
+    -171.2643,
+    -79.72,
+    376.4393,
+    -120.0119,
+    -45.6196,
+    420.1881
+   ],
+   "bodies": [],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -151.9631,
+    -58.5498,
+    402.7127
+   ],
+   "component": "ASM-_____ASM_5_ASM_14_ASM",
+   "mass_g": 31.233,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+ASM-_____ASM_5_ASM_14_ASM:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -156.896429,
+    -0.0,
+    1.0,
+    0.0,
+    -53.200004,
+    0.5,
+    0.0,
+    -0.866025,
+    404.813714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 10191.919
+  },
+  {
+   "bbox": [
+    -171.4126,
+    -81.41,
+    376.291,
+    -119.8636,
+    -67.29,
+    420.3364
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -145.7761,
+    -74.8278,
+    398.3829
+   ],
+   "component": "SJ-WK00-0023BOTTOMCASE_12",
+   "mass_g": 10.961,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+SJ-WK00-0023BOTTOMCASE_12:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -156.896429,
+    -0.0,
+    1.0,
+    0.0,
+    -53.200004,
+    0.5,
+    0.0,
+    -0.866025,
+    404.813714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 3576.759
+  },
+  {
+   "bbox": [
+    -171.4161,
+    -68.31,
+    376.2875,
+    -119.8601,
+    -54.39,
+    420.34
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -144.1293,
+    -61.4659,
+    397.4983
+   ],
+   "component": "SJ-WK00-0022MIDDLECASE_68",
+   "mass_g": 8.637,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+SJ-WK00-0022MIDDLECASE_68:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -156.896429,
+    -0.0,
+    1.0,
+    0.0,
+    -53.200004,
+    0.5,
+    0.0,
+    -0.866025,
+    404.813714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 2818.243
+  },
+  {
+   "bbox": [
+    -171.0009,
+    -73.31,
+    396.9029,
+    -165.3493,
+    -47.1458,
+    402.654
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -168.1751,
+    -59.2475,
+    399.7785
+   ],
+   "component": "LUOSI-2-25_1_2",
+   "mass_g": 0.273,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -168.175108,
+    -0.0,
+    1.0,
+    0.0,
+    -80.300006,
+    0.5,
+    0.0,
+    -0.866025,
+    399.778456,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 89.156
+  },
+  {
+   "bbox": [
+    -153.986,
+    -73.71,
+    389.1148,
+    -144.7151,
+    -64.29,
+    400.2524
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -149.4865,
+    -70.011,
+    394.7987
+   ],
+   "component": "3PIN-1_1",
+   "mass_g": 0.409,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+3PIN-1_1:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.5,
+    0.0,
+    -0.866025,
+    -149.350531,
+    0.0,
+    -1.0,
+    -0.0,
+    -70.700001,
+    -0.866025,
+    -0.0,
+    0.5,
+    394.683584,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 133.534
+  },
+  {
+   "bbox": [
+    -141.6566,
+    -52.01,
+    385.2199,
+    -127.969,
+    -49.49,
+    398.9075
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -134.8128,
+    -50.75,
+    392.0637
+   ],
+   "component": "CHOUCHENGMR106_3",
+   "mass_g": 0.358,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+CHOUCHENGMR106_3:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -134.812781,
+    -0.0,
+    1.0,
+    0.0,
+    -50.749998,
+    0.5,
+    0.0,
+    -0.866025,
+    392.063714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 116.681
+  },
+  {
+   "bbox": [
+    -146.6546,
+    -66.31,
+    380.2231,
+    -122.971,
+    -44.79,
+    403.9043
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -134.8222,
+    -54.9171,
+    392.0472
+   ],
+   "component": "OUTPUTGEAR_20",
+   "mass_g": 2.475,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+OUTPUTGEAR_20:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.5,
+    0.0,
+    -134.81278,
+    -0.0,
+    0.0,
+    -1.0,
+    -58.499998,
+    0.5,
+    -0.866025,
+    -0.0,
+    392.063712,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 807.677
+  },
+  {
+   "bbox": [
+    -148.4525,
+    -48.51,
+    378.424,
+    -121.173,
+    -43.9899,
+    405.7035
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -134.8128,
+    -45.455,
+    392.0637
+   ],
+   "component": "FK-AP-019-25T_11",
+   "mass_g": 2.295,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+FK-AP-019-25T_11:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.5,
+    0.0,
+    -178.62666,
+    -0.0,
+    0.0,
+    -1.0,
+    -79.624007,
+    0.5,
+    -0.866025,
+    -0.0,
+    394.381129,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 748.964
+  },
+  {
+   "bbox": [
+    -148.4525,
+    -80.735,
+    378.4239,
+    -121.173,
+    -77.49,
+    405.7035
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -134.8128,
+    -79.4634,
+    392.0638
+   ],
+   "component": "WJ-DP00-0002-FK-AP-020_7",
+   "mass_g": 1.773,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+WJ-DP00-0002-FK-AP-020_7:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.5,
+    0.0,
+    -178.626662,
+    -0.0,
+    0.0,
+    -1.0,
+    -69.124007,
+    0.5,
+    -0.866025,
+    -0.0,
+    394.381131,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 578.431
+  },
+  {
+   "bbox": [
+    -161.0009,
+    -73.31,
+    414.2234,
+    -155.3493,
+    -47.1458,
+    419.9745
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -158.1751,
+    -59.2475,
+    417.099
+   ],
+   "component": "LUOSI-2-25_1_2",
+   "mass_g": 0.273,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:2",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -158.175107,
+    -0.0,
+    1.0,
+    0.0,
+    -80.300007,
+    0.5,
+    0.0,
+    -0.866025,
+    417.098964,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 89.156
+  },
+  {
+   "bbox": [
+    -136.1648,
+    -74.81,
+    377.5408,
+    -130.5132,
+    -48.6458,
+    383.2919
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -133.339,
+    -60.7475,
+    380.4164
+   ],
+   "component": "LUOSI-2-25_1_2",
+   "mass_g": 0.273,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:3",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -133.338995,
+    -0.0,
+    1.0,
+    0.0,
+    -81.799996,
+    0.5,
+    0.0,
+    -0.866025,
+    380.416371,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 89.156
+  },
+  {
+   "bbox": [
+    -126.8148,
+    -74.81,
+    393.7355,
+    -121.1632,
+    -48.6458,
+    399.4866
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -123.989,
+    -60.7475,
+    396.611
+   ],
+   "component": "LUOSI-2-25_1_2",
+   "mass_g": 0.273,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+LUOSI-2-25_1_2:4",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -123.988995,
+    -0.0,
+    1.0,
+    0.0,
+    -81.799997,
+    0.5,
+    0.0,
+    -0.866025,
+    396.611046,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 89.156
+  },
+  {
+   "bbox": [
+    -148.986,
+    -73.71,
+    397.7751,
+    -139.7151,
+    -64.29,
+    408.9126
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -144.4865,
+    -70.011,
+    403.459
+   ],
+   "component": "3PIN-1_1",
+   "mass_g": 0.409,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+3PIN-1_1:2",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.5,
+    0.0,
+    -0.866025,
+    -144.350531,
+    0.0,
+    -1.0,
+    -0.0,
+    -70.700002,
+    -0.866025,
+    -0.0,
+    0.5,
+    403.343838,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 133.534
+  },
+  {
+   "bbox": [
+    -141.6566,
+    -58.71,
+    385.2199,
+    -127.969,
+    -56.19,
+    398.9075
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC motor",
+     "material": "STS3215 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -134.8128,
+    -57.45,
+    392.0637
+   ],
+   "component": "CHOUCHENGMR106_3",
+   "mass_g": 0.358,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1+CHOUCHENGMR106_3:2",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    0.866025,
+    0.0,
+    -0.5,
+    -134.81278,
+    0.0,
+    -1.0,
+    0.0,
+    -57.449998,
+    -0.5,
+    -0.0,
+    -0.866025,
+    392.063713,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 116.681
+  },
+  {
+   "bbox": [
+    -171.4298,
+    -81.42,
+    376.2738,
+    -119.8464,
+    -43.9799,
+    420.3536
+   ],
+   "bodies": [],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -147.4531,
+    -62.04,
+    399.7562
+   ],
+   "component": "SCS215_ASM_74_ASM",
+   "mass_g": 60.0,
+   "path": "LEVEL:1+STS3215:6+SCS215_ASM_74_ASM:1",
+   "source_id": null,
+   "source_version": null,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -156.896429,
+    -0.0,
+    1.0,
+    0.0,
+    -53.200004,
+    0.5,
+    0.0,
+    -0.866025,
+    404.813714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 19579.047
+  },
+  {
+   "bbox": [
+    -171.4298,
+    -81.42,
+    376.2738,
+    -119.8464,
+    -43.9799,
+    420.3536
+   ],
+   "bodies": [],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -147.4531,
+    -62.04,
+    399.7562
+   ],
+   "component": "STS3215",
+   "mass_g": 60.0,
+   "path": "LEVEL:1+STS3215:6",
+   "source_id": "urn:adsk.wipprod:dm.lineage:zVdLcx9aQgi-rGq-hnovGQ",
+   "source_version": 3,
+   "transform": [
+    -0.866025,
+    -0.0,
+    -0.5,
+    -156.896429,
+    -0.0,
+    1.0,
+    0.0,
+    -53.200004,
+    0.5,
+    0.0,
+    -0.866025,
+    404.813714,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 19579.047
+  },
+  {
+   "bbox": [
+    -149.1358,
+    -86.0611,
+    385.327,
+    -145.1158,
+    -72.29,
+    389.347
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "PAN-M2x12 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -147.1228,
+    -81.1197,
+    387.3379
+   ],
+   "component": "PAN-M2x12",
+   "mass_g": 0.3,
+   "path": "LEVEL:1+PAN-M2x12:17",
+   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
+   "source_version": 3,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -147.125788,
+    0.0,
+    0.0,
+    -1.0,
+    -78.45,
+    0.0,
+    1.0,
+    0.0,
+    387.336951,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 44.795
+  },
+  {
+   "bbox": [
+    -138.8858,
+    -86.0611,
+    403.0805,
+    -134.8658,
+    -72.29,
+    407.1005
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "PAN-M2x12 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -136.8728,
+    -81.1197,
+    405.0914
+   ],
+   "component": "PAN-M2x12",
+   "mass_g": 0.3,
+   "path": "LEVEL:1+PAN-M2x12:18",
+   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
+   "source_version": 3,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -136.875788,
+    0.0,
+    0.0,
+    -1.0,
+    -78.45,
+    0.0,
+    1.0,
+    0.0,
+    405.090471,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 44.795
+  },
+  {
+   "bbox": [
+    -170.3101,
+    -86.0611,
+    397.552,
+    -166.2901,
+    -72.29,
+    401.572
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "PAN-M2x12 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -168.2971,
+    -81.1197,
+    399.5629
+   ],
+   "component": "PAN-M2x12",
+   "mass_g": 0.3,
+   "path": "LEVEL:1+PAN-M2x12:19",
+   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
+   "source_version": 3,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -168.300108,
+    0.0,
+    0.0,
+    -1.0,
+    -78.45,
+    0.0,
+    1.0,
+    0.0,
+    399.561951,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 44.795
+  },
+  {
+   "bbox": [
+    -160.0601,
+    -86.0611,
+    415.3055,
+    -156.0401,
+    -72.29,
+    419.3255
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "PAN-M2x12 (catalogue mass)",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "LEVEL:1",
+   "com_mm": [
+    -158.0471,
+    -81.1197,
+    417.3164
+   ],
+   "component": "PAN-M2x12",
+   "mass_g": 0.3,
+   "path": "LEVEL:1+PAN-M2x12:20",
+   "source_id": "urn:adsk.wipprod:dm.lineage:KYhiKBSHTKan5gwdf7Tnwg",
+   "source_version": 3,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -158.050108,
+    0.0,
+    0.0,
+    -1.0,
+    -78.45,
+    0.0,
+    1.0,
+    0.0,
+    417.315471,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 44.795
+  },
+  {
+   "bbox": [
     -182.0319,
-    -85.0711,
+    -86.0711,
     368.2924,
     -109.2443,
     -25.48,
@@ -11268,12 +11268,12 @@
    "bodies": [],
    "body_group": "LEVEL:1",
    "com_mm": [
-    -144.381,
-    -55.662,
-    401.8197
+    -144.3828,
+    -56.3877,
+    401.8147
    ],
    "component": "LEVEL",
-   "mass_g": 105.132,
+   "mass_g": 105.283,
    "path": "LEVEL:1",
    "source_id": null,
    "source_version": null,
@@ -11296,7 +11296,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 54278.084
+   "volume_mm3": 54479.146
   },
   {
    "bbox": [
@@ -11349,10 +11349,10 @@
   {
    "bbox": [
     -146.8228,
-    -43.01,
+    -44.01,
     380.0537,
     -122.8028,
-    -40.99,
+    -41.99,
     404.0737
    ],
    "bodies": [
@@ -11365,14 +11365,14 @@
    "body_group": "GRIPPER:1",
    "com_mm": [
     -134.8052,
-    -42.0,
+    -43.0,
     392.0637
    ],
    "component": "Wrist_Shaft_Coupler",
    "mass_g": 2.103,
    "path": "GRIPPER:1+Wrist_Shaft_Coupler:1",
    "source_id": "urn:adsk.wipprod:dm.lineage:QOkekBygRp6UGzp6i6Ko4g",
-   "source_version": 2,
+   "source_version": 3,
    "transform": [
     1.0,
     0.0,
@@ -11393,198 +11393,6 @@
    ],
    "visible": true,
    "volume_mm3": 779.057
-  },
-  {
-   "bbox": [
-    -132.723,
-    -46.1473,
-    394.1535,
-    -127.003,
-    -39.34,
-    399.8735
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "Steel",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -129.8617,
-    -41.9659,
-    397.0136
-   ],
-   "component": "BHCS_M3x5",
-   "mass_g": 0.433,
-   "path": "GRIPPER:1+BHCS_M3x5:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
-   "source_version": 2,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -129.863028,
-    0.0,
-    0.0,
-    1.0,
-    -43.5,
-    0.0,
-    -1.0,
-    0.0,
-    397.013461,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 55.161
-  },
-  {
-   "bbox": [
-    -142.6225,
-    -46.1473,
-    394.1535,
-    -136.9025,
-    -39.34,
-    399.8735
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "Steel",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -139.7612,
-    -41.9659,
-    397.0136
-   ],
-   "component": "BHCS_M3x5",
-   "mass_g": 0.433,
-   "path": "GRIPPER:1+BHCS_M3x5:2",
-   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
-   "source_version": 2,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -139.762528,
-    0.0,
-    0.0,
-    1.0,
-    -43.5,
-    0.0,
-    -1.0,
-    0.0,
-    397.013461,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 55.161
-  },
-  {
-   "bbox": [
-    -142.6225,
-    -46.1473,
-    384.254,
-    -136.9025,
-    -39.34,
-    389.974
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "Steel",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -139.7612,
-    -41.9659,
-    387.1141
-   ],
-   "component": "BHCS_M3x5",
-   "mass_g": 0.433,
-   "path": "GRIPPER:1+BHCS_M3x5:3",
-   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
-   "source_version": 2,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -139.762528,
-    0.0,
-    0.0,
-    1.0,
-    -43.5,
-    0.0,
-    -1.0,
-    0.0,
-    387.113961,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 55.161
-  },
-  {
-   "bbox": [
-    -132.723,
-    -46.1473,
-    384.254,
-    -127.003,
-    -39.34,
-    389.974
-   ],
-   "bodies": [
-    {
-     "appearance": "Opaque(192,192,192)",
-     "material": "Steel",
-     "name": "Body1"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -129.8617,
-    -41.9659,
-    387.1141
-   ],
-   "component": "BHCS_M3x5",
-   "mass_g": 0.433,
-   "path": "GRIPPER:1+BHCS_M3x5:4",
-   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
-   "source_version": 2,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -129.863028,
-    0.0,
-    0.0,
-    1.0,
-    -43.5,
-    0.0,
-    -1.0,
-    0.0,
-    387.113961,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 55.161
   },
   {
    "bbox": [
@@ -12020,6 +11828,54 @@
   },
   {
    "bbox": [
+    -146.8228,
+    21.99,
+    361.0537,
+    -76.8028,
+    25.01,
+    429.0737
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC cf",
+     "material": "CF plate 3K",
+     "name": "Clevis_R_CF3"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -107.9823,
+    23.5,
+    394.9514
+   ],
+   "component": "Clevis_R_CF3",
+   "mass_g": 18.097,
+   "path": "GRIPPER:1+Clevis_R_CF3:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:BSumk09mSdyNm_HNWyDLbw",
+   "source_version": 3,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -134.812778,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    392.063711,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 11675.742
+  },
+  {
+   "bbox": [
     -117.6728,
     18.8527,
     369.2037,
@@ -12401,6 +12257,54 @@
    ],
    "visible": true,
    "volume_mm3": 56.382
+  },
+  {
+   "bbox": [
+    -126.2728,
+    -22.01,
+    365.0537,
+    -74.8028,
+    22.01,
+    427.0737
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC pla",
+     "material": "PETG-CF print (effective)",
+     "name": "Roll_Housing"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -95.9648,
+    -0.0,
+    392.4725
+   ],
+   "component": "Roll_Housing",
+   "mass_g": 27.493,
+   "path": "GRIPPER:1+Roll_Housing:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:A9aSUxOfT3SbtlkV7AdlYQ",
+   "source_version": 6,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -134.812778,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    392.063711,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 36657.695
   },
   {
    "bbox": [
@@ -13490,150 +13394,6 @@
   },
   {
    "bbox": [
-    -126.2728,
-    -22.01,
-    365.0537,
-    -74.8028,
-    22.01,
-    427.0737
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC pla",
-     "material": "PETG-CF print (effective)",
-     "name": "Roll_Housing"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -97.0359,
-    -0.0,
-    392.6619
-   ],
-   "component": "Roll_Housing",
-   "mass_g": 28.555,
-   "path": "GRIPPER:1+Roll_Housing:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:A9aSUxOfT3SbtlkV7AdlYQ",
-   "source_version": 5,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -134.812778,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    392.063711,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 38073.695
-  },
-  {
-   "bbox": [
-    -139.8228,
-    -43.01,
-    387.0537,
-    -129.8028,
-    27.01,
-    397.0737
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC steel",
-     "material": "Steel 7.85",
-     "name": "Wrist_Shaft_D10x70"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -134.8382,
-    -6.8343,
-    392.0637
-   ],
-   "component": "Wrist_Shaft_D10x70",
-   "mass_g": 41.047,
-   "path": "GRIPPER:1+Wrist_Shaft_D10x70:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ",
-   "source_version": 3,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -134.812778,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    392.063711,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 5228.879
-  },
-  {
-   "bbox": [
-    -146.8228,
-    21.99,
-    361.0537,
-    -76.8028,
-    25.01,
-    429.0737
-   ],
-   "bodies": [
-    {
-     "appearance": "ARC cf",
-     "material": "CF plate 3K",
-     "name": "Clevis_R_CF3"
-    }
-   ],
-   "body_group": "GRIPPER:1",
-   "com_mm": [
-    -107.9823,
-    23.5,
-    394.9514
-   ],
-   "component": "Clevis_R_CF3",
-   "mass_g": 18.097,
-   "path": "GRIPPER:1+Clevis_R_CF3:1",
-   "source_id": "urn:adsk.wipprod:dm.lineage:BSumk09mSdyNm_HNWyDLbw",
-   "source_version": 3,
-   "transform": [
-    1.0,
-    0.0,
-    0.0,
-    -134.812778,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    392.063711,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "visible": true,
-   "volume_mm3": 11675.742
-  },
-  {
-   "bbox": [
     -78.8328,
     -13.51,
     373.5537,
@@ -13687,8 +13447,248 @@
   },
   {
    "bbox": [
+    -132.723,
+    -47.1473,
+    394.1535,
+    -127.003,
+    -40.34,
+    399.8735
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "Steel",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -129.8617,
+    -42.9659,
+    397.0136
+   ],
+   "component": "BHCS_M3x5",
+   "mass_g": 0.433,
+   "path": "GRIPPER:1+BHCS_M3x5:9",
+   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
+   "source_version": 2,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -129.863028,
+    0.0,
+    0.0,
+    1.0,
+    -44.5,
+    0.0,
+    -1.0,
+    0.0,
+    397.013461,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 55.161
+  },
+  {
+   "bbox": [
+    -142.6225,
+    -47.1473,
+    394.1535,
+    -136.9025,
+    -40.34,
+    399.8735
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "Steel",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -139.7612,
+    -42.9659,
+    397.0136
+   ],
+   "component": "BHCS_M3x5",
+   "mass_g": 0.433,
+   "path": "GRIPPER:1+BHCS_M3x5:10",
+   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
+   "source_version": 2,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -139.762528,
+    0.0,
+    0.0,
+    1.0,
+    -44.5,
+    0.0,
+    -1.0,
+    0.0,
+    397.013461,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 55.161
+  },
+  {
+   "bbox": [
+    -142.6225,
+    -47.1473,
+    384.254,
+    -136.9025,
+    -40.34,
+    389.974
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "Steel",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -139.7612,
+    -42.9659,
+    387.1141
+   ],
+   "component": "BHCS_M3x5",
+   "mass_g": 0.433,
+   "path": "GRIPPER:1+BHCS_M3x5:11",
+   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
+   "source_version": 2,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -139.762528,
+    0.0,
+    0.0,
+    1.0,
+    -44.5,
+    0.0,
+    -1.0,
+    0.0,
+    387.113961,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 55.161
+  },
+  {
+   "bbox": [
+    -132.723,
+    -47.1473,
+    384.254,
+    -127.003,
+    -40.34,
+    389.974
+   ],
+   "bodies": [
+    {
+     "appearance": "Opaque(192,192,192)",
+     "material": "Steel",
+     "name": "Body1"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -129.8617,
+    -42.9659,
+    387.1141
+   ],
+   "component": "BHCS_M3x5",
+   "mass_g": 0.433,
+   "path": "GRIPPER:1+BHCS_M3x5:12",
+   "source_id": "urn:adsk.wipprod:dm.lineage:YLDfdSSpRsmUxi4FYQJ7_A",
+   "source_version": 2,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -129.863028,
+    0.0,
+    0.0,
+    1.0,
+    -44.5,
+    0.0,
+    -1.0,
+    0.0,
+    387.113961,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 55.161
+  },
+  {
+   "bbox": [
+    -139.8228,
+    -44.01,
+    387.0537,
+    -129.8028,
+    27.01,
+    397.0737
+   ],
+   "bodies": [
+    {
+     "appearance": "ARC steel",
+     "material": "Steel 7.85",
+     "name": "Wrist_Shaft_D10x71"
+    }
+   ],
+   "body_group": "GRIPPER:1",
+   "com_mm": [
+    -134.8391,
+    -7.3293,
+    392.0637
+   ],
+   "component": "Wrist_Shaft_D10x71",
+   "mass_g": 41.652,
+   "path": "GRIPPER:1+Wrist_Shaft_D10x71:1",
+   "source_id": "urn:adsk.wipprod:dm.lineage:4ooIUXh0TH-jWZ6I2j2XeQ",
+   "source_version": 5,
+   "transform": [
+    1.0,
+    0.0,
+    0.0,
+    -134.812778,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    392.063711,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "visible": true,
+   "volume_mm3": 5305.951
+  },
+  {
+   "bbox": [
     -146.8328,
-    -46.1573,
+    -47.1573,
     361.0437,
     -74.7828,
     27.02,
@@ -13697,12 +13697,12 @@
    "bodies": [],
    "body_group": "GRIPPER:1",
    "com_mm": [
-    -110.3214,
-    -2.427,
-    395.9582
+    -110.3188,
+    -2.5897,
+    395.936
    ],
    "component": "GRIPPER",
-   "mass_g": 182.967,
+   "mass_g": 182.51,
    "path": "GRIPPER:1",
    "source_id": null,
    "source_version": null,
@@ -13725,7 +13725,7 @@
     1.0
    ],
    "visible": true,
-   "volume_mm3": 89282.368
+   "volume_mm3": 87943.439
   },
   {
    "bbox": [
@@ -18171,13 +18171,13 @@
  "summary": {
   "document": "ARC Arm Rev B",
   "document_id": "urn:adsk.wipprod:dm.lineage:cGWSAxvSQQaYddhXmTl3HA",
-  "document_version": 38,
-  "exported": "2026-11-29T18:17:33",
+  "document_version": 41,
+  "exported": "2026-12-04T10:48:30",
   "joints": 23,
   "motion_links": 0,
   "occurrences": 358,
   "parts": 116,
   "revision": "rev_b",
-  "total_mass_g": 2019.8
+  "total_mass_g": 2019.4
  }
 }
