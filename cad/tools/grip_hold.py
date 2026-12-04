@@ -112,6 +112,31 @@ def check(obj, load, jaw, mu):
                 sf_stall=f_stall / f_req if f_req else float("inf"))
 
 
+def spring_wind():
+    """opening spring at the tightest grip (the pipe): (wind deg, within its 90 deg and rated torque)."""
+    wind = SP["preload_deg"] + math.degrees(theta(112.0) - theta(2 * O_PIPE))
+    return wind, wind <= 90.0 + 1e-6 and SP["rate_Nm_per_deg"] * wind <= SP["max_torque_Nm"] + 1e-9
+
+
+def evaluate(G, mu):
+    """rows (donut and pipe, at MU mu and the 0.3 low case), spring (wind, ok) and the status for grasp loads G.
+    PASS: the margin is within the servo's continuous rating. WARN: the margin needs short-duty torque above rated
+    (still >= SF_STALL x the need at stall): a thermal bench test. FAIL: not even the stall torque gives SF_STALL."""
+    rows, ok = [], True
+    for obj, jaw in (("donut", 100.0), ("pipe", 2 * O_PIPE)):
+        for m in (mu, 0.3):
+            r = check(obj, G[obj], jaw, m)
+            rows.append(r)
+            if m == mu:
+                ok &= r["sf_rated"] >= SF_RATED and r["sf_stall"] >= SF_STALL
+    wind, spring_ok = spring_wind()
+    ok &= spring_ok
+    d = [r for r in rows if r["mu"] == mu]
+    status = "PASS" if ok else ("WARN" if spring_ok and all(r["sf_stall"] >= SF_STALL and r["sf_rated"] >= 1.0 for r in d)
+                                else "FAIL")
+    return rows, (wind, spring_ok), status
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mu", type=float, default=MU_DESIGN)
@@ -125,13 +150,7 @@ def main():
            "pass SF >= %.1f at RATED servo torque and >= %.1f at STALL" % (a.mu, SF_RATED, SF_STALL),
            "source: %s (per-phase peaks after the %.2f s attach transient; field-contact samples excluded)" % (os.path.relpath(run, os.path.dirname(CAD)),
                                                                     G["donut"]["settle_s"]), ""]
-    rows, ok = [], True
-    for obj, jaw in (("donut", 100.0), ("pipe", 2 * O_PIPE)):
-        for mu in (a.mu, 0.3):
-            r = check(obj, G[obj], jaw, mu)
-            rows.append(r)
-            if mu == a.mu:
-                ok &= r["sf_rated"] >= SF_RATED and r["sf_stall"] >= SF_STALL
+    rows, (wind, spring_ok), status = evaluate(G, a.mu)
     for r in rows:
         tag = "design" if r["mu"] == a.mu else "low-friction case"
         out.append("%s, jaw %.1f, MU %.2f (%s)" % (r["obj"], r["jaw"], r["mu"], tag))
@@ -141,12 +160,9 @@ def main():
         out.append("  clamp available: %.1f N at rated (%.2f N*m, spring takes %.3f), %.1f N at stall -> SF %.2f rated, %.2f stall"
                    % (r["F_rated"], SV["rated_Nm"], r["spring_Nm"], r["F_stall"], r["sf_rated"], r["sf_stall"]))
     t_open = SP["rate_Nm_per_deg"] * SP["preload_deg"]
-    wind = SP["preload_deg"] + math.degrees(theta(112.0) - theta(2 * O_PIPE))   # tightest grip: the pipe
-    spring_ok = wind <= 90.0 + 1e-6 and SP["rate_Nm_per_deg"] * wind <= SP["max_torque_Nm"] + 1e-9
-    out += ["", "opening spring %s: %.3f N*m at full open (must beat the unpowered servo back-drive: bench-measure it); "
+    out += ["","opening spring %s: %.3f N*m at full open (must beat the unpowered servo back-drive: bench-measure it); "
             "wound %.0f deg at the pipe grip (limit 90 deg, %.3f N*m): %s"
             % (SP["pn"], t_open, wind, SP["max_torque_Nm"], "ok" if spring_ok else "OVER-WOUND")]
-    ok &= spring_ok
     txt = "\n".join(out) + "\n"
     path = os.path.join(params.out_dir(), "grip_hold.txt")
     open(path, "w", encoding="utf-8").write(txt)
@@ -154,10 +170,6 @@ def main():
     json.dump(rows, open(js, "w", encoding="utf-8"), indent=1)
     print(txt)
     d = [r for r in rows if r["mu"] == a.mu]
-    # PASS: margin within the servo's continuous rating. WARN: the margin needs short-duty torque above rated (still
-    # >= SF_STALL x the need at stall): a thermal bench test. FAIL: not even the stall torque gives SF_STALL.
-    status = "PASS" if ok else ("WARN" if spring_ok and all(r["sf_stall"] >= SF_STALL and r["sf_rated"] >= 1.0 for r in d)
-                                else "FAIL")
     params.record("grip_hold", status, [path, js, run], "; ".join(
         "%s SF %.1f rated / %.1f stall" % (r["obj"], r["sf_rated"], r["sf_stall"]) for r in d) + " (MU %.2f)" % a.mu)
     print("GRIP HOLD:", status)

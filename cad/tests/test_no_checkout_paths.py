@@ -89,7 +89,7 @@ files = [f for f in B.py_files() if f != SELF and not any(fnmatch.fnmatch(f, g) 
 files.append("cad/tools/bloat_report.py")              # B.py_files() leaves out its own source; check it too
 real = []
 for f in sorted(set(files)):
-    real += findings(f, open(os.path.join(B.ROOT, f), encoding="utf-8", errors="replace").read())
+    real += findings(f, open(os.path.join(B.ROOT, f), encoding="utf-8-sig", errors="replace").read())
 for p, ln, txt in real:
     fails.append("1: %s:%d names %s; resolve the repo from __file__" % (p, ln, txt))
 if len(files) < 30:

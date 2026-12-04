@@ -89,7 +89,7 @@ class Module:
 
     def __init__(self, path, src=None):
         self.path = path
-        self.src = src if src is not None else open(os.path.join(ROOT, path), encoding="utf-8", errors="replace").read()
+        self.src = src if src is not None else open(os.path.join(ROOT, path), encoding="utf-8-sig", errors="replace").read()
         self.lines = self.src.splitlines()
         try:
             self.tree = ast.parse(self.src)

@@ -3,8 +3,6 @@
 run_jaw("list") inspects the stock or finished block; run_jaw("apply") edits original stock.
 All sketch expressions are in the left-jaw convention. Reflection is applied to Y only.
 """
-import math
-
 import adsk.core as C
 import adsk.fusion as F
 
