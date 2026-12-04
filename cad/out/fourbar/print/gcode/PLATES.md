@@ -49,17 +49,15 @@ Each plate's `*_preview/` folder holds the slicer's first-layer, top and isometr
 
 ## 2026-12-04: overlap fixes (reprint) and fit coupons
 - **Reprint (the full interference check found them clashing):** `Roll_Housing` (back wall cut through in the forearm plates' layers), `Wrist_Servo_Cradle` (J3 servo 1 mm outboard: pillars 1 mm longer), `Wrist_Shaft_Coupler` (1 mm outboard), `Wrist_Shaft_D10x71` (was D10x70: D10 now under the wrist hub bearing's whole race), `Sleeve_E_outer` (4 mm, was 5).
-- **Print first:** the fit coupons in `../coupons/` (`coupons.csv` says what each one tests). They are exempt from the print gate; the arm STLs are written only when `../GATE.md` says PASS.
-- **Sliced 2026-12-04 (gate PASS, inputs 7f792d76cb52):** home printers. Settings: 3 walls, 25 % gyroid, tree(auto) supports, 5 mm brim, Textured PEI. Coupons print in the same orientation as their part. All four are uploaded; filament tracking checked each one against the loaded spool (K2 s1 PETG, K1 SE s2 PLA).
+- **Fit coupons** (`../coupons/`, `coupons.csv` says what each one tests) ride on the same plate as their parts: one plate per printer. They are exempt from the print gate; the arm STLs are written only when `../GATE.md` says PASS.
+- **Sliced 2026-12-04 (gate PASS, inputs 7f792d76cb52):** home printers, one plate each. Settings: 3 walls, 25 % gyroid, tree(auto) supports, 5 mm brim, Textured PEI. Both are uploaded; filament tracking checked each against the loaded spool (K2 s1 PETG, K1 SE s2 PLA). For a prototype the material split doesn't matter.
 
 | G-code | Parts | Time | Filament | Status |
 |---|---|---|---|---|
-| `plate20a_coupons_K2_PETG.gcode` | Roll_Housing D27 (6704) seat coupon, Roll_Housing clevis insert, Wrist_Servo_Cradle insert, all flat with the bore vertical (0.20 Standard K2) | 12m | 3.5 g | Uploaded to `k2-home` |
-| `plate20b_housing_cradle_K2_PETG.gcode` | `Roll_Housing` on its rear face (y +90°): D27 seat axis vertical, so the bearing bore prints round; `Wrist_Servo_Cradle` pillars up (x +90°) | 3h 8m | 74.4 g | Uploaded to `k2-home`, after the coupons fit |
+| `plate20_housing_cradle_coupons_K2_PETG.gcode` | `Roll_Housing` on its rear face (y +90°: D27 seat axis vertical, the bearing bore prints round), `Wrist_Servo_Cradle` pillars up (x +90°), and its coupons flat: D27 (6704) seat, clevis insert, cradle insert (0.20 Standard K2) | 3h 17m | 77.8 g | Uploaded to `k2-home` |
+| `plate21_shaft_coupler_sleeve_coupons_K1SE_PLA.gcode` | `Wrist_Shaft_D10x71` upright, D10 end down (no supports); `Wrist_Shaft_Coupler` and `Sleeve_E_outer` flat; coupons: shaft D10 on the 6700, D6 in the coupler, D10 in Clevis_L, coupler D6 bore (0.16 Optimal K1 SE) | 57m | 6.8 g | Uploaded to `k1se-home` |
 
 Orientation rule: bearing seats and shafts print with their axis vertical, and round parts never stand on their rim. A first slice stood the housing in its body frame (D27 axis horizontal) and stood its coupons on their rims to match; that was wrong and was replaced before printing. The housing's clevis insert holes now run horizontal, so their coupon (flat) only checks the nominal bore.
-| `plate21a_coupons_K1SE_PLA.gcode` | Wrist shaft D10 on the 6700, D6 in the coupler, D10 in Clevis_L; coupler D6 bore; all upright (0.16 Optimal K1 SE) | 10m | 1.4 g | Uploaded to `k1se-home` |
-| `plate21b_shaft_coupler_sleeve_K1SE_PLA.gcode` | `Wrist_Shaft_D10x71` upright, D10 end down (no supports); `Wrist_Shaft_Coupler`, `Sleeve_E_outer` flat | 52m | 5.4 g | Uploaded to `k1se-home`, after the coupons fit |
 
 ## Remaining Un-Sliced Parts
 None: every STL is on a plate. `Forearm_R_CF3_A`, `Pad_L/R` and the 9 small parts printed on plate 12 (`k1se-home`); two small round parts separated slightly and need a quick reprint. Bond 1.6 mm (1/16 in) solid neoprene (3M 300LSE transfer tape or CA) on each pad's R50 arc and both V flanks after printing (`Grip_Rubber_L/R` in the BOM).
