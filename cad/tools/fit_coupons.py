@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Fit coupons: a small print of every fit in the arm, cut from the real part geometry, printed before the parts.
+Fit coupons: a small print of every fit in the arm, cut from the real part geometry, printed on the same plate as the parts they test.
 
     python -I cad/tools/run.py cad/tools/export_print.py --coupons      (writes them; no print gate needed)
 
