@@ -33,13 +33,18 @@ def scan(shape):
     return H.scan_part(types.SimpleNamespace(name=PART, vis=shape))[0]
 
 
-def on_axis(row, g):
+def coaxial(row, g):
     """True if the row's hole centre lies on hole g's axis (OCC may move the centre along it after a cut)."""
     m = re.search(r"at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\)", row)
     if not m:
         return False
     d = App.Vector(*map(float, m.groups())) - g["centre"]
-    return (d - g["axis"] * d.dot(g["axis"])).Length < 0.1 and abs(float(row.split(" D")[1].split()[0]) - 2 * g["r"]) < 0.05
+    return (d - g["axis"] * d.dot(g["axis"])).Length < 0.1
+
+
+def on_axis(row, g):
+    """True if the row is hole g: on its axis and of its diameter."""
+    return coaxial(row, g) and abs(float(row.split(" D")[1].split()[0]) - 2 * g["r"]) < 0.05
 
 
 rows0 = scan(base)
@@ -83,7 +88,9 @@ for case, shape, want in CASES:
     print("  %-10s -> %s  (want %s)" % (case, ",".join(got), want or "none"))
     if mine != ([want] if want else []):
         fails.append("%s: hole gave %s, want %s" % (case, got, want or "none"))
-    if want is None and any(x.startswith("BROKEN") for x in rows if x not in rows0):
+    # a narrower coaxial step of the same bore (Jaw_Block_L's D4.1/D4.0 pin bore since 2026-11-29) is truly opened by
+    # a slot as wide as the D4.1 running the part's length: not the tangent end this case is about (TI-055)
+    if want is None and any(x.startswith("BROKEN") for x in rows if x not in rows0 and not coaxial(x, g)):
         fails.append("%s: the tangent slot end was reported as a breakout" % case)
 
 print("TEST %s: check_holes BROKEN / WARN / FAIL / tangent slot on %s%s"

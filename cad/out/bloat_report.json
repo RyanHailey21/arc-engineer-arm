@@ -1,22 +1,5 @@
 {
- "findings": [
-  {
-   "kind": "unused-import",
-   "path": "cad/tools/fit_coupons.py",
-   "line": 20,
-   "name": "math",
-   "detail": "`math` imported, never used",
-   "id": "unused-import:cad/tools/fit_coupons.py:math"
-  },
-  {
-   "kind": "unused-import",
-   "path": "cad/tools/fit_coupons.py",
-   "line": 21,
-   "name": "os",
-   "detail": "`os` imported, never used",
-   "id": "unused-import:cad/tools/fit_coupons.py:os"
-  }
- ],
+ "findings": [],
  "kept": [
   {
    "kind": "dead-def",
@@ -109,42 +92,6 @@
    "detail": "catalogue key `PIN-D4x20`: no part uses it as its src",
    "id": "orphan-catalogue:cad/data/catalogue.toml:PIN-D4x20",
    "kept": "used only by frozen/release code: cad/fab/make_procurement.py"
-  },
-  {
-   "kind": "out-unindexed",
-   "path": "cad/out/fourbar/fea/FEA_fb_drive_link.FCStd",
-   "line": 1,
-   "name": "cad/out/fourbar/fea/FEA_fb_drive_link.FCStd",
-   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
-   "id": "out-unindexed:cad/out/fourbar/fea/FEA_fb_drive_link.FCStd:cad/out/fourbar/fea/FEA_fb_drive_link.FCStd",
-   "kept": "git-ignored solver/tool output (regenerable, never committed)"
-  },
-  {
-   "kind": "out-unindexed",
-   "path": "cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd",
-   "line": 1,
-   "name": "cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd",
-   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
-   "id": "out-unindexed:cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd:cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd",
-   "kept": "git-ignored solver/tool output (regenerable, never committed)"
-  },
-  {
-   "kind": "out-unindexed",
-   "path": "cad/out/fourbar/fea/FEA_fb_palm.FCStd",
-   "line": 1,
-   "name": "cad/out/fourbar/fea/FEA_fb_palm.FCStd",
-   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
-   "id": "out-unindexed:cad/out/fourbar/fea/FEA_fb_palm.FCStd:cad/out/fourbar/fea/FEA_fb_palm.FCStd",
-   "kept": "git-ignored solver/tool output (regenerable, never committed)"
-  },
-  {
-   "kind": "out-unindexed",
-   "path": "cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd",
-   "line": 1,
-   "name": "cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd",
-   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
-   "id": "out-unindexed:cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd:cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd",
-   "kept": "git-ignored solver/tool output (regenerable, never committed)"
   },
   {
    "kind": "out-unindexed",
@@ -441,6 +388,78 @@
    "name": "cad/out/fourbar/print/gcode/plate1_upper_rods_S1Pro_PLA_preview/plate1_upper_rods_S1Pro_PLA_top.png",
    "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
    "id": "out-unindexed:cad/out/fourbar/print/gcode/plate1_upper_rods_S1Pro_PLA_preview/plate1_upper_rods_S1Pro_PLA_top.png:cad/out/fourbar/print/gcode/plate1_upper_rods_S1Pro_PLA_preview/plate1_upper_rods_S1Pro_PLA_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG.gcode:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_first_layer.png:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_iso.png:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_top.png:cad/out/fourbar/print/gcode/plate20_housing_cradle_coupons_K2_PETG_preview/plate20_housing_cradle_coupons_K2_PETG_top.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA.gcode",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA.gcode",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA.gcode:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA.gcode",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_first_layer.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_first_layer.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_first_layer.png:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_first_layer.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_iso.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_iso.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_iso.png:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_iso.png",
+   "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_top.png",
+   "line": 1,
+   "name": "cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_top.png",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_top.png:cad/out/fourbar/print/gcode/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_preview/plate21_shaft_coupler_sleeve_coupons_K1SE_PLA_top.png",
    "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
   },
   {
@@ -760,7 +779,7 @@
   }
  ],
  "counts": {
-  "unused-import": 2,
+  "unused-import": 0,
   "unused-variable": 0,
   "dead-def": 0,
   "duplicate": 0,
@@ -778,6 +797,9 @@
   "fourbar_direct/map_parts.md is older than the model inputs (rerun tools/make_map.py)"
  ],
  "new": [],
- "resolved": [],
+ "resolved": [
+  "unused-import:cad/tools/fit_coupons.py:math",
+  "unused-import:cad/tools/fit_coupons.py:os"
+ ],
  "keep_file": "cad/tools/bloat_keep.toml"
 }

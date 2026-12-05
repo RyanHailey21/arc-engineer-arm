@@ -15,10 +15,10 @@
    "out/bloat_report.md",
    "out/bloat_report.json"
   ],
-  "inputs_hash": "93b2b4c3d1d5d063",
-  "note": "BLOAT 2 findings (unused-import 2), 82 kept",
-  "status": "WARN",
-  "time": "2026-12-04T08:16:33"
+  "inputs_hash": "7f792d76cb523a32",
+  "note": "BLOAT 0 findings (none), 86 kept",
+  "status": "PASS",
+  "time": "2026-12-05T06:13:41"
  },
  "bom": {
   "evidence": "bom.evidence.json",
@@ -51,7 +51,7 @@
   "inputs_hash": "7f792d76cb523a32",
   "note": "63 fit coupons, 2 test pieces",
   "status": "PASS",
-  "time": "2026-12-04T08:47:04"
+  "time": "2026-12-05T06:23:31"
  },
  "engagement": {
   "evidence": "engagement.evidence.json",
@@ -126,7 +126,7 @@
   "inputs_hash": "7f792d76cb523a32",
   "note": "static, 14 task poses, field clearance, donut lift",
   "status": "PASS",
-  "time": "2026-12-04T08:25:42"
+  "time": "2026-12-05T06:32:19"
  },
  "level_keeping": {
   "evidence": "level_keeping.evidence.json",
@@ -144,9 +144,9 @@
    "quick.json"
   ],
   "inputs_hash": "7f792d76cb523a32",
-  "note": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m; catalogue 26 keys, 177 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 107 fasteners, 0 FAIL; bloat 0 findings (none), 82 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
+  "note": "envelopes 10 pose checks; interfaces 15 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m; catalogue 26 keys, 177 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 107 fasteners, 0 FAIL; bloat 0 findings (none), 86 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar/changed_step (verify skill: build123d analyze_printability)",
   "status": "PASS",
-  "time": "2026-12-04T08:28:30"
+  "time": "2026-12-05T06:59:24"
  },
  "seated": {
   "evidence": "seated.evidence.json",

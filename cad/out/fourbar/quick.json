@@ -746,25 +746,25 @@
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.0
+   "s": 1.4
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "15 sides",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 5.0
+   "s": 8.6
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m",
-   "s": 1.8
+   "s": 3.3
   },
   {
    "check": "catalogue",
@@ -776,25 +776,25 @@
    "check": "level-keep",
    "ok": true,
    "note": "closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "check": "seating",
    "ok": true,
    "note": "107 fasteners, 0 FAIL",
-   "s": 3.4
+   "s": 5.8
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "0 findings (none), 82 kept",
-   "s": 2.0
+   "note": "0 findings (none), 86 kept",
+   "s": 3.3
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 26.4
+   "s": 53.3
   },
   {
    "check": "holes/eng",
@@ -815,5 +815,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 78.3
+ "elapsed_s": 141.4
 }

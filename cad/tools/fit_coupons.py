@@ -40,7 +40,12 @@ def _cyls(shape):
             continue
         a = App.Vector(s.Axis).normalize()
         ts = [p.dot(a) for e in f.Edges for p in e.discretize(8)]
-        out.append((App.Vector(s.Center), a, s.Radius, min(ts), max(ts)))
+        u0, u1, v0, v1 = f.ParameterRange
+        p = f.valueAt((u0 + u1) / 2, (v0 + v1) / 2)
+        d = p.sub(App.Vector(s.Center))
+        radial = d.sub(App.Vector(a).multiply(d.dot(a)))
+        outer = f.normalAt((u0 + u1) / 2, (v0 + v1) / 2).dot(radial) > 0   # material inside the face: a journal
+        out.append((App.Vector(s.Center), a, s.Radius, min(ts), max(ts), outer))
     return out
 
 
@@ -86,8 +91,8 @@ def find(parts):
             if qn not in cyls:
                 cyls[qn] = _cyls(qv[2])
             found = None
-            for (c1, a1, r1, t0, t1) in cyls[pn]:
-                for (c2, a2, r2, u0, u1) in cyls[qn]:
+            for (c1, a1, r1, t0, t1, o1) in cyls[pn]:
+                for (c2, a2, r2, u0, u1, o2) in cyls[qn]:
                     if a1.cross(a2).Length > 1e-3 or abs(r1 - r2) > FIT_DR or _axis_dist(c1, a1, c2) > 0.05:
                         continue
                     s = 1.0 if a1.dot(a2) > 0 else -1.0
@@ -95,7 +100,8 @@ def find(parts):
                     if hi - lo < 0.3:
                         continue
                     if found is None or (hi - lo) > found["len"]:
-                        found = dict(kind="round", part=pn, mate=qn, c=c1, a=a1, rp=r1, rq=r2, lo=lo, hi=hi, len=hi - lo)
+                        found = dict(kind="round", part=pn, mate=qn, c=c1, a=a1, rp=r1, rq=r2, lo=lo, hi=hi, len=hi - lo,
+                                     po=o1, qo=o2)
             if found is None:
                 if pn not in planes:
                     planes[pn] = _planes(pw)
@@ -147,17 +153,24 @@ def zone(f):
     return Part.makeBox(b.XLength, b.YLength, b.ZLength, App.Vector(b.XMin, b.YMin, b.ZMin))
 
 
-def label(f):
+def side(f, who):
+    """(own radius, other's radius, own surface is a journal) of a round fit, seen from `who` (its part or its mate)."""
+    if who == f["part"]:
+        return f["rp"], f["rq"], f["po"]
+    return f["rq"], f["rp"], f["qo"]
+
+
+def label(f, who=None):
     if f["kind"] == "round":
-        return "D%g" % round(2 * f["rp"], 2)
+        return "D%g" % round(2 * side(f, who or f["part"])[0], 2)
     return "flat%.2f" % f["gap"]
 
 
-def _sig(shape, f, mate_src):
+def _sig(shape, f, mate_src, who):
     """Geometry signature: equal coupons (a pattern of equal holes, mirrored or repeated parts) print once."""
     b = shape.BoundBox
     return (round(shape.Volume / 5.0), tuple(sorted(round(x, 0) for x in (b.XLength, b.YLength, b.ZLength))),
-            label(f), mate_src)
+            label(f, who), mate_src)
 
 
 def coupons(parts):
@@ -180,18 +193,19 @@ def coupons(parts):
             if c.isNull() or c.Volume < 5.0 or c.Volume > PART_SHARE * body.Volume:
                 continue
             mate_src = parts[other][1] if other not in printed else _key(other)
-            sg = _sig(c, f, mate_src)
+            sg = _sig(c, f, mate_src, who)
             if sg in sigs:
                 sigs[sg].append(who)
                 continue
             sigs[sg] = [who]
             c = c.removeSplitter()
             if f["kind"] == "round":
-                what = "D%.2f %s on %s D%.2f (%s)" % (2 * f["rp"], "bore" if f["rp"] >= f["rq"] else "journal", other,
-                                                    2 * f["rq"], "printed: test with its coupon" if other in printed else "bought: test with the real part")
+                r_own, r_other, journal = side(f, who)
+                what = "D%.2f %s on %s D%.2f (%s)" % (2 * r_own, "journal" if journal else "bore", other,
+                                                    2 * r_other, "printed: test with its coupon" if other in printed else "bought: test with the real part")
             else:
                 what = "flat fit, %.2f mm gap, on %s (%s)" % (f["gap"], other, "printed: test with its coupon" if other in printed else "bought: test with the real part")
-            stem = "Coupon_%s_%s_%s" % (who, label(f).replace(".", "p"), re.sub(r"[^A-Za-z0-9]+", "", other)[:18])
+            stem = "Coupon_%s_%s_%s" % (who, label(f, who).replace(".", "p"), re.sub(r"[^A-Za-z0-9]+", "", other)[:18])
             while stem in stems:
                 stem += "x"
             stems.add(stem)

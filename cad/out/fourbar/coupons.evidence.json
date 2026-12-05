@@ -24,12 +24,12 @@
    {
     "id": "coupons.csv",
     "path": "print/coupons/coupons.csv",
-    "sha256": "337ed871ab4ecf2a86dee2e80befdf6b574b2407986854aae96e9ff5c2e25c67"
+    "sha256": "bfd689488bc44c782b73e95e0f14de1467e559a6e678a162a3397995dab813d4"
    }
   ],
   "extensions": {
    "variant": "FOURBAR",
-   "time": "2026-12-04T08:47:04",
+   "time": "2026-12-05T06:23:31",
    "inputs_hash": "7f792d76cb523a32",
    "external_copies": []
   }

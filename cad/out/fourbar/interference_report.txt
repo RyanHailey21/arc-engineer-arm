@@ -39,5 +39,5 @@ threshold 0.5 mm^3, 5 steps per segment
   PIPE_CHUTE_ROLL90 payload 165 g : J1  -0.50  J2   2.78  J3  -0.02  J4   0.00
 
 Modelled arm mass incl. motors and gripper drive: 2019 g
-boolean cache: 5086 hits, 110 computed
-elapsed 92 s
+boolean cache: 1600 hits, 3596 computed
+elapsed 519 s
