@@ -1,0 +1,43 @@
+ARC Engineer arm - interference report
+threshold 0.5 mm^3, 5 steps per segment
+
+[1] static assembly @STOW (all part pairs): 0 overlaps
+
+[2] motion task poses (quick): 14 poses, 0 distinct overlapping pairs
+
+[3] field clearance at task poses
+  DONUT_APPROACH  q=( 115.7, -35.1,  0.0) jaw=112.0 : clear
+  DONUT_PICK      q=(  95.5, -60.6,  0.0) jaw=100.0 : clear
+  DONUT_LIFT      q=( 113.9,  37.7,  0.0) jaw=100.0 : clear
+  DONUT_LIFT_ROLL+ q=( 113.9,  37.7,  0.0) jaw=100.0 : clear
+  DONUT_LIFT_ROLL- q=( 113.9,  37.7,  0.0) jaw=100.0 : clear
+  DONUT_PLACE     q=(  39.1, -82.6,  0.0) jaw=100.0 : clear
+  PIPE_APPROACH   q=( 164.5,  28.8,  0.0) jaw= 50.0 : clear
+  PIPE_GRASP      q=( 148.8,  13.9,  0.0) jaw= 13.8 : clear
+  PIPE_GRASP_ROLL+ q=( 148.8,  13.9,  0.0) jaw= 13.8 : clear
+  PIPE_GRASP_ROLL- q=( 148.8,  13.9,  0.0) jaw= 13.8 : clear
+  PIPE_LIFT       q=( 123.0,  48.0,  0.0) jaw= 13.8 : clear
+  PIPE_CHUTE      q=(  97.5, -17.1, 90.0) jaw= 13.8 : clear
+  PIPE_CHUTE_ROLL90 q=(  97.5, -17.1, 90.0) jaw= 13.8 : clear
+
+[3b] donut lift along the pole: 25 samples (tcp z 228..720, strafe -51..49 mm): clear
+
+[4] static joint torques from modelled masses (N*m: shoulder J1, elbow J2, wrist pitch J3, roll J4)
+  STOW              payload   0 g : J1  -3.07  J2   2.29  J3   0.39  J4   0.04
+  DONUT_APPROACH    payload   0 g : J1  -1.41  J2   1.90  J3   0.38  J4   0.04
+  DONUT_PICK        payload   0 g : J1  -0.32  J2   1.14  J3   0.39  J4   0.04
+  DONUT_LIFT        payload 300 g : J1  -1.73  J2   2.65  J3   0.83  J4   0.04
+  DONUT_LIFT_ROLL+  payload 300 g : J1  -1.73  J2   2.65  J3   0.83  J4   0.04
+  DONUT_LIFT_ROLL-  payload 300 g : J1  -1.73  J2   2.65  J3   0.83  J4   0.03
+  DONUT_PLACE       payload 300 g : J1   3.31  J2   0.43  J3   0.83  J4   0.04
+  PIPE_APPROACH     payload   0 g : J1  -3.15  J2   2.04  J3   0.39  J4   0.04
+  PIPE_GRASP        payload   0 g : J1  -2.79  J2   2.26  J3   0.39  J4   0.04
+  PIPE_GRASP_ROLL+  payload   0 g : J1  -2.79  J2   2.26  J3   0.39  J4   0.01
+  PIPE_GRASP_ROLL-  payload   0 g : J1  -2.79  J2   2.26  J3   0.39  J4   0.05
+  PIPE_LIFT         payload 165 g : J1  -2.08  J2   1.94  J3   0.63  J4   0.04
+  PIPE_CHUTE        payload 165 g : J1  -0.50  J2   2.76  J3   0.34  J4   0.00
+  PIPE_CHUTE_ROLL90 payload 165 g : J1  -0.50  J2   2.76  J3  -0.02  J4   0.00
+
+Modelled arm mass incl. motors and gripper drive: 1782 g
+boolean cache: 5504 hits, 16 computed
+elapsed 155 s

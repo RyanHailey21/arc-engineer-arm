@@ -1,0 +1,37 @@
+{
+ "status": "pass",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "quick",
+  "status": "pass",
+  "reason": "PASS: envelopes 10 pose checks; interfaces 8 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 26 keys, 170 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 101 fasteners, 0 FAIL; bloat 0 findings (none), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_printed/changed_step (verify skill: build123d analyze_printability)",
+  "scope": "envelopes 10 pose checks; interfaces 8 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 26 keys, 170 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 101 fasteners, 0 FAIL; bloat 0 findings (none), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_printed/changed_step (verify skill: build123d analyze_printability)",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "7b799129219652399c2ab70b531082d26a054e36b204794692a509b005f4211c",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/quick.inputs.json",
+    "sha256": "2858d438d34997280ae9be34579938f48e1b8251166f1d6300053945490670d0"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "quick.json",
+    "path": "quick.json",
+    "sha256": "f5b81d973413c6c2155a5f26b3176dfe553c79fb85dcf01d77e60ea1aec122ee"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_PRINTED",
+   "time": "2026-12-05T22:06:16",
+   "inputs_hash": "3263c42c328d2005",
+   "external_copies": []
+  }
+ }
+}

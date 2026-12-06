@@ -143,15 +143,20 @@ def body_gripper():
     sh = ycyl(0, 0, y_d10, 27.0, 5.0).fuse(ycyl(0, 0, YF, y_d10, 3.0))     # D6 step clears the M3 BHCS heads too
     # one 0.5 mm drive flat, under the _L clevis only: the shaft goes in from the _R side, and a round D10 cannot
     # pass a D-bore, so the _R clevis bore is round (assembly_check, 2026-11-29). Torque: coupler -> shaft -> _L clevis.
-    sh = sh.cut(box(4.5, y_d10, -6, 6.0, -21.5, 6))       # out to the D6 step, so the _L end passes the D-bore too
-    sh = sh.cut(box(2.5, YF - 0.5, -4, 4.0, y_d10, 4))                     # 0.5 mm flat on the D6 step (coupler)
+    # BUILD=PRINTED: pronounced flats (params/printed.toml [wrist_drive]): 1.5 on the D10, 1.0 on the D6 step
+    WD = PR["wrist_drive"]
+    f10 = 5.0 - (WD["d10_flat"] if BUILD == "PRINTED" else 0.5)
+    f6 = 3.0 - (WD["d6_flat"] if BUILD == "PRINTED" else 0.5)
+    fc = WD["clear"] if BUILD == "PRINTED" else 0.1                       # D-bore flat over the shaft flat
+    sh = sh.cut(box(f10, y_d10, -6, 6.0, -21.5, 6))       # out to the D6 step, so the _L end passes the D-bore too
+    sh = sh.cut(box(f6, YF - 0.5, -4, 4.0, y_d10, 4))                      # flat on the D6 step (coupler)
     sh = sh.cut(ycyl(0, 0, 25.0, 25.94, 6.0).cut(ycyl(0, 0, 24.9, 26.0, 3.5)))   # e-clip groove D7 x 0.94
     out.append(Part_("Wrist_Shaft_D10x71", sh, sh, "STEEL", "custom: cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove", "steel"))
     ec = H.eclip(10, 25.0, 1)
     out.append(P("Eclip_D10_wrist", (ec[0], ycyl(0, 0, 25.0, 25.9, 8.5).cut(ycyl(0, 0, 24, 27, 3.5))), "CAT", "ECLIP", "steel"))
     out.append(P("Servo_Horn_25T_pitch", H.sts_horn(J3_SEAT, -1), "CAT", "HORN-25T", "alu", "supplied with the J3 STS3215"))
     cp = ring(0, 0, YF, YF + 2.0, 12.0, 3.075)               # D6 bore on the stepped shaft end (mid-limit 6.15)
-    cp = cp.fuse(ycyl(0, 0, YF, YF + 2.0, 3.075).common(box(2.6, YF, -4, 4.0, YF + 2.0, 4)))   # D-bore flat at mid-limit 2.6
+    cp = cp.fuse(ycyl(0, 0, YF, YF + 2.0, 3.075).common(box(f6 + fc, YF, -4, 4.0, YF + 2.0, 4)))   # D-bore flat
     y_head = YF + 2.0                               # screw head face = coupler's inboard face (0.35 clear of the hub)
     for k in range(4):
         p = u(45 + 90 * k, H.HORN_PCD / 2)
@@ -166,7 +171,7 @@ def body_gripper():
                    [(0, 0, 5.075)] + [(x, z, 1.65) for (x, z) in cl_holes],
                    pockets=[((28, ROLL_Z + 8, 5), (40, ROLL_Z + 8, 5))])
         if side == "L":     # D-bore at mid-limit (10.15 / 4.6); the _R clevis is a plain D10.15 bore
-            cl = cl.fuse(ycyl(0, 0, yc - 1.5, yc + 1.5, 5.075).common(box(4.6, yc - 1.5, -6, 6.0, yc + 1.5, 6)))
+            cl = cl.fuse(ycyl(0, 0, yc - 1.5, yc + 1.5, 5.075).common(box(f10 + fc, yc - 1.5, -6, 6.0, yc + 1.5, 6)))
         sgn = -1 if side == "L" else 1
         if side == "L":     # belt side: flush countersunk screws (the GT2 belt passes 1.5 mm outboard)
             for (x, z) in cl_holes:

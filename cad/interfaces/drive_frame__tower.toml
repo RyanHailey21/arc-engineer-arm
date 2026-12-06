@@ -10,6 +10,7 @@ name = "drive_frame__tower"
 summary = "Drive frame bolts to the tower's outboard face over 3 printed D10 spacers: M3x30 BHCS from inside the tower, through spacer and frame wall, nyloc on the wall's outboard face"
 owner = "base (J1/J2 drives)"
 base_drive = "GEARED"
+build = "MACHINED"      # the printed build has no towers: its shoulder frames stand on the base plate (shoulder_frame__base_plate)
 
 [frame]
 origin = [-160.0, 0.0, 215.0]          # shoulder axis S = arm.toml K.SX, K.SZ (the probe FAILs if the shoulder moves alone)

@@ -60,10 +60,24 @@ def base_drive():
     return b
 
 
+BUILDS = ("MACHINED", "PRINTED")
+
+
+def build():
+    """How the arm is made: MACHINED (rev B, CF plates and 6061 parts; the released package) or PRINTED (the printed
+    prototype, its own revision since 2026-12-05: printed parts sized for PLA/PETG, params/printed.toml)."""
+    b = (os.environ.get("BUILD") or load("variant")["build"]).upper()
+    if b not in BUILDS:
+        raise ValueError("BUILD=%s: expected one of %s" % (b, ", ".join(BUILDS)))
+    return b
+
+
 def variant():
     """Variant key for outputs, evidence and fingerprints: the gripper (FOURBAR), with "_DIRECT" appended
-    when the base drive is not the default GEARED one (so the GEARED folders and baselines keep their names)."""
-    return grip() if base_drive() == "GEARED" else "%s_%s" % (grip(), base_drive())
+    when the base drive is not the default GEARED one and "_PRINTED" for the printed prototype (so the rev B
+    folders and baselines keep their names)."""
+    v = grip() if base_drive() == "GEARED" else "%s_%s" % (grip(), base_drive())
+    return v + "_PRINTED" if build() == "PRINTED" else v
 
 
 # ------------------------------------------------------------------ outputs, evidence, release guard
@@ -215,3 +229,9 @@ def use_release_variant(script):
                            "Use tools/export_variant.py for another variant's STEP/BOM." % (script, rel, b, rb))
     if b is None:
         os.environ["BASE_DRIVE"] = rb
+    rbd, bd = load("variant")["release_build"].upper(), os.environ.get("BUILD")
+    if bd and bd.upper() != rbd:
+        raise RuntimeError("%s writes the released (%s) package; BUILD=%s refused (the released build is %s). "
+                           "Use tools/export_variant.py for another variant's STEP/BOM." % (script, rel, bd, rbd))
+    if bd is None:
+        os.environ["BUILD"] = rbd

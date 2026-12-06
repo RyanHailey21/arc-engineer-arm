@@ -20,16 +20,23 @@ def body_upper():
     for side, yc in (("L", Y["UA"]), ("R", -Y["UA"])):
         holes = [(L2, 0, 7.5)] + [(x, 0, st_r) for x in UA_CLIP_X]
         if side == "L":
-            holes += [(0, 0, 6.05)] + [(*u(a_, 10.0), 1.65) for a_ in UA_HUB_SCREWS]
+            holes += ([] if BUILD == "PRINTED" else [(0, 0, 6.05)]) + [(*u(a_, 10.0), 1.65) for a_ in UA_HUB_SCREWS]
         else:
             holes += [(0, 0, 9.0)]
         pl = plate([(0, 0, 22), (L2, 0, 13)], yc, holes, pockets=pk)
+        if BUILD == "PRINTED" and side == "L":     # 12 AF hex pilot of the J1 hub drives the plate
+            pl = pl.cut(hexhole(PR["j1_pilot"]["hex_af"] + 0.2, 0, 0, yc - 2, yc + 2)).removeSplitter()
         out.append(Part_("Upper_Arm_%s_CF3" % side, pl, pl, "CF", "custom: 3 mm CF plate (DXF)", "cf"))
     out.append(P("Brg_6700_Elbow_UA_L", at(H.bearing(10, 15, 4, -44.0, -1), L2, 0), "CAT", "6700ZZ", "alu"))
     out.append(P("Brg_6700_Elbow_UA_R", at(H.bearing(10, 15, 4, 44.0, 1), L2, 0), "CAT", "6700ZZ", "alu"))
     out.append(P("Brg_6701_Shoulder_UA_R", H.bearing(12, 18, 4, 47.0, -1), "CAT", "6701ZZ", "alu"))
     out += motor_hub(-1)
     out += joint_drive_parts(-1, 1)
+    if BUILD == "PRINTED":       # M4 end screw + washer clamp crank L's 6701 inner race on the J1 hub's D12 seat
+        ey = PR["j1_pilot"]["end_y"]
+        out.append(P("Washer_M4_crankL", H.washer(4, -ey, 1, od=12, t=0.8), "CAT", "WASHER", "steel"))
+        out.append(P("SHCS_M4x8_crankL", H.screw("SHCS", 4, 8, -(ey - 0.8), -1), "CAT", "SHCS", "steel",
+                     "retains crank L's 6701 on the J1 hub"))
     for k, a_ in enumerate(UA_HUB_SCREWS):
         p = u(a_, 10.0)
         out.append(P("BHCS_M3x6_UA_hub_%d" % k, at(H.screw("BHCS", 3, 6, -44.0, -1), p[0], p[1]), "CAT", "BHCS", "steel"))   # x6: 3 mm in the 3 mm thread of the 4.5 mm drill
@@ -46,10 +53,53 @@ def body_upper():
     return out
 
 
+def _printed_crank(sgn):
+    """BUILD=PRINTED crank (params/printed.toml [crank_yoke]), 4 mm plate with a hub boss and a ring that clamps the
+    rod-AB bearing's inner race at A. R (sgn +1): 10 AF hex bore on the J2 hub. L (sgn -1): 6701 seat on the J1 hub's
+    D12 (it turns with J2 through the yoke bolt at A)."""
+    L1, cy = K["L1"], PR["crank_yoke"]
+    p0, p1 = cy["plate_y"]
+    b0, b1 = cy["boss_y_r"] if sgn > 0 else cy["boss_y_l"]
+    cr = plate([(0, 0, 14), (L1, 0, 8)], sgn * (p0 + p1) / 2, [(L1, 0, 2.6)], t=p1 - p0,
+               pockets=[((24, 0, 5), (L1 - 18, 0, 3.5))])
+    cr = cr.fuse(ycyl(0, 0, sgn * b0, sgn * b1, cy["boss_r"]))
+    rd, rh = cy["race_boss"]
+    cr = cr.fuse(ring(L1, 0, sgn * p0, sgn * (p0 - rh), rd / 2, 2.6))
+    if sgn > 0:
+        cr = cr.cut(hexhole(cy["hub_hex_af"] + cy["hex_clear"], 0, 0, sgn * (b0 - 1), sgn * (b1 + 1)))
+        what = "10 AF hex on the J2 hub"
+    else:
+        cr = cr.cut(ycyl(0, 0, sgn * (b1 + 1), sgn * (b1 - 4.0), 9.0))       # 6701 seat (D18), 4 deep
+        cr = cr.cut(ycyl(0, 0, sgn * (b0 - 1), sgn * (b1 - 3.9), 7.5))       # lip: stops the outer race
+        what = "6701 on the J1 hub, driven through the A bolt"
+    cr = cr.removeSplitter()
+    return Part_("Crank_%s" % ("R" if sgn > 0 else "L"), cr, cr, "PRINT", "custom: PETG print, 4 mm, " + what, "pla")
+
+
 def body_crank():
     L1 = K["L1"]
     yc = Y["CRANK"]
     out = []
+    if BUILD == "PRINTED":
+        cy = PR["crank_yoke"]
+        out.append(_printed_crank(1))
+        out.append(_printed_crank(-1))
+        out += motor_hub(1, journal=True)
+        out += joint_drive_parts(1, 2)
+        out.append(P("Brg_6701_Crank_L", H.bearing(12, 18, 4, -cy["boss_y_l"][1], 1), "CAT", "6701ZZ", "alu"))
+        hx0 = cy["hub_hex_y"][0]
+        out.append(P("Washer_M4_crank", H.washer(4, hx0, -1, od=12, t=0.8), "CAT", "WASHER", "steel"))
+        out.append(P("SHCS_M4x8_crank", H.screw("SHCS", 4, 8, hx0 - 0.8, 1), "CAT", "SHCS", "steel", "axial retention"))
+        # pivot A: one M5 bolt through both cranks and both rod-AB bearings; the tube clamps the inner races
+        p0, p1 = cy["plate_y"]
+        rh = cy["race_boss"][1]
+        ti = p0 - rh - 4.0                                         # MR105 is 4 wide
+        to, tid = cy["pin_tube"]
+        out.append(P("Tube_A", at((ring(0, 0, -ti, ti, to / 2, tid / 2),) * 2, L1, 0), "PRINT",
+                     "custom: PETG print, D%g/D%g x %g" % (to, tid, 2 * ti), "pla", "clamps both rod-AB inner races"))
+        out.append(P("BHCS_M5x%d_A" % cy["a_bolt"], at(H.screw("BHCS", 5, cy["a_bolt"], -p1, 1), L1, 0), "CAT", "BHCS", "steel"))
+        out.append(P("Nyloc_M5_A", at(H.nyloc(5, p1, 1), L1, 0), "CAT", "NYLOC", "steel"))
+        return out
     cr = plate([(0, 0, 14), (L1, 0, 8)], yc, [(0, 0, 6.075), (L1, 0, 2.5)],
                pockets=[((22, 0, 5), (L1 - 18, 0, 3.5))])
     cr = cr.fuse(ycyl(0, 0, yc - T / 2, yc + T / 2, 6.075).common(box(5.6, yc - T / 2, -7, 7.0, yc + T / 2, 7)))   # D-bore at mid-limit (12.15 / 5.6)

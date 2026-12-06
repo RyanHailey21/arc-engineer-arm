@@ -37,6 +37,14 @@
             "DIRECT"
           ],
           "description": "Interface exists only in this J1/J2 base-drive variant (params/variant.toml base_drive); tools/check_interfaces.py skips it in the other"
+        },
+        "build": {
+          "type": "string",
+          "enum": [
+            "MACHINED",
+            "PRINTED"
+          ],
+          "description": "Interface exists only in this build (params/variant.toml build); tools/check_interfaces.py skips it in the other"
         }
       }
     },

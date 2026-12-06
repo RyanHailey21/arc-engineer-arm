@@ -17,8 +17,17 @@ GRIPPERS = {
                     summary="gear-synchronised parallel four-bar, STS3215 direct, torsion-spring release"),
 }
 
+def _rods_ab():
+    """Rod AB (forearm drive). BUILD=PRINTED: a mirrored second rod on the left, so the crank yoke drives both
+    forearm plates (both rods move as one body)."""
+    out = body_rod("Rod_AB", K["L2"], Y["RAB"])
+    if BUILD == "PRINTED":
+        out += mirror_y(body_rod("Rod_AB_L", K["L2"], Y["RAB"]))
+    return out
+
+
 ARM_BODY_FUNCS = dict(GROUND=body_ground, UPPER=body_upper, CRANK=body_crank,
-                      ROD_AB=lambda: body_rod("Rod_AB", K["L2"], Y["RAB"]),
+                      ROD_AB=_rods_ab,
                       ROD1=lambda: body_rod("Rod_1", K["L2"], Y["ROD1"]),
                       FOREARM=body_forearm, ROCKER=body_rocker, ROD2=body_rod2, LEVEL=body_level,
                       GRIPPER=body_gripper)

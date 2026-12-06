@@ -71,6 +71,8 @@ def main(bodies=None, write=True):
             continue                               # data-only interface (e.g. vendor tables): not probe-able
         if I["interface"].get("base_drive", M.BASE_DRIVE) != M.BASE_DRIVE:
             continue                               # the other J1/J2 base drive's mate (params/variant.toml base_drive)
+        if I["interface"].get("build", M.BUILD) != M.BUILD:
+            continue                               # the other build's mate (params/variant.toml build)
         n = App.Vector(*I["frame"]["normal"])
         pts = I.points()
         for sk, side, bps in I.sides():

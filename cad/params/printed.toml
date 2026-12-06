@@ -1,0 +1,48 @@
+# Printed prototype build (params/variant.toml build = "PRINTED"), its own revision since 2026-12-05.
+# Rev B (build MACHINED) is the machined/CF reference and the released package; this build is sized for PLA/PETG
+# and fixes what the first printed assembly showed (2026-12-05): a one-sided forearm drive, towers held to the base
+# by four small brackets, and printed D-flats (0.4-0.45 mm deep) that rounded over.
+# Frames as the rest of the model: GROUND / body frames, y values |y| outboard unless signed. mm, degrees.
+
+[shoulder_frame]        # one printed part per side replaces tower + drive frame + 3 spacers + 2 angle brackets + their
+                        # 22 screws/nuts: bearing wall + servo pocket (as rev B's drive frame) standing on its own foot
+inner_y = 49.5          # inboard face of the foot and gusset (the old tower's inboard face): 2.5 mm off the UA plate (47)
+foot_x = [-63.0, 60.0]  # foot from S.x - 63 (1.5 mm clear of the rear chassis screw head) to S.x + 60 (clear of the
+                        # front chassis screw at S.x + 68); x values relative to S
+foot_top = 147.0        # foot block top z: fuses 0.7 mm into the servo pocket's bottom wall (146.3), 3.7 mm under the
+                        # servo body (150.7), 12 mm under the 54T gear tip (159)
+ledge = [78.0, 8.0]     # outboard ledge: |y| out to 78 (base plate edge 80), 8 mm thick, carries the foot screws
+gusset = [5.0, 240.0]   # rear gusset (yz plane) at the foot's rear end: thickness, top z; joins wall, foot and ledge
+foot_screws_x = [-55.0, -10.0, 35.0]   # M3x12 BHCS through the ledge into heat-set inserts in the base plate (x from S);
+                        # outside the gear (it covers the inboard foot) and behind the servo pocket (S.x + 44)
+foot_screw_y = 74.5     # |y| of the foot screws: between the bearing wall (71.5) and the ledge edge (78)
+bolt_length = 12        # 8 ledge + 4 into the insert
+
+[crank_yoke]            # both-sided forearm drive: crank R on the J2 hub, crank L on a 6701 round the J1 hub pilot,
+                        # tied at pivot A by one M5 bolt through a tube that clamps both rod-AB bearings
+hub_hex_af = 10.0       # J2 hub -> crank R drive: 10 AF hex (corners 11.5, passes the UA-R 6701 bore D12); was a D12
+                        # with a 0.45 mm flat
+hex_clear = 0.2         # printed hex bore over the hub's hex (per side 0.1)
+boss_r = 12.0           # crank hub boss radius (crank L: 6701 D18 seat + 3 wall)
+plate_y = [32.0, 36.0]  # printed crank plate |y|, 4 mm (was 3 mm CF at 33..36); outboard face unchanged
+boss_y_r = [30.0, 36.0] # crank R hub boss |y|: 6 mm of hex engagement (rod AB stays >= 24 mm from S: room for r12)
+boss_y_l = [32.0, 37.0] # crank L hub boss |y|: 6701 seat 33..37 + 1 mm lip (D15) that stops the outer race
+hub_hex_y = [30.0, 42.0]   # J2 hub hex |y| (the UA-R 6701 sits 43..47 on the D12 journal outboard of it)
+pin_tube = [8.0, 5.2]   # tube OD / ID between the rod-AB bearings' inner races at A (and between the forearm plates at B)
+race_boss = [7.0, 0.5]  # D x height of the printed ring on each crank that clamps the MR105 inner race (was Shim_A)
+a_bolt = 80             # M5 BHCS at pivot A: head on crank L (-36), nyloc on crank R (36)
+b_bolt = 70             # M5 BHCS at pivot B: head on rod AB L's bearing (-31.5), nyloc on rod AB R's (31.5)
+b_boss = [9.0, 8.0]     # D x height of the boss on each forearm plate at B (was the loose Spacer_B, now both sides)
+
+[j1_pilot]
+hex_af = 12.0           # J1 hub -> UA-L drive: 12 AF hex pilot (y -47..-44) in a 12.2 AF hole (was a D12 round pilot:
+                        # the 3 M3 screws carried the torque into a printed thread)
+shoulder = [14.0, 44.0, 37.0]   # D14 shoulder |y| 44..37: stops crank L's 6701 inner race
+round_d = 12.0          # D12 seat for crank L's 6701, |y| 37..33; M4 end screw + D12 washer clamp the inner race
+end_y = 33.0
+
+[wrist_drive]           # J3: a pronounced D instead of 0.5 mm flats. Hex can't be used here: the shaft must pass the
+                        # clevis bore on assembly and sit in round 6700 bores, so the drive section stays a D.
+d10_flat = 1.5          # D10 -> 8.5 across the flat (was 9.5): flat 7.1 mm wide
+d6_flat = 1.0           # D6 horn step -> 5.0 across the flat (was 5.5)
+clear = 0.15            # printed D-bore over the shaft (diameter and flat)

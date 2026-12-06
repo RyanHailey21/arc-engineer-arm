@@ -53,6 +53,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--grip", help="set GRIP for the run (FOURBAR)")
     ap.add_argument("--base-drive", help="set BASE_DRIVE for the run (GEARED / DIRECT)")
+    ap.add_argument("--build", help="set BUILD for the run (MACHINED / PRINTED)")
     ap.add_argument("--timeout", type=float, default=900, help="seconds (default 900)")
     ap.add_argument("--banner", action="store_true", help="keep FreeCAD's start-up banner")
     ap.add_argument("script")
@@ -70,6 +71,8 @@ def main(argv=None):
         env["GRIP"] = a.grip.upper()
     if a.base_drive:
         env["BASE_DRIVE"] = a.base_drive.upper()
+    if a.build:
+        env["BUILD"] = a.build.upper()
     payload = json.dumps(json.dumps({"script": script, "args": a.args}))
     t0 = time.time()
     try:

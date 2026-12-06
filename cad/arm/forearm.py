@@ -73,7 +73,17 @@ def body_forearm():
     for side, yc in (("L", Y["FL"]), ("R", -Y["FL"])):
         holes = [(0, 0, 5.0), (L3, 0, 7.5), (L3 / 3, 0, 1.65), (2 * L3 / 3, 0, 1.65), (-L1, 0, 2.1)]
         lobes = [(-L1, 0, 9), (0, 0, 14), (L3, 0, 12)]
-        pl = plate(lobes, yc, holes, pockets=pk)
+        if BUILD == "PRINTED":       # pivot B on both plates: M5 clearance and the rod-AB spacer as a printed boss
+            holes[-1] = (-L1, 0, 2.6)
+            sg = -1 if side == "L" else 1
+            bd, bh = PR["crank_yoke"]["b_boss"]
+            pl = plate(lobes, yc, [], pockets=pk)
+            pl = pl.fuse(ycyl(-L1, 0, sg * (abs(yc) + T / 2), sg * (abs(yc) + T / 2 + bh), bd / 2))
+            for (x, z, r) in holes:
+                pl = pl.cut(ycyl(x, z, -60, 60, r) if (x, z) == (-L1, 0) else ycyl(x, z, yc - 2, yc + 2, r))
+            pl = pl.removeSplitter()
+        else:
+            pl = plate(lobes, yc, holes, pockets=pk)
         out.append(Part_("Forearm_%s_CF3" % side, pl, pl, "CF", "custom: 3 mm CF plate (DXF)", "cf"))
     out.append(P("Brg_6700_Wrist_FA_L", at(H.bearing(10, 15, 4, -19.5, 1), L3, 0), "CAT", "6700ZZ", "alu"))
     out.append(P("Brg_6700_Wrist_FA_R", at(H.bearing(10, 15, 4, 19.5, -1), L3, 0), "CAT", "6700ZZ", "alu"))
@@ -93,6 +103,19 @@ def body_forearm():
         for sgn in (-1, 1):
             out.append(P("BHCS_M3x6_FA_st_%d%s" % (i, "L" if sgn < 0 else "R"),
                          at(H.screw("BHCS", 3, 6, sgn * 19.5, -sgn), x, 0), "CAT", "BHCS", "steel"))
+    if BUILD == "PRINTED":
+        # pivot B on both sides: M5 bolt from rod AB L's bearing to a nyloc on rod AB R's, through both forearm plates'
+        # bosses and a tube between the plates
+        cy = PR["crank_yoke"]
+        yb = abs(Y["FL"]) + T / 2 + cy["b_boss"][1]                        # rod-AB bearing face (27.5)
+        yr = yb + 4.0                                                      # its outboard face (31.5)
+        to, tid = cy["pin_tube"]
+        yi = abs(Y["FL"]) - T / 2
+        out.append(P("Tube_B", at((ring(0, 0, -yi, yi, to / 2, tid / 2),) * 2, -L1, 0), "PRINT",
+                     "custom: PETG print, D%g/D%g x %g" % (to, tid, 2 * yi), "pla", "between the forearm plates at B"))
+        out.append(P("BHCS_M5x%d_B" % cy["b_bolt"], at(H.screw("BHCS", 5, cy["b_bolt"], -yr, 1), -L1, 0), "CAT", "BHCS", "steel"))
+        out.append(P("Nyloc_M5_B", at(H.nyloc(5, yr, 1), -L1, 0), "CAT", "NYLOC", "steel"))
+        return out
     # pivot B (rod AB): spacer, shoulder screw, nyloc in the forearm gap
     out.append(P("Spacer_B", at((ring(0, 0, 19.5, 27.5, 4.5, 2.6),) * 2, -L1, 0), "AL", "custom: D9/D5.2 x 8 alu", "alu"))
     out.append(P("SB5x12_B", at(H.shoulder(5, 12, 4, 8, 31.5, -1), -L1, 0), "CAT", "SB5", "steel"))

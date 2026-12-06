@@ -23,10 +23,11 @@ def _y_seat():
     return GEAR["y0"] + GEAR["face"] + H.STS["horn_t"]
 
 
-def drive_frame(sgn):
+def drive_frame(sgn, extra_pts=()):
     """Printed drive frame (PETG-CF): bearing wall around S (6804 seat + outboard lip) and the STS3215 pocket that runs
     through the wall plane.  The inboard face is flat (it prints face down, no supports): three separate printed
-    spacers carry it off the tower, with M3 through-bolts (interfaces/drive_frame__tower.toml)."""
+    spacers carry it off the tower, with M3 through-bolts (interfaces/drive_frame__tower.toml).
+    extra_pts: more (x, z, r) circles for the wall's outline (the printed build's foot and G1 boss)."""
     S, pc, legs = drive_layout()
     B, SR = IF_HUB_DRIVE["bearing"], IF_STS["pocket"]
     w0, w1 = B["y"]
@@ -36,7 +37,7 @@ def drive_frame(sgn):
     corners = [sts_xz(px, pz, sgn, ang, *pc) for px in (H.STS["x0"] - c + 3, H.STS["x1"] + c - 3)
                for pz in (-(w + c) + 3, (w + c) - 3)]
     pts = [(S[0], S[1], DFRAME["boss_r"])] + [(x, z, DFRAME["leg_d"] / 2 + 1) for (x, z) in legs] + \
-          [(x, z, 3.0) for (x, z) in corners]
+          [(x, z, 3.0) for (x, z) in corners] + list(extra_pts)
     wall = plate(pts, sgn * (w0 + w1) / 2, [(S[0], S[1], B["D"] / 2)], t=w1 - w0)
     # the servo passes through the wall plane: cut its pocket opening, then add the pocket (walls + floor)
     top_c = ys - w0                                       # wall's inboard face in the servo's canonical y
@@ -46,9 +47,46 @@ def drive_frame(sgn):
     fr = wall.fuse(sts_place(sts_pocket(top_c), sgn * ys, sgn, ang, *pc))
     # bearing lip (outboard) and the M3 clearance holes through the wall at the spacer stations
     fr = fr.fuse(ring(S[0], S[1], sgn * w1, sgn * (w1 + DFRAME["lip"]), DFRAME["boss_r"] - 4, DFRAME["lip_d"] / 2))
-    for (x, z) in legs:
-        fr = fr.cut(ycyl(x, z, sgn * (w0 - 1), sgn * (w1 + 1), IF_DRIVE_TOWER["side_b"]["clearance_d"] / 2))
+    if BUILD == "MACHINED":
+        for (x, z) in legs:
+            fr = fr.cut(ycyl(x, z, sgn * (w0 - 1), sgn * (w1 + 1), IF_DRIVE_TOWER["side_b"]["clearance_d"] / 2))
     return fr.removeSplitter()
+
+
+def shoulder_frame(side, sgn):
+    """BUILD=PRINTED: the drive frame stands on the base plate by itself (params/printed.toml [shoulder_frame]).
+    The bearing wall runs down to the deck; a foot block (inboard of the wall, under the 54T gear) and an outboard
+    ledge sit on the base plate, the ledge screwed down with M3 BHCS into heat-set inserts; a rear gusset ties wall,
+    foot and ledge. On the L side a boss off the wall carries the G1 ground pivot, its M4 nyloc in a nut trap.
+    Replaces the tower, its 3 spacers, 2 angle brackets and their 22 screws and nuts."""
+    S = (K["SX"], K["SZ"])
+    sx = S[0]
+    SF = PR["shoulder_frame"]
+    z0 = K["DECK_Z"] + BASE_PLATE["thickness"]
+    x0, x1 = sx + SF["foot_x"][0], sx + SF["foot_x"][1]
+    yi, yw = SF["inner_y"], IF_HUB_DRIVE["bearing"]["y"][1]
+    ylo, lt = SF["ledge"]
+    gt, gz = SF["gusset"]
+    G1 = add(S, u(K["V1_ANG"], K["V1_LEN"]))
+    extra = [(x0 + 3, z0 + 3, 3.0), (x1 - 3, z0 + 3, 3.0), (x0 + 3, gz - 3, 3.0)]
+    if side == "L":
+        extra.append((G1[0], G1[1], 9.0))
+    fr = drive_frame(sgn, extra)
+    fr = fr.fuse(box(x0, sgn * yi, z0, x1, sgn * yw, SF["foot_top"]))                 # foot block, under the gear
+    fr = fr.fuse(box(x0, sgn * yw, z0, x1, sgn * ylo, z0 + lt))                        # outboard ledge
+    fr = fr.fuse(box(x0, sgn * yi, z0, x0 + gt, sgn * ylo, gz))                         # rear gusset
+    for fx in SF["foot_screws_x"]:
+        fr = fr.cut(Part.makeCylinder(1.65, lt + 2, V(sx + fx, sgn * SF["foot_screw_y"], z0 - 1)))
+    if side == "L":
+        # G1 boss from the wall to the old tower's inboard face; SB5x10 thread into a nyloc in a trap open downward
+        fr = fr.fuse(ycyl(G1[0], G1[1], -yi, -IF_HUB_DRIVE["bearing"]["y"][0], 8.0))
+        fr = fr.cut(ycyl(G1[0], G1[1], -yi + 1, -yw - 1, 2.1))
+        trap = hexhole(7.2, G1[0], G1[1], -52.3, -57.7)
+        fr = fr.cut(trap.fuse(box(G1[0] - 3.6, -52.3, G1[1] - 20, G1[0] + 3.6, -57.7, G1[1])))
+    fr = fr.removeSplitter()
+    return Part_("Shoulder_Frame_%s" % side, fr, fr, "PRINT",
+                 "custom: PETG print, stands on the base plate (bearing wall + servo pocket + foot)", "pla",
+                 "J%d drive: 6804 seat, STS3215 pocket; 3x M3 to the base plate" % (1 if sgn < 0 else 2))
 
 
 def body_ground():
@@ -65,19 +103,28 @@ def body_ground():
     corners = [(sx + cx, sg * cy) for (cx, cy) in BP["chassis_holes"] for sg in (-1, 1)]
     for (x, y) in corners:
         base = base.cut(Part.makeCylinder(2.25, t + 2, V(x, y, zb - 1)))
-    tapped = [(bx, sg * 64.5) for bx in (sx - 45, sx + 45) for sg in (-1, 1)]
-    for (x, y) in tapped:
-        base = base.cut(Part.makeCylinder(1.25, t + 2, V(x, y, zb - 1)))
-    out.append(Part_("Base_Plate_AL5", base, base, "AL", "custom: 5 mm 6061, waterjet + tap", "alu",
-                     "4x M4 to chassis; M3 tapped for the tower brackets"))
+    if BUILD == "PRINTED":       # heat-set insert holes for the shoulder frames' foot screws
+        SF = PR["shoulder_frame"]
+        for fx in SF["foot_screws_x"]:
+            for sg in (-1, 1):
+                # insert 3.8 long; the hole runs 0.7 deeper for the screw tip (0.5 mm floor left)
+                base = base.cut(Part.makeCylinder(2.0, 4.51, V(sx + fx, sg * SF["foot_screw_y"], zb + t - 4.5)))
+        out.append(Part_("Base_Plate", base, base, "PRINT", "custom: PETG print, 5 mm, 6x M3 heat-set inserts", "pla",
+                         "4x M4 to chassis; carries both shoulder frames"))
+    else:
+        tapped = [(bx, sg * 64.5) for bx in (sx - 45, sx + 45) for sg in (-1, 1)]
+        for (x, y) in tapped:
+            base = base.cut(Part.makeCylinder(1.25, t + 2, V(x, y, zb - 1)))
+        out.append(Part_("Base_Plate_AL5", base, base, "AL", "custom: 5 mm 6061, waterjet + tap", "alu",
+                         "4x M4 to chassis; M3 tapped for the tower brackets"))
     for i, (x, y) in enumerate(corners):
         out.append(P("SHCS_M4x12_base_%d" % i, to_z(H.screw("SHCS", 4, 12, 0, -1), x, y, zb + t),
                      "CAT", "SHCS", "steel", "M4x12 into chassis", check=False))
     # --- towers + J1/J2 drives
     for side, sgn in (("L", -1), ("R", 1)):
         out += _dm_tower_side(side, sgn) if BASE_DRIVE == "DIRECT" else _geared_tower_side(side, sgn)
-        # printed angle brackets (outboard) tower -> base
-        for j, bx in enumerate((sx - 45, sx + 45)):
+        # printed angle brackets (outboard) tower -> base (the printed build's shoulder frames stand on their own feet)
+        for j, bx in enumerate((sx - 45, sx + 45) if BUILD == "MACHINED" else ()):
             yo0, yo1 = sgn * 52.5, sgn * 56.5
             br = box(bx - 8, yo0, zb + 5, bx + 8, yo1, zb + 25).fuse(box(bx - 8, yo0, zb + 5, bx + 8, sgn * 72.5, zb + 9))
             br = br.cut(ycyl(bx, zb + 17, yo0 - sgn, yo1 + sgn, 1.65))
@@ -128,19 +175,30 @@ def _geared_tower_side(side, sgn):
     y_tw_in, y_tw_out = abs(Y["TW"]) - T / 2, abs(Y["TW"]) + T / 2
     LT, B = IF_DRIVE_TOWER, IF_HUB_DRIVE["bearing"]
     jn = 1 if sgn < 0 else 2
-    out.append(_tower(side, sgn, [(x, z, 7) for (x, z) in legs], [(x, z, LT["side_a"]["clearance_d"] / 2) for (x, z) in legs]))
-    fr = drive_frame(sgn)
-    out.append(Part_("Drive_Frame_%s" % side, fr, fr, "PRINT", "custom: PETG-CF print, flat back (prints face down, no supports), 3x M3 through holes", "pla",
-                     "J%d bearing wall + STS3215 cradle" % jn))
-    f, sp, w0, w1 = LT["fastener"], LT["spacer"], B["y"][0], B["y"][1]
-    for i, (x, z) in enumerate(legs):
-        s = ring(x, z, sgn * y_tw_out, sgn * w0, sp["od"] / 2, sp["clearance_d"] / 2)
-        out.append(Part_("Spacer_DF_%s%d" % (side, i), s, s, "PRINT",
-                         "custom: printed tube D%g x %.1f, M3 clearance" % (sp["od"], w0 - y_tw_out), "pla",
-                         "drive frame %s off the tower" % side))
-        out.append(P("BHCS_M3x%d_frame_%s%d" % (f["length"], side, i),
-                     at(H.screw("BHCS", 3, f["length"], sgn * y_tw_in, sgn), x, z), "CAT", "BHCS", "steel"))
-        out.append(P("Nyloc_M3_frame_%s%d" % (side, i), at(H.nyloc(3, sgn * w1, sgn), x, z), "CAT", "NYLOC", "steel"))
+    if BUILD == "PRINTED":
+        out.append(shoulder_frame(side, sgn))
+        SF = PR["shoulder_frame"]
+        z0 = K["DECK_Z"] + BASE_PLATE["thickness"]
+        for i, fx in enumerate(SF["foot_screws_x"]):
+            x, y = sx + fx, sgn * SF["foot_screw_y"]
+            out.append(P("BHCS_M3x%d_foot_%s%d" % (SF["bolt_length"], side, i),
+                         to_z(H.screw("BHCS", 3, SF["bolt_length"], 0, -1), x, y, z0 + SF["ledge"][1]), "CAT", "BHCS", "steel"))
+            out.append(P("Insert_M3_base_%s%d" % (side, i), to_z((ring(0, 0, -3.8, 0, 2.0, 1.25),) * 2, x, y, z0),
+                         "CAT", "INSERT", "brass", "heat-set into the base plate"))
+    else:
+        out.append(_tower(side, sgn, [(x, z, 7) for (x, z) in legs], [(x, z, LT["side_a"]["clearance_d"] / 2) for (x, z) in legs]))
+        fr = drive_frame(sgn)
+        out.append(Part_("Drive_Frame_%s" % side, fr, fr, "PRINT", "custom: PETG-CF print, flat back (prints face down, no supports), 3x M3 through holes", "pla",
+                         "J%d bearing wall + STS3215 cradle" % jn))
+        f, sp, w0, w1 = LT["fastener"], LT["spacer"], B["y"][0], B["y"][1]
+        for i, (x, z) in enumerate(legs):
+            s = ring(x, z, sgn * y_tw_out, sgn * w0, sp["od"] / 2, sp["clearance_d"] / 2)
+            out.append(Part_("Spacer_DF_%s%d" % (side, i), s, s, "PRINT",
+                             "custom: printed tube D%g x %.1f, M3 clearance" % (sp["od"], w0 - y_tw_out), "pla",
+                             "drive frame %s off the tower" % side))
+            out.append(P("BHCS_M3x%d_frame_%s%d" % (f["length"], side, i),
+                         at(H.screw("BHCS", 3, f["length"], sgn * y_tw_in, sgn), x, z), "CAT", "BHCS", "steel"))
+            out.append(P("Nyloc_M3_frame_%s%d" % (side, i), at(H.nyloc(3, sgn * w1, sgn), x, z), "CAT", "NYLOC", "steel"))
     # 6804 bearing in the frame wall (outer race static; the hub's journal turns in it)
     out.append(P("Brg_6804_J%d" % jn, at(H.bearing(B["d"], B["D"], B["B"], sgn * B["y"][0], sgn), sx, sz), "CAT", "6804ZZ", "alu"))
     # servo, its horn, the pinion and the screws (the servo turns its pinion; modelled static at the STOW clocking)
@@ -186,13 +244,37 @@ def motor_hub(sgn, journal=False):
     parts = []
     h = _hub_inboard(h, sgn, journal, y_in, y_fl)
     name = "J2_Output_Hub_Journal" if journal else "J1_Output_Hub"
-    parts.append(Part_(name, h.removeSplitter(), h.removeSplitter(), "AL", "custom: 6061 turned + milled hex", "alu"))
+    if BUILD == "PRINTED":
+        parts.append(Part_(name, h.removeSplitter(), h.removeSplitter(), "PRINT",
+                           "custom: PETG print, " + ("10 AF hex drives crank R" if journal else "12 AF hex pilot in UA-L, D12 seat for crank L's 6701"), "pla"))
+    else:
+        parts.append(Part_(name, h.removeSplitter(), h.removeSplitter(), "AL", "custom: 6061 turned + milled hex", "alu"))
     return parts
 
 
 def _hub_inboard(h, sgn, journal, y_in, y_fl):
     """Inboard side of either base drive's hub (the same on GEARED and DIRECT: the upper arm and crank don't change).
-    J1: pilot into UA-L + 3x M3 tapped PCD20.  J2: D12 h6 journal through the UA-R 6701, drive flat, M4 tapped end."""
+    J1: pilot into UA-L + 3x M3 tapped PCD20.  J2: D12 h6 journal through the UA-R 6701, drive flat, M4 tapped end.
+    BUILD=PRINTED (params/printed.toml): J1's pilot is a 12 AF hex in UA-L, then a D14 shoulder and a D12 seat for
+    crank L's 6701 (crank L turns with J2 on it); J2's journal ends in a 10 AF hex that drives crank R."""
+    if BUILD == "PRINTED":
+        if not journal:
+            jp = PR["j1_pilot"]
+            sh_d, sh_y0, sh_y1 = jp["shoulder"]
+            h = h.fuse(hexhole(jp["hex_af"], 0, 0, y_in, sgn * sh_y0))
+            h = h.fuse(ycyl(0, 0, sgn * sh_y0, sgn * sh_y1, sh_d / 2))
+            h = h.fuse(ycyl(0, 0, sgn * sh_y1, sgn * jp["end_y"], jp["round_d"] / 2))
+            for a_ in UA_HUB_SCREWS:
+                p = u(a_, 10.0)
+                h = h.cut(ycyl(p[0], p[1], y_in, y_fl, 1.25))
+            h = h.cut(ycyl(0, 0, sgn * (jp["end_y"] - 0.01), sgn * (jp["end_y"] + 9.5), 1.7))   # M4 tapped end
+        else:
+            cy = PR["crank_yoke"]
+            hx0, hx1 = cy["hub_hex_y"]
+            h = h.fuse(ycyl(0, 0, y_in, sgn * hx1, 6.0))
+            h = h.fuse(hexhole(cy["hub_hex_af"], 0, 0, sgn * hx1, sgn * hx0))
+            h = h.cut(ycyl(0, 0, sgn * (hx0 - 0.01), sgn * (hx0 + 9.5), 1.7))               # M4 tapped end
+        return h
     if not journal:
         h = h.fuse(ycyl(0, 0, y_in, sgn * 44.5, 6.0))                     # pilot into UA-L
         for a_ in UA_HUB_SCREWS:

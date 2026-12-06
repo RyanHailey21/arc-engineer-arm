@@ -9,3 +9,7 @@ base_drive = "GEARED"  # J1/J2 base drive: "GEARED" (STS3215 + printed m2 18T/54
 release = "FOURBAR"  # variant behind the released package (rev B, 2026-11-19: fab/, fea/out, render/). There are no
                      # drawings (not required). Release generators pin to it so another variant can't overwrite them
 release_base_drive = "GEARED"   # base drive of the released package (release generators refuse another BASE_DRIVE)
+build = "PRINTED"    # "MACHINED" (rev B: CF plates, 6061 hubs; the released package) | "PRINTED" (the printed prototype,
+                     # its own revision since 2026-12-05: both-sided crank yoke, self-standing shoulder frames, hex drives;
+                     # params/printed.toml). The BUILD environment variable overrides it. Outputs: cad/out/<grip>_printed/
+release_build = "MACHINED"      # build of the released package (release generators refuse another BUILD)
