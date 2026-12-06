@@ -58,7 +58,7 @@ def body_upper():
 def _printed_crank(sgn):
     """BUILD=PRINTED crank (params/printed.toml [crank_yoke]), 4 mm plate with a hub boss and a ring that clamps the
     rod-AB bearing's inner race at A. R (sgn +1): 10 AF hex bore on the J2 hub. L (sgn -1): 6701 seat on the J1 hub's
-    D12 (it turns with J2 through the yoke bolt at A)."""
+    D12 (it turns with J2 through the yoke bolt at A). Print flat without supports: R outboard face down, L inboard face down."""
     L1, cy = K["L1"], PR["crank_yoke"]
     p0, p1 = cy["plate_y"] if sgn > 0 else cy["plate_y_l"]
     b0, b1 = cy["boss_y_r"] if sgn > 0 else cy["boss_y_l"]
@@ -67,6 +67,13 @@ def _printed_crank(sgn):
     cr = cr.fuse(ycyl(0, 0, sgn * b0, sgn * b1, cy["boss_r"]))
     rd, rh = cy["race_boss"]
     cr = cr.fuse(ring(L1, 0, sgn * p0, sgn * (p0 - rh), rd / 2, 2.6))
+    if sgn < 0:
+        # printability: crank L prints inboard face down. Its hub boss stands 2 mm proud outboard, so a 0.5 mm skin
+        # brings the inboard face level with the race ring; recessed round the ring so only the ring meets the race
+        yb = cy["plate_bed_y_l"]
+        skin = plate([(0, 0, 14), (L1, 0, 8)], sgn * (yb + p0) / 2, [(L1, 0, 2.6)], t=p0 - yb,
+                     pockets=[((24, 0, 5), (L1 - 18, 0, 3.5))])
+        cr = cr.fuse(skin).cut(ring(L1, 0, sgn * (yb - 0.1), sgn * p0, cy["race_relief_d_l"] / 2, rd / 2))
     if sgn > 0:
         cr = cr.cut(hexhole(cy["hub_hex_af"] + cy["hex_clear"], 0, 0, sgn * (b0 - 1), sgn * (b1 + 1)))
         what = "10 AF hex on the J2 hub"

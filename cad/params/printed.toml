@@ -18,6 +18,17 @@ foot_screws_x = [-55.0, -25.0, 35.0]   # M3x12 BHCS through the ledge into heat-
                         # of the 6804 lip (S.x -/+ 17): the head comes out straight up (assembly check, 2026-12-05)
 foot_screw_y = 74.5     # |y| of the foot screws: between the bearing wall (71.5) and the ledge edge (78)
 bolt_length = 12        # 8 ledge + 4 into the insert
+# printability (2026-12-06): the frame prints standing on its deck face; nothing may overhang more than 45 deg
+web_slope = 45.0        # the web that fills under the servo pocket down to the deck: its outboard underside rises at
+                        # this angle from a toe on the bed, so the pocket's tilted underside (was 30 deg) needs no support
+access_d = 8.0          # vertical columns kept clear through the web over each foot screw (driver)
+chassis_clear = [10.0, 5.0]   # D x height of the pocket over the base plate's front M4 SHCS heads (D7 x 4), 45 deg cone
+                        # roof; they go in before the frames, so no driver column
+g1_haunch = 18.0        # L frame: haunch under the G1 boss, this much deeper at the wall than at the boss tip (> 45 deg)
+servo_clock = -15.0     # base servos turned about their spline from the pinion direction (-30) to -45: all four faces of
+                        # the pocket's cavity at 45 deg (its ceiling was at 30). Pinion, horn and horn screws unchanged
+                        # (the horn goes on the spline one tooth position over)
+teardrop = true         # 45 deg teardrop roofs on the horizontal 6804 seat and lip bores
 
 [crank_yoke]            # both-sided forearm drive: crank R on the J2 hub, crank L on a 6701 round the J1 hub pilot,
                         # tied at pivot A by one M5 bolt through a tube that clamps both rod-AB bearings
@@ -29,12 +40,19 @@ plate_y = [32.0, 36.0]  # printed crank R plate |y|, 4 mm (was 3 mm CF at 33..36
 plate_y_l = [32.0, 35.0]   # crank L plate |y|, 3 mm: it sweeps over the G1 shoulder-bolt head (top at -36) at STOW, 1 mm gap
 boss_y_r = [30.0, 36.0] # crank R hub boss |y|: 6 mm of hex engagement (rod AB stays >= 24 mm from S: room for r12)
 boss_y_l = [32.0, 37.0] # crank L hub boss |y|: 6701 seat 33..37 + 1 mm lip (D15) that stops the outer race
+plate_bed_y_l = 31.5    # crank L prints inboard face down: a 0.5 mm skin brings the plate level with the race ring at A
+race_relief_d_l = 11.0  # ...recessed back to |y| 32 round the race ring (D7..D11), so only the ring meets the inner race
 hub_hex_y = [30.0, 42.0]   # J2 hub hex |y| (the UA-R 6701 sits 43..47 on the D12 journal outboard of it)
 pin_tube = [8.0, 5.2]   # tube OD / ID between the rod-AB bearings' inner races at A (and between the forearm plates at B)
 race_boss = [7.0, 0.5]  # D x height of the printed ring on each crank that clamps the MR105 inner race (was Shim_A)
 a_bolt = 80             # M5 BHCS at pivot A: head on crank L (-35), nyloc on crank R (36)
 b_bolt = 70             # M5 BHCS at pivot B: head on rod AB L's bearing (-31.5), nyloc on rod AB R's (31.5)
 b_boss = [9.0, 8.0]     # D x height of the boss on each forearm plate at B (was the loose Spacer_B, now both sides)
+
+[output_hub]            # J1/J2 hubs print standing on the outboard journal end, axis vertical
+flange_d = 28.0         # was D40 (rev B: it sat in the CF tower bore). Nothing in the printed build bears on the rim:
+                        # UA-L's 3x M3 sit on PCD20 (2.75 mm wall outside the pilots), the 54T gear stops on the D28
+                        # collar face; D28 removes the 6 mm flat overhang ring
 
 [j1_pilot]
 hex_af = 14.0           # J1 hub -> UA-L drive: 14 AF hex pilot (y -47..-44) in a 14.2 AF hole (was a D12 round pilot:

@@ -342,7 +342,7 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1199.7,
+  "arm_g": 1196.4,
   "past_wrist_g": 523.3,
   "head_g": 331.9,
   "worst_static_Nm": {
@@ -526,16 +526,39 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [],
+  "parts": [
+   "CRANK/Crank_L",
+   "CRANK/J2_Output_Hub_Journal",
+   "GROUND/J1_Servo_STS3215",
+   "GROUND/J2_Servo_STS3215",
+   "GROUND/PAN_M2x12_J1_0",
+   "GROUND/PAN_M2x12_J1_1",
+   "GROUND/PAN_M2x12_J1_2",
+   "GROUND/PAN_M2x12_J1_3",
+   "GROUND/PAN_M2x12_J2_0",
+   "GROUND/PAN_M2x12_J2_1",
+   "GROUND/PAN_M2x12_J2_2",
+   "GROUND/PAN_M2x12_J2_3",
+   "GROUND/Shoulder_Frame_L",
+   "GROUND/Shoulder_Frame_R",
+   "UPPER/J1_Output_Hub"
+  ],
   "fails": []
  },
- "changed_step": [],
+ "assembly_changed": [],
+ "changed_step": [
+  "Shoulder_Frame_L",
+  "Shoulder_Frame_R",
+  "J1_Output_Hub",
+  "Crank_L",
+  "J2_Output_Hub_Journal"
+ ],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.8
+   "s": 1.9
   },
   {
    "check": "interfaces",
@@ -547,7 +570,7 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 9.6
+   "s": 9.3
   },
   {
    "check": "mass/torque",
@@ -571,38 +594,38 @@
    "check": "seating",
    "ok": true,
    "note": "101 fasteners, 0 FAIL",
-   "s": 6.4
+   "s": 6.3
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "0 findings (none), 86 kept",
-   "s": 3.8
+   "note": "0 findings (none), 90 kept",
+   "s": 3.7
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "MATCH",
-   "s": 57.8
+   "note": "CHANGED (226 differences; re-record if intended)",
+   "s": 57.0
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "no changed parts",
-   "s": 0.0
+   "note": "15 changed parts (5 made): 24 holes, 0 tapped holes; 0 FAIL",
+   "s": 5.1
   },
   {
    "check": "assembly",
    "ok": true,
-   "note": "no changed parts",
-   "s": 0.0
+   "note": "15 changed parts, 0 stuck",
+   "s": 780.1
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "0 changed printed parts -> out/fourbar_printed/changed_step (verify skill: build123d analyze_printability)",
+   "note": "5 changed printed parts -> out/fourbar_printed/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 154.9
+ "elapsed_s": 940.6
 }

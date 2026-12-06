@@ -18,6 +18,13 @@ def drive_layout():
     return S, pc, legs
 
 
+def _servo_ang():
+    """Clocking of the base servos' long axis (deg, atan2(z, x)) about their spline. Rev B: the pinion direction.
+    BUILD=PRINTED turns it by [shoulder_frame] servo_clock so every face of the pocket's cavity is at 45 deg (the
+    frame prints standing up; at 30 deg the cavity's ceiling needed supports). Pinion, horn and its screws stay."""
+    return GEAR["pinion_angle"] + (PR["shoulder_frame"]["servo_clock"] if BUILD == "PRINTED" else 0.0)
+
+
 def _y_seat():
     """|y| of the base servos' horn seat: the pinion's outboard face carries the horn disc."""
     return GEAR["y0"] + GEAR["face"] + H.STS["horn_t"]
@@ -31,7 +38,7 @@ def drive_frame(sgn, extra_pts=()):
     S, pc, legs = drive_layout()
     B, SR = IF_HUB_DRIVE["bearing"], IF_STS["pocket"]
     w0, w1 = B["y"]
-    ang, ys = GEAR["pinion_angle"], _y_seat()
+    ang, ys = _servo_ang(), _y_seat()
     # pocket outline corners (canonical servo frame -> GROUND x, z) for the wall's hull
     c, w = SR["clearance"] + SR["wall"], H.STS["w"]
     corners = [sts_xz(px, pz, sgn, ang, *pc) for px in (H.STS["x0"] - c + 3, H.STS["x1"] + c - 3)
@@ -53,11 +60,50 @@ def drive_frame(sgn, extra_pts=()):
     return fr.removeSplitter()
 
 
+def _pocket_web(sgn, z0):
+    """BUILD=PRINTED printability: solid web from the deck up to the servo pocket's underside (tilted 30 deg, it
+    printed only on supports), across the bearing wall and pocket (|y| w0 .. pocket outboard face). Outboard its
+    underside rises at web_slope from a toe on the bed, through the pocket's lowest outboard corner. Vertical access
+    columns stay clear over the foot screws."""
+    S, pc, _legs = drive_layout()
+    SF = PR["shoulder_frame"]
+    w0 = IF_HUB_DRIVE["bearing"]["y"][0]
+    ys, ang = _y_seat(), _servo_ang()
+    pk = sts_place(sts_pocket(ys - w0), sgn * ys, sgn, ang, *pc)
+    pts = sorted({(round(v.X, 3), round(v.Z, 3)) for v in pk.Vertexes})
+    lo = []                                                   # lower convex hull of the pocket in the xz plane
+    for p in pts:
+        while len(lo) >= 2 and (lo[-1][0] - lo[-2][0]) * (p[1] - lo[-2][1]) - (lo[-1][1] - lo[-2][1]) * (p[0] - lo[-2][0]) <= 0:
+            lo.pop()
+        lo.append(p)
+    poly = [(lo[0][0], z0)] + lo + [(lo[-1][0], z0), (lo[0][0], z0)]
+    yo = max(abs(v.Y) for v in pk.Vertexes)
+    web = Part.Face(Part.makePolygon([V(x, 0, z) for x, z in poly])).extrude(V(0, yo - w0, 0))
+    web.translate(V(0, w0, 0))
+    # 45 deg outboard underside: toe on the bed at |y| yt, through the lowest pocket point at |y| yo
+    k = math.tan(math.radians(SF["web_slope"]))
+    zl = min(z for _x, z in lo)
+    yt = yo - (zl - z0) / k
+    x0_, x1_ = lo[0][0] - 5, lo[-1][0] + 5
+    tri = Part.Face(Part.makePolygon([V(x0_, yt - 1, z0 - k), V(x0_, yo + 60, z0 - k),
+                                      V(x0_, yo + 60, z0 + (yo + 60 - yt) * k), V(x0_, yt - 1, z0 - k)]))
+    web = web.cut(tri.extrude(V(x1_ - x0_, 0, 0)))
+    tall = 200.0
+    for fx in SF["foot_screws_x"]:
+        web = web.cut(Part.makeCylinder(SF["access_d"] / 2, tall, V(S[0] + fx, SF["foot_screw_y"], z0 + SF["ledge"][1])))
+    if sgn < 0:
+        web = web.mirror(V(0, 0, 0), V(0, 1, 0))
+    return web
+
+
 def shoulder_frame(side, sgn):
     """BUILD=PRINTED: the drive frame stands on the base plate by itself (params/printed.toml [shoulder_frame]).
     The bearing wall runs down to the deck; a foot block (inboard of the wall, under the 54T gear) and an outboard
     ledge sit on the base plate, the ledge screwed down with M3 BHCS into heat-set inserts; a rear gusset ties wall,
     foot and ledge. On the L side a boss off the wall carries the G1 ground pivot, its M4 nyloc in a nut trap.
+    Prints standing on its deck face without supports: a web fills under the servo pocket (_pocket_web), the servo
+    is clocked so the pocket's cavity faces are at 45 deg (_servo_ang), a haunch carries the G1 boss and the
+    horizontal bearing bores have teardrop roofs.
     Replaces the tower, its 3 spacers, 2 angle brackets and their 22 screws and nuts."""
     S = (K["SX"], K["SZ"])
     sx = S[0]
@@ -75,11 +121,39 @@ def shoulder_frame(side, sgn):
     fr = fr.fuse(box(x0, sgn * yi, z0, x1, sgn * yw, SF["foot_top"]))                 # foot block, under the gear
     fr = fr.fuse(box(x0, sgn * yw, z0, x1, sgn * ylo, z0 + lt))                        # outboard ledge
     fr = fr.fuse(box(x0, sgn * yi, z0, x0 + gt, sgn * ylo, gz))                         # rear gusset
+    fr = fr.fuse(_pocket_web(sgn, z0))                                                # printability web
+    cd, chh = SF["chassis_clear"]
+    for cx, cy_ in BASE_PLATE["chassis_holes"]:      # the web covers the front M4 chassis screw head: clear it
+        if cx < 0:
+            continue                                  # (the foot ends 1.5 mm short of the rear one)
+        x, r = sx + cx, cd / 2
+        cone = Part.makeCylinder(r, chh + 1, V(x, sgn * cy_, z0 - 1)).fuse(Part.makeCone(r, 0, r, V(x, sgn * cy_, z0 + chh)))
+        # ...and open it inboard (a channel with a 45 deg gable roof), so no thin wall is left at the bearing wall
+        gab = Part.Face(Part.makePolygon([V(x - r, 0, z0 - 1), V(x + r, 0, z0 - 1), V(x + r, 0, z0 + chh), V(x, 0, z0 + chh + r),
+                                          V(x - r, 0, z0 + chh), V(x - r, 0, z0 - 1)])).extrude(V(0, cy_ - (SF["inner_y"] - 5), 0))
+        gab.translate(V(0, SF["inner_y"] - 5 if sgn > 0 else -cy_, 0))
+        fr = fr.cut(cone.fuse(gab))
+    if SF["teardrop"]:                              # 45 deg roofs on the horizontal bores (the frame prints standing)
+        B = IF_HUB_DRIVE["bearing"]
+        for r, y0_, y1_ in ((B["D"] / 2, B["y"][0] - 1, B["y"][1]), (DFRAME["lip_d"] / 2, B["y"][1] - 0.01, B["y"][1] + DFRAME["lip"] + 1)):
+            c45 = r * math.sqrt(0.5)
+            td = Part.Face(Part.makePolygon([V(S[0] - c45, 0, S[1] + c45), V(S[0] + c45, 0, S[1] + c45),
+                                             V(S[0], 0, S[1] + r * math.sqrt(2)), V(S[0] - c45, 0, S[1] + c45)]))
+            td = td.extrude(V(0, y1_ - y0_, 0))
+            td.translate(V(0, sgn * y0_ if sgn > 0 else -y1_, 0))
+            fr = fr.cut(td)
     for fx in SF["foot_screws_x"]:
         fr = fr.cut(Part.makeCylinder(1.65, lt + 2, V(sx + fx, sgn * SF["foot_screw_y"], z0 - 1)))
     if side == "L":
         # G1 boss from the wall to the old tower's inboard face; SB5x10 thread into a nyloc in a trap open downward
-        fr = fr.fuse(ycyl(G1[0], G1[1], -yi, -IF_HUB_DRIVE["bearing"]["y"][0], 8.0))
+        w0 = IF_HUB_DRIVE["bearing"]["y"][0]
+        fr = fr.fuse(ycyl(G1[0], G1[1], -yi, -w0, 8.0))
+        # haunch under the boss (it stands 15 mm off the wall): tangent at the tip, g1_haunch deeper at the wall
+        hz = G1[1] - 8.0
+        hn = Part.Face(Part.makePolygon([V(0, -yi, G1[1]), V(0, -w0 - 0.5, G1[1]), V(0, -w0 - 0.5, hz - SF["g1_haunch"]),
+                                         V(0, -yi, hz), V(0, -yi, G1[1])])).extrude(V(16.0, 0, 0))
+        hn.translate(V(G1[0] - 8.0, 0, 0))
+        fr = fr.fuse(hn)
         fr = fr.cut(ycyl(G1[0], G1[1], -yi + 1, -yw - 1, 2.1))
         trap = hexhole(7.2, G1[0], G1[1], -52.3, -57.7)
         fr = fr.cut(trap.fuse(box(G1[0] - 3.6, -52.3, G1[1] - 20, G1[0] + 3.6, -57.7, G1[1])))
@@ -203,12 +277,13 @@ def _geared_tower_side(side, sgn):
     out.append(P("Brg_6804_J%d" % jn, at(H.bearing(B["d"], B["D"], B["B"], sgn * B["y"][0], sgn), sx, sz), "CAT", "6804ZZ", "alu"))
     # servo, its horn, the pinion and the screws (the servo turns its pinion; modelled static at the STOW clocking)
     sv, svc = H.sts3215(0.0, -1)
-    out.append(Part_("J%d_Servo_STS3215" % jn, sts_place(sv, sgn * ys, sgn, ang, *pc), sts_place(svc, sgn * ys, sgn, ang, *pc),
+    sa = _servo_ang()
+    out.append(Part_("J%d_Servo_STS3215" % jn, sts_place(sv, sgn * ys, sgn, sa, *pc), sts_place(svc, sgn * ys, sgn, sa, *pc),
                      "CAT", "STS3215", "motor", "J%d drive, 3:1 through the 18T/54T stage" % jn))
     hv, hc = H.sts_horn(0.0, -1)
     out.append(Part_("Servo_Horn_STS_J%d" % jn, sts_place(hv, sgn * ys, sgn, ang, *pc), sts_place(hc, sgn * ys, sgn, ang, *pc),
                      "CAT", "HORN-25T", "alu", "supplied with the servo"))
-    out += sts_case_screws("J%d" % jn, sgn * ys, sgn, ang, *pc)
+    out += sts_case_screws("J%d" % jn, sgn * ys, sgn, sa, *pc)
     m, zp = GEAR["module"], GEAR["z_pinion"]
     y_g0, y_g1 = sgn * GEAR["y0"], sgn * (GEAR["y0"] + GEAR["face"])
     pv, pchk, _rp = H.spur_gear(m, zp, min(y_g0, y_g1), max(y_g0, y_g1), 4.0, phase=ang + 180.0 + 180.0 / zp)   # a gap faces the 54T gear
@@ -235,7 +310,7 @@ def motor_hub(sgn, journal=False):
     st = IF_HUB_DRIVE["stub"]
     y_fl = sgn * st["collar_y"][0]                                        # flange outboard face (51.5)
     y_in = sgn * 47.0
-    h = ycyl(0, 0, y_fl, y_in, HUB_R)
+    h = ycyl(0, 0, y_fl, y_in, PR["output_hub"]["flange_d"] / 2 if BUILD == "PRINTED" else HUB_R)
     h = h.fuse(ycyl(0, 0, sgn * st["collar_y"][0], sgn * st["collar_y"][1], st["collar_d"] / 2))
     h = h.fuse(hexhole(st["hex_af"], 0, 0, sgn * st["hex_y"][0], sgn * st["hex_y"][1]))
     h = h.fuse(ycyl(0, 0, sgn * st["shoulder_y"][0], sgn * st["shoulder_y"][1], st["shoulder_d"] / 2))   # race shoulder
@@ -246,7 +321,7 @@ def motor_hub(sgn, journal=False):
     name = "J2_Output_Hub_Journal" if journal else "J1_Output_Hub"
     if BUILD == "PRINTED":
         parts.append(Part_(name, h.removeSplitter(), h.removeSplitter(), "PRINT",
-                           "custom: PETG print, " + ("10 AF hex drives crank R" if journal else "12 AF hex pilot in UA-L, D12 seat for crank L's 6701"), "pla"))
+                           "custom: PETG print, " + ("10 AF hex drives crank R" if journal else "14 AF hex pilot in UA-L, D12 seat for crank L's 6701") + "; prints journal end down", "pla"))
     else:
         parts.append(Part_(name, h.removeSplitter(), h.removeSplitter(), "AL", "custom: 6061 turned + milled hex", "alu"))
     return parts
@@ -255,7 +330,7 @@ def motor_hub(sgn, journal=False):
 def _hub_inboard(h, sgn, journal, y_in, y_fl):
     """Inboard side of either base drive's hub (the same on GEARED and DIRECT: the upper arm and crank don't change).
     J1: pilot into UA-L + 3x M3 tapped PCD20.  J2: D12 h6 journal through the UA-R 6701, drive flat, M4 tapped end.
-    BUILD=PRINTED (params/printed.toml): J1's pilot is a 12 AF hex in UA-L, then a D14 shoulder and a D12 seat for
+    BUILD=PRINTED (params/printed.toml): J1's pilot is a 14 AF hex in UA-L, then a D14 shoulder and a D12 seat for
     crank L's 6701 (crank L turns with J2 on it); J2's journal ends in a 10 AF hex that drives crank R."""
     if BUILD == "PRINTED":
         if not journal:

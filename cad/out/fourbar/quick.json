@@ -758,13 +758,13 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 9.5
+   "s": 9.7
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m",
-   "s": 3.8
+   "s": 4.0
   },
   {
    "check": "catalogue",
@@ -787,14 +787,14 @@
   {
    "check": "bloat",
    "ok": null,
-   "note": "0 findings (none), 86 kept",
-   "s": 3.7
+   "note": "0 findings (none), 90 kept",
+   "s": 3.9
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 57.6
+   "s": 57.8
   },
   {
    "check": "holes/eng",
@@ -815,5 +815,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 154.1
+ "elapsed_s": 158.7
 }
