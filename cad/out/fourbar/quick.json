@@ -746,7 +746,7 @@
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 2.0
+   "s": 1.9
   },
   {
    "check": "interfaces",
@@ -764,7 +764,7 @@
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m",
-   "s": 4.1
+   "s": 3.8
   },
   {
    "check": "catalogue",
@@ -782,19 +782,19 @@
    "check": "seating",
    "ok": true,
    "note": "107 fasteners, 0 FAIL",
-   "s": 6.8
+   "s": 6.4
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "0 findings (none), 90 kept",
-   "s": 3.8
+   "note": "0 findings (none), 86 kept",
+   "s": 3.7
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 61.5
+   "s": 57.6
   },
   {
    "check": "holes/eng",
@@ -815,5 +815,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 159.0
+ "elapsed_s": 154.1
 }

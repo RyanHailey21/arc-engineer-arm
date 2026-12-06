@@ -4,7 +4,7 @@
   {
    "kind": "dead-def",
    "path": "cad/params.py",
-   "line": 201,
+   "line": 215,
    "name": "use_release_variant",
    "detail": "function `use_release_variant` is never referenced",
    "id": "dead-def:cad/params.py:use_release_variant",
@@ -790,16 +790,14 @@
   "out-unindexed": 0,
   "scratch": 0
  },
- "scanned": 97,
+ "scanned": 98,
  "stale_keep": [],
  "notes": [
   "fourbar/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
-  "fourbar_direct/map_parts.md is older than the model inputs (rerun tools/make_map.py)"
+  "fourbar_direct/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
+  "fourbar_printed/map_parts.md is older than the model inputs (rerun tools/make_map.py)"
  ],
  "new": [],
- "resolved": [
-  "unused-import:cad/tools/fit_coupons.py:math",
-  "unused-import:cad/tools/fit_coupons.py:os"
- ],
+ "resolved": [],
  "keep_file": "cad/tools/bloat_keep.toml"
 }

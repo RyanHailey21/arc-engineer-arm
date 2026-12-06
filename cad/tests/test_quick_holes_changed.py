@@ -6,7 +6,8 @@ parts the fingerprint says changed, the defects that used to surface only in the
      1 mm past the end of its thread.
 Each must be found by changed_parts() from fingerprint entries and FAIL in changed_holes(); before the edit the same
 parts must pass.  Exit 1 on FAIL.
-    python -I cad/tools/run.py cad/tests/test_quick_holes_changed.py      (then with BASE_DRIVE=DIRECT)
+    python -I cad/tools/run.py cad/tests/test_quick_holes_changed.py      (then with BUILD=MACHINED: case 2 needs
+    a blind tapped hole, which only the machined build has)
 """
 import os
 import sys
@@ -22,6 +23,7 @@ import check_engagement as E     # noqa: E402
 import check_holes as H          # noqa: E402
 import fingerprint as F          # noqa: E402
 import quick_check as Q          # noqa: E402
+import params                    # noqa: E402
 
 bodies = M.build_bodies()
 find = {p.name: (bn, p) for bn, ps in bodies.items() for p in ps}
@@ -71,7 +73,11 @@ else:
 q, jaw_ = M.pose_q("STOW")
 placed = list(M.placed(bodies, *q, jaw=jaw_, which="vis"))
 blind = sorted(r for r in E.scan(placed)[0] if r.startswith("OK") and " blind " in r)
-if not blind:
+if not blind and params.build() == "PRINTED":
+    # the printed build taps only through holes (standoffs, roll hub); check_engagement FAILs a screw past the thread
+    # of a BLIND hole only, so the defect class of case 2 does not exist there (run BUILD=MACHINED for it)
+    print("  %-11s n/a: no blind tapped hole in %s" % ("engagement", M.VARIANT))
+elif not blind:
     fails.append("fixture: no blind tapped hole with a screw in %s" % M.VARIANT)
 else:
     w = blind[0].split()                 # OK part M3 blind drill 4.5 thread 3.0 screw NAME engages 3.0

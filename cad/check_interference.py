@@ -234,10 +234,16 @@ def main():
     with open(rep, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    txt = "\n".join(lines)
-    bad = [int(n) for n in re.findall(r"(\d+) (?:distinct )?overlapping", txt) + re.findall(r": (\d+) overlaps", txt)]
-    params.record("interference_full", "FAIL" if any(bad) else "PASS", [rep],
+    params.record("interference_full", verdict("\n".join(lines)), [rep],
                   "static, 14 task poses, field clearance, donut lift")
 
 
-main()
+def verdict(txt):
+    """FAIL when any stage of the report counts an overlap: [1] and [3] ': N overlaps', [2] 'N distinct overlapping
+    pairs', [3b] 'N overlapping pairs'."""
+    bad = [int(n) for n in re.findall(r"(\d+) (?:distinct )?overlapping", txt) + re.findall(r": (\d+) overlaps", txt)]
+    return "FAIL" if any(bad) else "PASS"
+
+
+if not os.environ.get("QC_IMPORT"):          # cad/tests/test_interference_defects.py imports the functions only
+    main()

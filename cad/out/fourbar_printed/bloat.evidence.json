@@ -1,0 +1,33 @@
+{
+ "status": "pass",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "bloat",
+  "status": "pass",
+  "reason": "PASS: BLOAT 0 findings (none), 86 kept",
+  "scope": "BLOAT 0 findings (none), 86 kept",
+  "versions": {
+   "python": "3.14.10",
+   "platform": "Windows"
+  },
+  "implementation_sha256": "bf32a6f761c789d690ae1bd44d7f51b82217bb736bac3b9944f0684567e1d1af",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/bloat.inputs.json",
+    "sha256": "42ef3ffaab9cbf458e4df51c5f9e7bb4321055638327299ba20a19da9cce2f4c"
+   }
+  ],
+  "artifacts": [],
+  "extensions": {
+   "variant": "FOURBAR_PRINTED",
+   "time": "2026-12-06T06:13:51",
+   "inputs_hash": "603e55b329e8ba27",
+   "external_copies": [
+    "out/bloat_report.md",
+    "out/bloat_report.json"
+   ]
+  }
+ }
+}

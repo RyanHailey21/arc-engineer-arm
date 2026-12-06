@@ -2,7 +2,8 @@
 """Evidence-format tests (plain Python, no FreeCAD):  python -I cad/tests/test_evidence.py
 params.record() must write cad-evidence/1 reports that the mechanical-workflow-template's verify_report accepts,
 that it rejects once an artifact changes, and that map statuses honestly (WARN -> pass, crash -> unknown).
-Uses a throw-away variant directory (cad/out/evidencetest/) and removes it afterwards."""
+Uses a throw-away variant directory (cad/out/evidencetest/, evidencetest_printed/ for the printed build) and removes
+it afterwards."""
 import json
 import os
 import shutil
@@ -14,7 +15,7 @@ os.environ["GRIP"] = "EVIDENCETEST"
 sys.path.insert(0, CAD)
 import params  # noqa: E402
 
-JOB = os.path.join(CAD, "out", "evidencetest")
+JOB = os.path.join(CAD, "out", params.variant().lower())   # follows BUILD: evidencetest_printed under PRINTED
 fails = 0
 
 
