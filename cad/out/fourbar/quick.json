@@ -758,13 +758,13 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 9.7
+   "s": 9.6
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m",
-   "s": 4.0
+   "s": 3.7
   },
   {
    "check": "catalogue",
@@ -782,19 +782,19 @@
    "check": "seating",
    "ok": true,
    "note": "107 fasteners, 0 FAIL",
-   "s": 6.4
+   "s": 6.3
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 90 kept",
-   "s": 3.9
+   "s": 4.4
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 57.8
+   "s": 61.2
   },
   {
    "check": "holes/eng",
@@ -815,5 +815,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 158.7
+ "elapsed_s": 158.1
 }

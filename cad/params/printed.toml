@@ -49,6 +49,16 @@ a_bolt = 80             # M5 BHCS at pivot A: head on crank L (-35), nyloc on cr
 b_bolt = 70             # M5 BHCS at pivot B: head on rod AB L's bearing (-31.5), nyloc on rod AB R's (31.5)
 b_boss = [9.0, 8.0]     # D x height of the boss on each forearm plate at B (was the loose Spacer_B, now both sides)
 
+[soften]                # arm.core.soften(): finish pass on the printed build's own parts (frames, base plate, cranks)
+enabled = true
+fillet_r = 1.0          # convex outside edges
+chamfer = 0.6           # 45 deg on edges on the print bed (also takes the elephant's foot) or next to a downward face
+min_edge = 2.0          # shorter edges are left sharp
+face_factor = 2.2       # both faces must be at least this many sizes wide across the edge (thin walls keep theirs)
+max_cos = 0.8           # edges whose faces meet flatter than ~37 deg are left alone
+down_cos = 0.72         # a face pointing within ~44 deg of the print direction counts as downward
+max_volume_pct = 3.0    # reject a result that changes the part's volume by more
+
 [output_hub]            # J1/J2 hubs print standing on the outboard journal end, axis vertical
 flange_d = 28.0         # was D40 (rev B: it sat in the CF tower bore). Nothing in the printed build bears on the rim:
                         # UA-L's 3x M3 sit on PCD20 (2.75 mm wall outside the pilots), the 54T gear stops on the D28

@@ -342,7 +342,7 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1196.4,
+  "arm_g": 1196.1,
   "past_wrist_g": 523.3,
   "head_g": 331.9,
   "worst_static_Nm": {
@@ -528,37 +528,27 @@
  "holes_changed": {
   "parts": [
    "CRANK/Crank_L",
-   "CRANK/J2_Output_Hub_Journal",
-   "GROUND/J1_Servo_STS3215",
-   "GROUND/J2_Servo_STS3215",
-   "GROUND/PAN_M2x12_J1_0",
-   "GROUND/PAN_M2x12_J1_1",
-   "GROUND/PAN_M2x12_J1_2",
-   "GROUND/PAN_M2x12_J1_3",
-   "GROUND/PAN_M2x12_J2_0",
-   "GROUND/PAN_M2x12_J2_1",
-   "GROUND/PAN_M2x12_J2_2",
-   "GROUND/PAN_M2x12_J2_3",
+   "CRANK/Crank_R",
+   "GROUND/Base_Plate",
    "GROUND/Shoulder_Frame_L",
-   "GROUND/Shoulder_Frame_R",
-   "UPPER/J1_Output_Hub"
+   "GROUND/Shoulder_Frame_R"
   ],
   "fails": []
  },
  "assembly_changed": [],
  "changed_step": [
+  "Base_Plate",
   "Shoulder_Frame_L",
   "Shoulder_Frame_R",
-  "J1_Output_Hub",
-  "Crank_L",
-  "J2_Output_Hub_Journal"
+  "Crank_R",
+  "Crank_L"
  ],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.9
+   "s": 2.0
   },
   {
    "check": "interfaces",
@@ -570,13 +560,13 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 9.3
+   "s": 9.5
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m",
-   "s": 3.5
+   "s": 3.9
   },
   {
    "check": "catalogue",
@@ -594,31 +584,31 @@
    "check": "seating",
    "ok": true,
    "note": "101 fasteners, 0 FAIL",
-   "s": 6.3
+   "s": 6.6
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 90 kept",
-   "s": 3.7
+   "s": 4.0
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "CHANGED (226 differences; re-record if intended)",
-   "s": 57.0
+   "note": "CHANGED (96 differences; re-record if intended)",
+   "s": 57.8
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "15 changed parts (5 made): 24 holes, 0 tapped holes; 0 FAIL",
-   "s": 5.1
+   "note": "5 changed parts (5 made): 28 holes, 0 tapped holes; 0 FAIL",
+   "s": 6.5
   },
   {
    "check": "assembly",
    "ok": true,
-   "note": "15 changed parts, 0 stuck",
-   "s": 780.1
+   "note": "5 changed parts, 0 stuck",
+   "s": 906.3
   },
   {
    "check": "print-step",
@@ -627,5 +617,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 940.6
+ "elapsed_s": 1141.8
 }

@@ -157,7 +157,10 @@ def shoulder_frame(side, sgn):
         fr = fr.cut(ycyl(G1[0], G1[1], -yi + 1, -yw - 1, 2.1))
         trap = hexhole(7.2, G1[0], G1[1], -52.3, -57.7)
         fr = fr.cut(trap.fuse(box(G1[0] - 3.6, -52.3, G1[1] - 20, G1[0] + 3.6, -57.7, G1[1])))
-    fr = fr.removeSplitter()
+    # finish: prints standing on the deck face. The ledge's outboard edges stay sharp: the foot screws sit 1.85 mm
+    # from them (a fillet left 0.85 mm of wall)
+    ledge_edge = box(x0 - 1, sgn * (SF["foot_screw_y"] + 1.0), z0 - 1, x1 + 1, sgn * (ylo + 1), z0 + lt + 1)
+    fr = soften(fr.removeSplitter(), (0, 0, -1), (ledge_edge,))
     return Part_("Shoulder_Frame_%s" % side, fr, fr, "PRINT",
                  "custom: PETG print, stands on the base plate (bearing wall + servo pocket + foot)", "pla",
                  "J%d drive: 6804 seat, STS3215 pocket; 3x M3 to the base plate" % (1 if sgn < 0 else 2))
@@ -183,6 +186,7 @@ def body_ground():
             for sg in (-1, 1):
                 # insert 3.8 long; the hole runs 0.7 deeper for the screw tip (0.5 mm floor left)
                 base = base.cut(Part.makeCylinder(2.0, 4.51, V(sx + fx, sg * SF["foot_screw_y"], zb + t - 4.5)))
+        base = soften(base, (0, 0, -1))
         out.append(Part_("Base_Plate", base, base, "PRINT", "custom: PETG print, 5 mm, 6x M3 heat-set inserts", "pla",
                          "4x M4 to chassis; carries both shoulder frames"))
     else:

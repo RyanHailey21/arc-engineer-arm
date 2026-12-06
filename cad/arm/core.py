@@ -220,6 +220,133 @@ def fillet_z(shape, r):
         return shape
 
 
+def _face_normal(f, p):
+    """Outward normal of face f at point p (Face.normalAt already accounts for the face's orientation)."""
+    return f.normalAt(*f.Surface.parameter(p))
+
+
+def _soften_edges(shape, down, kind, s, protect):
+    """Candidate edges for soften(): convex edges between two planes, or between a plane and the outer side of a
+    cylinder (bosses, outline arcs; hole rims are concave-side cylinders and are skipped), not tangent, not short, not
+    in a protect zone, and with both faces wide enough for the size. kind 'chamfer': on the bed or next to a face that
+    points down; 'fillet': the rest."""
+    zb = min(v.Point.dot(down * -1) for v in shape.Vertexes)
+    out = []
+    for e in shape.Edges:
+        if e.Length < s["min_edge"]:
+            continue
+        fs = shape.ancestorsOfType(e, Part.Face)
+        if len(fs) != 2:
+            continue
+        m = e.valueAt((e.FirstParameter + e.LastParameter) / 2)
+        if any(p.isInside(m, 1e-6, True) for p in protect):
+            continue
+        ns, ok = [], True
+        for f in fs:
+            st = f.Surface.TypeId
+            if st == "Part::GeomPlane":
+                pass
+            elif st == "Part::GeomCylinder":
+                ax = f.Surface.Axis
+                rad = (m - f.Surface.Center) - ax * (m - f.Surface.Center).dot(ax)
+                if _face_normal(f, m).dot(rad) <= 0:          # concave side: a bore or hole rim
+                    ok = False
+            else:
+                ok = False
+            if not ok:
+                break
+            ns.append(_face_normal(f, m))
+        if not ok or ns[0].dot(ns[1]) > s["max_cos"]:        # tangent or nearly flat: nothing to round
+            continue
+        t = e.tangentAt((e.FirstParameter + e.LastParameter) / 2)
+        conv = True
+        for i in (0, 1):                                      # convex: moving into face i goes against face j's normal
+            d = t.cross(ns[i]); d.normalize()
+            f = fs[i]
+            p = m + d * 0.05
+            if f.distToShape(Part.Vertex(p))[0] > 1e-3:
+                d = d * -1
+            if d.dot(ns[1 - i]) >= -1e-6:
+                conv = False
+        if not conv:
+            continue
+        size = s["chamfer"] if kind == "chamfer" else s["fillet_r"]
+        if any(f.Area / e.Length < s["face_factor"] * size for f in fs if f.Surface.TypeId == "Part::GeomPlane"):
+            continue
+        on_bed = all(abs(v.Point.dot(down * -1) - zb) < 1e-3 for v in e.Vertexes)
+        faces_down = any(n.dot(down) > s["down_cos"] for n in ns)
+        if (kind == "chamfer") == (on_bed or faces_down):
+            out.append(e)
+    return out
+
+
+def _soften_apply(shape, edges, op, size, vol0, s):
+    """Round/chamfer the edges; drop edges the kernel refuses (halving) and keep only a valid single solid whose
+    volume changes by less than max_volume_pct."""
+    def good(r):
+        return (r is not None and r.isValid() and len(r.Solids) == 1
+                and abs(r.Volume - vol0) / vol0 * 100 < s["max_volume_pct"])
+
+    def tryit(sh, es):
+        try:
+            r = sh.makeFillet(size, es) if op == "fillet" else sh.makeChamfer(size, es)
+        except Exception:
+            return None
+        return r if good(r) else None
+
+    def rec(es, depth):
+        """Groups of edges that each round on the original shape."""
+        if not es:
+            return []
+        if tryit(shape, es) is not None:
+            return [es]
+        if len(es) == 1 or depth > 6:
+            return []
+        h = len(es) // 2
+        return rec(es[:h], depth + 1) + rec(es[h:], depth + 1)
+
+    def key(e):
+        m = e.valueAt((e.FirstParameter + e.LastParameter) / 2)
+        return (round(m.x, 2), round(m.y, 2), round(m.z, 2), round(e.Length, 2))
+
+    groups = rec(edges, 0)
+    allk = [e for g in groups for e in g]
+    r = tryit(shape, allk) if len(groups) > 1 else None
+    if len(groups) == 1:
+        r = tryit(shape, groups[0])
+    if r is not None:
+        return r, len(allk), len(edges)
+    # together they fail: apply the groups one after another (edges found again on the updated shape)
+    cur, n = shape, 0
+    for g in groups:
+        ks = {key(e) for e in g}
+        es = [e for e in cur.Edges if key(e) in ks]
+        r = tryit(cur, es) if len(es) == len(g) else None
+        if r is not None:
+            cur, n = r, n + len(g)
+    return cur, n, len(edges)
+
+
+def soften(shape, down, protect=(), size=None):
+    """Printed parts look finished and print clean (params/printed.toml [soften]): convex outside edges get a
+    fillet, edges on the print bed or next to a downward face a 45 deg chamfer (a fillet there would overhang).
+    Bores, hole rims, concave corners and the protect solids (hex drives, locating faces) keep their edges.
+    down: the part's print direction (vector toward the bed, model frame)."""
+    s = dict(PR["soften"])
+    if size:
+        s["fillet_r"], s["chamfer"] = size
+    if not s["enabled"]:
+        return shape
+    down = V(*down)
+    down.normalize()
+    vol0 = shape.Volume
+    out = shape
+    for op in ("chamfer", "fillet"):
+        es = _soften_edges(out, down, op, s, protect)
+        out, _k, _n = _soften_apply(out, es, op, s["chamfer"] if op == "chamfer" else s["fillet_r"], vol0, s)
+    return out.removeSplitter() if out is not shape else shape
+
+
 def at(pair, x=0.0, z=0.0, y=0.0):
     out = []
     for s in pair[:2]:

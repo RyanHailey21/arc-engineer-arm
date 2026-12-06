@@ -81,7 +81,8 @@ def _printed_crank(sgn):
         cr = cr.cut(ycyl(0, 0, sgn * (b1 + 1), sgn * (b1 - 4.0), 9.0))       # 6701 seat (D18), 4 deep
         cr = cr.cut(ycyl(0, 0, sgn * (b0 - 1), sgn * (b1 - 3.9), 7.5))       # lip: stops the outer race
         what = "6701 on the J1 hub, driven through the A bolt"
-    cr = cr.removeSplitter()
+    # finish: both print flat with +y toward the bed; crank R's hex bore keeps sharp edges (full engagement)
+    cr = soften(cr.removeSplitter(), (0, 1, 0), (ycyl(0, 0, -60, 60, 7.5),) if sgn > 0 else ())
     return Part_("Crank_%s" % ("R" if sgn > 0 else "L"), cr, cr, "PRINT", "custom: PETG print, 4 mm, " + what, "pla")
 
 
