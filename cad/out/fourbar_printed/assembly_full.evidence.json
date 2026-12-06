@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/assembly_full.inputs.json",
-    "sha256": "42ef3ffaab9cbf458e4df51c5f9e7bb4321055638327299ba20a19da9cce2f4c"
+    "sha256": "55d553db547c02f187ae875202ef4e1e060ce68975e2394d6bf02c0722ff9b5e"
    }
   ],
   "artifacts": [
    {
     "id": "assembly_full.json",
     "path": "assembly_full.json",
-    "sha256": "3756bb9dd104d836c465c2636373e8b1b00eb8d0a9ba7426f01a36fa658ffea7"
+    "sha256": "9141aef6675e6d7a11b6d27f5af41b3a7746b8a77ae4563dc51dcfba63f358b0"
    }
   ],
   "extensions": {
    "variant": "FOURBAR_PRINTED",
-   "time": "2026-12-05T23:56:40",
-   "inputs_hash": "603e55b329e8ba27",
+   "time": "2026-12-06T13:09:35",
+   "inputs_hash": "d5d4bbf0ee6a0b07",
    "external_copies": []
   }
  }

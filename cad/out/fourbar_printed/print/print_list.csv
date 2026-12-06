@@ -1,0 +1,73 @@
+file,part,body,print in,size_mm,volume_cm3,Ender-3 S1 Pro,also fits,production part,note
+Crank_L.stl,Crank_L,CRANK,PETG (or PLA),102 x 28 x 5.5,5.6,flat,P1S; K2 Pro; H2D,"PETG print, 4 mm, 6701 on the J1 hub, driven through the A bolt",
+Crank_R.stl,Crank_R,CRANK,PETG (or PLA),102 x 28 x 6.0,7.3,flat,P1S; K2 Pro; H2D,"PETG print, 4 mm, 10 AF hex on the J2 hub",
+Drive_Gear_m2_54T_J2.stl,Drive_Gear_m2_54T_J2,CRANK,PETG (or PLA),112 x 112 x 9.0,64.2,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
+J2_Output_Hub_Journal.stl,J2_Output_Hub_Journal,CRANK,PETG (or PLA),41 x 28 x 28.0,12.4,flat,P1S; K2 Pro; H2D,"PETG print, 10 AF hex drives crank R; prints journal end down",
+Spacer_6804_J2.stl,Spacer_6804_J2,CRANK,PETG (or PLA),22 x 22 x 3.0,1.1,flat,P1S; K2 Pro; H2D,6061 inner-race retainer,
+Tube_A.stl,Tube_A,CRANK,PETG (or PLA),55 x 8 x 8.0,1.6,flat,P1S; K2 Pro; H2D,"PETG print, D8/D5.2 x 55",clamps both rod-AB inner races
+Elbow_Shaft_D10x101.stl,Elbow_Shaft_D10x101,FOREARM,"PETG (or PLA), or cut from the D10 rod",101 x 10 x 10.0,7.9,flat,P1S; K2 Pro; H2D,"cut from McMaster 6112K47 D10 h6 rod, ground e-clip grooves",
+FA_Standoff_D8_0.stl,FA_Standoff_D8_0,FOREARM,PETG (or PLA),33 x 8 x 8.0,1.5,flat,P1S; K2 Pro; H2D,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",
+FA_Standoff_D8_1.stl,FA_Standoff_D8_1,FOREARM,PETG (or PLA),33 x 8 x 8.0,1.5,flat,P1S; K2 Pro; H2D,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",
+Forearm_L_CF3_A.stl,Forearm_L_CF3,FOREARM,PETG (or PLA); print flat,266 x 28 x 11.0,15.6,diagonal,P1S (diagonal); K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 176; socket wall 4.50 mm
+Forearm_L_CF3_B.stl,Forearm_L_CF3,FOREARM,PETG (or PLA); print flat,191 x 26 x 3.0,9.1,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 176; socket wall 4.50 mm
+Forearm_R_CF3_A.stl,Forearm_R_CF3,FOREARM,PETG (or PLA); print flat,266 x 28 x 11.0,15.6,diagonal,P1S (diagonal); K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 176; socket wall 4.50 mm
+Forearm_R_CF3_B.stl,Forearm_R_CF3,FOREARM,PETG (or PLA); print flat,191 x 26 x 3.0,9.1,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 176; socket wall 4.50 mm
+Tube_B.stl,Tube_B,FOREARM,PETG (or PLA),33 x 8 x 8.0,1.0,flat,P1S; K2 Pro; H2D,"PETG print, D8/D5.2 x 33",between the forearm plates at B
+Clevis_L_CF3.stl,Clevis_L_CF3,GRIPPER,PETG (or PLA); print flat,70 x 68 x 3.0,11.6,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), D-bore, 4x csk",
+Clevis_R_CF3.stl,Clevis_R_CF3,GRIPPER,PETG (or PLA); print flat,70 x 68 x 3.0,11.7,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), plain D10.15 bore",
+Roll_Housing.stl,Roll_Housing,GRIPPER,PETG (or PLA),62 x 51 x 44.0,36.7,flat,P1S; K2 Pro; H2D,"PETG-CF print, M3 inserts",Print on tray floor; locally support the 2 to 2.65 mm projecting bosses.
+Wrist_Shaft_Coupler.stl,Wrist_Shaft_Coupler,GRIPPER,PETG (or PLA),24 x 24 x 2.0,0.8,flat,P1S; K2 Pro; H2D,"6061, D6 D-bore on the shaft step, 4x M3 clearance (horn)",
+Wrist_Shaft_D10x71.stl,Wrist_Shaft_D10x71,GRIPPER,"PETG (or PLA), or cut from the D10 rod",71 x 10 x 10.0,5.2,flat,P1S; K2 Pro; H2D,"cut from McMaster 6112K47 D10 h6 rod, D6x4 ground step, D-flats, e-clip groove",
+Base_Plate.stl,Base_Plate,GROUND,PETG (or PLA),160 x 150 x 5.0,99.3,flat,P1S; K2 Pro; H2D,"PETG print, 5 mm, 6x M3 heat-set inserts",4x M4 to chassis; carries both shoulder frames
+Pinion_m2_18T_J1.stl,Pinion_m2_18T_J1,GROUND,PETG (or PLA),40 x 40 x 9.0,8.3,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 18T, 4x M3 cbore",
+Pinion_m2_18T_J2.stl,Pinion_m2_18T_J2,GROUND,PETG (or PLA),40 x 40 x 9.0,8.3,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 18T, 4x M3 cbore",
+Shoulder_Frame_L.stl,Shoulder_Frame_L,GROUND,PETG (or PLA),178 x 151 x 54.0,259.7,flat,P1S; K2 Pro; H2D,"PETG print, stands on the base plate (bearing wall + servo pocket + foot)","J1 drive: 6804 seat, STS3215 pocket; 3x M3 to the base plate"
+Shoulder_Frame_R.stl,Shoulder_Frame_R,GROUND,PETG (or PLA),163 x 151 x 54.0,250.0,flat,P1S; K2 Pro; H2D,"PETG print, stands on the base plate (bearing wall + servo pocket + foot)","J2 drive: 6804 seat, STS3215 pocket; 3x M3 to the base plate"
+Spacer_G1.stl,Spacer_G1,GROUND,PETG (or PLA),9 x 9 x 6.0,0.3,flat,P1S; K2 Pro; H2D,D9/D5.2 x 6 alu,
+Gripper_Palm.stl,Gripper_Palm,HEAD,PETG (or PLA),137 x 54 x 32.0,82.2,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),
+Roll_Hub.stl,Roll_Hub,HEAD,PETG (or PLA),36 x 36 x 16.0,6.4,flat,P1S; K2 Pro; H2D,"6061 turned, D20 journal in 6704",
+Jaw_Block_L.stl,Jaw_Block_L,JAW_L,PETG (or PLA),62 x 59 x 38.0,69.8,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),"print lying on its flat outer face (the side away from the pad), no supports; ream the upper D4 pin bores 4.1; the floor's pin bores are a press fit"
+Jaw_Block_R.stl,Jaw_Block_R,JAW_R,PETG (or PLA),62 x 59 x 38.0,69.8,flat,P1S; K2 Pro; H2D,PETG-CF print (concept),"print lying on its flat outer face (the side away from the pad), no supports; ream the upper D4 pin bores 4.1; the floor's pin bores are a press fit"
+Level_Hub_Wrist.stl,Level_Hub_Wrist,LEVEL,PETG (or PLA),22 x 19 x 14.5,1.3,flat,P1S; K2 Pro; H2D,"6061 turned hub, hex key af19, 6700 seat",
+Washer_Dv2_head.stl,Washer_Dv2_head,LEVEL,PETG (or PLA); 0.5 mm = 3 layers at 0.16,7 x 7 x 0.5,0.0,flat,P1S; K2 Pro; H2D,"301 SS shim stock 0.5, laser cut",
+Washer_PTFE_Dv2.stl,Washer_PTFE_Dv2,LEVEL,PETG (or PLA),9 x 9 x 1.0,0.0,flat,P1S; K2 Pro; H2D,"PTFE sheet 1.0, laser cut",
+Wrist_Level_Member_CF3.stl,Wrist_Level_Member_CF3,LEVEL,PETG (or PLA); print flat,71 x 70 x 3.0,8.6,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), hex af19",
+Wrist_Servo_Cradle.stl,Wrist_Servo_Cradle,LEVEL,PETG (or PLA),73 x 60 x 45.4,23.5,flat,P1S; K2 Pro; H2D,"PETG-CF print, 4x M3 heat-set inserts",J3 STS3215 cradle
+Link_LD_bot_CF3.stl,Link_LD_bot_CF3,LK_LD,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_LD_hi_CF3.stl,Link_LD_hi_CF3,LK_LD,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_LD_lo_CF3.stl,Link_LD_lo_CF3,LK_LD,PETG (or PLA); print flat,58 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Sector_m1_77T_L.stl,Sector_m1_77T_L,LK_LD,PETG (or PLA),46 x 43 x 5.0,4.9,flat,P1S; K2 Pro; H2D,"POM/PA12 sector gear m1 77T, 5 thick (concept)",
+Link_LI_bot_CF3.stl,Link_LI_bot_CF3,LK_LI,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_LI_hi_CF3.stl,Link_LI_hi_CF3,LK_LI,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_LI_lo_CF3.stl,Link_LI_lo_CF3,LK_LI,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_RD_bot_CF3.stl,Link_RD_bot_CF3,LK_RD,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_RD_hi_CF3.stl,Link_RD_hi_CF3,LK_RD,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_RD_lo_CF3.stl,Link_RD_lo_CF3,LK_RD,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Sector_m1_77T_R.stl,Sector_m1_77T_R,LK_RD,PETG (or PLA),46 x 44 x 5.0,4.9,flat,P1S; K2 Pro; H2D,"POM/PA12 sector gear m1 77T, 5 thick (concept)",
+Link_RI_bot_CF3.stl,Link_RI_bot_CF3,LK_RI,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_RI_hi_CF3.stl,Link_RI_hi_CF3,LK_RI,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Link_RI_lo_CF3.stl,Link_RI_lo_CF3,LK_RI,PETG (or PLA); print flat,52 x 32 x 3.0,1.6,flat,P1S; K2 Pro; H2D,3 mm CF plate (concept),
+Level_Hub_Elbow.stl,Level_Hub_Elbow,ROCKER,PETG (or PLA),22 x 19 x 14.5,1.3,flat,P1S; K2 Pro; H2D,"6061 turned hub, hex key af19, 6700 seat",
+Level_Rocker_CF3.stl,Level_Rocker_CF3,ROCKER,PETG (or PLA); print flat,98 x 73 x 3.0,10.3,flat,P1S; K2 Pro; H2D,"3 mm CF plate (DXF), hex af19",
+Shim_Ev1.stl,Shim_Ev1,ROCKER,PETG (or PLA); 0.5 mm = 3 layers at 0.16,8 x 8 x 0.5,0.0,flat,P1S; K2 Pro; H2D,"301 SS shim stock 0.5, laser cut",
+Sleeve_E_outer.stl,Sleeve_E_outer,ROCKER,PETG (or PLA),13 x 13 x 4.0,0.2,flat,P1S; K2 Pro; H2D,D13/D10 x 4 sleeve,
+Washer_Ev2_head.stl,Washer_Ev2_head,ROCKER,PETG (or PLA); 0.5 mm = 3 layers at 0.16,7 x 7 x 0.5,0.0,flat,P1S; K2 Pro; H2D,"301 SS shim stock 0.5, laser cut",
+Washer_PTFE_E.stl,Washer_PTFE_E,ROCKER,PETG (or PLA),13 x 13 x 6.0,0.3,flat,P1S; K2 Pro; H2D,"PTFE rod D13, turned thrust sleeve",
+Washer_PTFE_Ev2.stl,Washer_PTFE_Ev2,ROCKER,PETG (or PLA),9 x 9 x 1.0,0.0,flat,P1S; K2 Pro; H2D,"PTFE sheet 1.0, laser cut",
+Rod_1_CF3_A.stl,Rod_1_CF3,ROD1,PETG (or PLA); print flat,178 x 17 x 3.0,5.8,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
+Rod_1_CF3_B.stl,Rod_1_CF3,ROD1,PETG (or PLA); print flat,185 x 17 x 3.0,5.9,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
+Rod_2_CF4_A.stl,Rod_2_CF4,ROD2,PETG (or PLA); print flat,183 x 16 x 4.0,11.2,flat,P1S; K2 Pro; H2D,4 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 175; socket wall 5.00 mm
+Rod_2_CF4_B.stl,Rod_2_CF4,ROD2,PETG (or PLA); print flat,189 x 16 x 4.0,10.2,flat,P1S; K2 Pro; H2D,4 mm CF plate (DXF),glue the dovetail to the other half (CA or epoxy); joint at x 175; socket wall 5.00 mm
+Rod_AB_CF3_A.stl,Rod_AB_CF3,ROD_AB,PETG (or PLA); print flat,178 x 17 x 3.0,5.8,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
+Rod_AB_CF3_B.stl,Rod_AB_CF3,ROD_AB,PETG (or PLA); print flat,185 x 17 x 3.0,5.9,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
+Rod_AB_L_CF3_A.stl,Rod_AB_L_CF3,ROD_AB,PETG (or PLA); print flat,178 x 17 x 3.0,5.8,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
+Rod_AB_L_CF3_B.stl,Rod_AB_L_CF3,ROD_AB,PETG (or PLA); print flat,185 x 17 x 3.0,5.9,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 170; socket wall 4.50 mm
+Drive_Gear_m2_54T_J1.stl,Drive_Gear_m2_54T_J1,UPPER,PETG (or PLA),112 x 112 x 9.0,64.2,flat,P1S; K2 Pro; H2D,"PA12 / PETG-CF print, m2 54T, 22.7 AF hex bore",
+J1_Output_Hub.stl,J1_Output_Hub,UPPER,PETG (or PLA),38 x 28 x 28.0,12.8,flat,P1S; K2 Pro; H2D,"PETG print, 14 AF hex pilot in UA-L, D12 seat for crank L's 6701; prints journal end down",
+Spacer_6804_J1.stl,Spacer_6804_J1,UPPER,PETG (or PLA),22 x 22 x 3.0,1.1,flat,P1S; K2 Pro; H2D,6061 inner-race retainer,
+UA_Standoff_D8_0.stl,UA_Standoff_D8_0,UPPER,PETG (or PLA),88 x 8 x 8.0,4.0,flat,P1S; K2 Pro; H2D,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",D8 x 88 M3 female
+UA_Standoff_D8_1.stl,UA_Standoff_D8_1,UPPER,PETG (or PLA),88 x 8 x 8.0,4.0,flat,P1S; K2 Pro; H2D,"6061 D8/D6 rod, cut to length, D2.5 thru, M3 tapped both ends (spacer)",D8 x 88 M3 female
+Upper_Arm_L_CF3_A.stl,Upper_Arm_L_CF3,UPPER,PETG (or PLA); print flat,187 x 44 x 3.0,13.3,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 166; socket wall 6.00 mm
+Upper_Arm_L_CF3_B.stl,Upper_Arm_L_CF3,UPPER,PETG (or PLA); print flat,196 x 35 x 3.0,8.4,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 166; socket wall 6.00 mm
+Upper_Arm_R_CF3_A.stl,Upper_Arm_R_CF3,UPPER,PETG (or PLA); print flat,187 x 44 x 3.0,13.1,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 166; socket wall 6.00 mm
+Upper_Arm_R_CF3_B.stl,Upper_Arm_R_CF3,UPPER,PETG (or PLA); print flat,196 x 35 x 3.0,8.4,flat,P1S; K2 Pro; H2D,3 mm CF plate (DXF),glue the dovetail (lightening slot filled locally) to the other half (CA or epoxy); joint at x 166; socket wall 6.00 mm

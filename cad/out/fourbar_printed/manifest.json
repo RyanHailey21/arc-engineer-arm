@@ -4,10 +4,10 @@
   "files": [
    "assembly_full.json"
   ],
-  "inputs_hash": "603e55b329e8ba27",
+  "inputs_hash": "d5d4bbf0ee6a0b07",
   "note": "0 stuck part(s) over the build-guide steps",
   "status": "PASS",
-  "time": "2026-12-05T23:56:40"
+  "time": "2026-12-06T13:09:35"
  },
  "bloat": {
   "evidence": "bloat.evidence.json",
@@ -27,10 +27,30 @@
    "build/steps.tex",
    "build/steps.json"
   ],
-  "inputs_hash": "603e55b329e8ba27",
-  "note": "16 steps; 65 problems",
-  "status": "FAIL",
-  "time": "2026-12-05T23:21:59"
+  "inputs_hash": "d5d4bbf0ee6a0b07",
+  "note": "16 steps; 0 problems",
+  "status": "PASS",
+  "time": "2026-12-06T14:01:04"
+ },
+ "coupons": {
+  "evidence": "coupons.evidence.json",
+  "files": [
+   "print/coupons/coupons.csv"
+  ],
+  "inputs_hash": "d5d4bbf0ee6a0b07",
+  "note": "67 fit coupons, 2 test pieces",
+  "status": "PASS",
+  "time": "2026-12-06T13:58:29"
+ },
+ "export_print": {
+  "evidence": "export_print.evidence.json",
+  "files": [
+   "print/print_list.csv"
+  ],
+  "inputs_hash": "d5d4bbf0ee6a0b07",
+  "note": "72 STL (64 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_AB_L_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1334 cm3; failed: none",
+  "status": "PASS",
+  "time": "2026-12-06T13:58:29"
  },
  "interference_full": {
   "evidence": "interference_full.evidence.json",

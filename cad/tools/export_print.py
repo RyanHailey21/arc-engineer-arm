@@ -95,8 +95,14 @@ def dovetail(x0, y0, y1, tail, c, zs=(0.0,)):
 
 
 def solid_at(shape, x0, tail, zs, wall=WALL):
-    """The dovetail(s) plus wall lie wholly in material (no hole, pocket or edge within wall)."""
-    bb = shape.BoundBox
+    """The dovetail(s) plus wall lie wholly in material (no hole, pocket or edge within wall). The probe spans the
+    plate's thickness at the station, not the whole part's: a boss elsewhere (the printed forearm's pivot-B boss makes
+    it 11 mm over a 3 mm plate) must not make every station look hollow."""
+    full = shape.BoundBox
+    slab = Part.makeBox(tail["length"] + wall + 3.0, full.YLength + 2, full.ZLength + 2,
+                        App.Vector(x0 - tail["length"] - wall - 1.0, full.YMin - 1, full.ZMin - 1))
+    loc = shape.common(slab)
+    bb = loc.BoundBox if loc.Volume > 0 else full
     for z in zs:                                        # one probe per tail, cheapest first
         pr = dovetail(x0, bb.YMin + 0.01, bb.YMax - 0.01, tail, wall, (z,))
         pr = pr.common(Part.makeBox(pr.BoundBox.XLength, bb.YLength - 0.02, pr.BoundBox.ZLength,

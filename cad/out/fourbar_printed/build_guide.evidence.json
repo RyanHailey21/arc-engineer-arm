@@ -1,12 +1,12 @@
 {
- "status": "fail",
+ "status": "pass",
  "evidence": {
   "schema": "cad-evidence/1",
   "producer": "light_weight_arm/cad/tools",
   "operation": "build_guide",
-  "status": "fail",
-  "reason": "FAIL: 16 steps; 65 problems",
-  "scope": "16 steps; 65 problems",
+  "status": "pass",
+  "reason": "PASS: 16 steps; 0 problems",
+  "scope": "16 steps; 0 problems",
   "versions": {
    "python": "3.11.14",
    "platform": "Windows",
@@ -17,19 +17,19 @@
    {
     "id": "design-inputs",
     "path": "evidence/build_guide.inputs.json",
-    "sha256": "42ef3ffaab9cbf458e4df51c5f9e7bb4321055638327299ba20a19da9cce2f4c"
+    "sha256": "55d553db547c02f187ae875202ef4e1e060ce68975e2394d6bf02c0722ff9b5e"
    }
   ],
   "artifacts": [
    {
     "id": "BOM_prototype.csv",
     "path": "print/BOM_prototype.csv",
-    "sha256": "dfc90cd7a1c6aacbcad7fe44ed3b7019f9dc87a1ad26c20c871edf79c4d7e8d7"
+    "sha256": "25d84bd59985574b5e1ffb9eb308f591ef01bdd3f9326675e9663d804b877b32"
    },
    {
     "id": "steps.tex",
     "path": "build/steps.tex",
-    "sha256": "5d48a2055f78c9af98a66ad9a1ac551ab3b2a3452188ca1ffde9a38823d60eae"
+    "sha256": "def604f7cd4d446297f43efdbf8fb5e7f5a6ab58b0075c62374d91157f6d61f7"
    },
    {
     "id": "steps.json",
@@ -39,8 +39,8 @@
   ],
   "extensions": {
    "variant": "FOURBAR_PRINTED",
-   "time": "2026-12-05T23:21:59",
-   "inputs_hash": "603e55b329e8ba27",
+   "time": "2026-12-06T14:01:04",
+   "inputs_hash": "d5d4bbf0ee6a0b07",
    "external_copies": []
   }
  }
