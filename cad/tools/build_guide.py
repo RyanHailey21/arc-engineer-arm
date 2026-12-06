@@ -96,6 +96,40 @@ STEPS = [
     dict(key="chassis", title="Mounting on the chassis", parts=[r"^SHCS_M4x12_base"], view=(1.2, -1.0, 0.7)),
 ]
 
+if M.BUILD == "PRINTED":
+    # the printed build (params/printed.toml): shoulder frames stand on the base plate, crank yoke on both sides
+    _PR = dict(
+        base=dict(key="base", title="Base plate", parts=[r"^Base_Plate", r"^Insert_M3_base", r"^Cable_Clip"],
+                  view=(1.0, -1.1, 0.8)),
+        drive_frames=dict(key="drive_frames", title="Shoulder frames with the J1 and J2 servos", bench=True,
+                          parts=[r"^Shoulder_Frame", r"^Brg_6804", r"^J[12]_Servo", r"^PAN_M2x12_J[12]_", r"^Servo_Horn_STS_J[12]",
+                                 r"^Pinion_", r"^BHCS_M3x8_pinion"], view=(0.6, -1.4, 0.7)),
+        upper_arm=dict(key="upper_arm", title="Upper arm", bench=True,
+                       parts=[r"^Upper_Arm_", r"^Brg_6700_Elbow_UA", r"^Brg_6701_Shoulder", r"^UA_Standoff", r"^BHCS_M3x\d+_UA_st",
+                              r"^PClip_UA"], view=(0.5, -1.3, 1.1)),
+        shoulder=dict(key="shoulder", title="Shoulder: upper arm, J1 hub, J2 journal and crank R", mount=["upper_arm"],
+                      parts=[r"^J1_Output_Hub", r"^BHCS_M3x6_UA_hub", r"^J2_Output_Hub_Journal", r"^Crank_R$",
+                             r"^Washer_M4_crank$", r"^SHCS_M4x8_crank$"], view=(0.9, -1.2, 0.9)),
+        base_drive=dict(key="base_drive", title="Base drive: gears, shoulder frames on the base plate, end screws",
+                        mount=["drive_frames"],
+                        parts=[r"^Drive_Gear_m2_54T", r"^BHCS_M3x12_foot", r"^Spacer_6804", r"^SHCS_M4x8_hub"],
+                        axes=[("shoulder", "Brg_6804_J1", "y", 24.0, 150.0)], view=(0.7, -1.3, 0.6)),
+        linkage=dict(key="linkage", title="Crank L, crank rods (both sides) and level-keeping rods", mount=["rods"],
+                     # crank L after G1: at STOW it covers the G1 bolt head (assembly check, 2026-12-05)
+                     parts=[r"^Crank_L$", r"^Brg_6701_Crank_L$", r"^Washer_M4_crankL$", r"^SHCS_M4x8_crankL$",
+                            r"^Tube_A$", r"^BHCS_M5x\d+_A$", r"^Nyloc_M5_A$", r"^BHCS_M5x\d+_B$", r"^Nyloc_M5_B$",
+                            r"^Spacer_G1$", r"^SB5x10_G1$", r"^Nyloc_M4_G1$", r"^Shim_Ev1$", r"^SB5x4_Ev1$", r"^Nyloc_M4_Ev1$",
+                            r"^Washer_Ev2_head$", r"^Washer_PTFE_Ev2$", r"^SB5x8_Ev2$", r"^Nyloc_M4_Ev2$"],
+                     axes=[("pivot A (cranks, rods AB)", "BHCS_M5x80_A", "y", 6.0, 3.0),
+                           ("pivot B (forearm, rods AB)", "BHCS_M5x70_B", "y", 6.0, 3.0),
+                           ("G1 (shoulder frame L, rod 1)", "SB5x10_G1", "y", 6.0, 3.0), ("Ev1 (rocker, rod 1)", "SB5x4_Ev1", "y", 6.0, 3.0),
+                           ("Ev2 (rocker, rod 2)", "SB5x8_Ev2", "y", 6.0, 3.0)], view=(0.3, -1.4, 0.7)))
+    # Tube_B sits between the forearm plates: it goes in with them on the bench
+    _PR["forearm"] = dict(STEPS[[s["key"] for s in STEPS].index("forearm")])
+    _PR["forearm"]["parts"] = _PR["forearm"]["parts"] + [r"^Tube_B$"]
+    STEPS = [_PR.get(s["key"], s) for s in STEPS]
+    PAPER = OUT      # the paper documents the released build (rev B): the printed build's tables stay in its out folder
+
 # Prototype-only items (not in the model): consumables and tools. (item, qty, use)
 EXTRAS = [
     ("consumable", "CA glue (medium) or 5-minute epoxy", "1", "dovetail halves of the upper arm, forearm and rod plates"),

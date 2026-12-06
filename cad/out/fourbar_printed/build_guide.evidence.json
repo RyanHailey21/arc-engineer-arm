@@ -1,0 +1,47 @@
+{
+ "status": "fail",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "build_guide",
+  "status": "fail",
+  "reason": "FAIL: 16 steps; 65 problems",
+  "scope": "16 steps; 65 problems",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "872e4c13f956c271345a6f14936c6a37b36ec00a23fd2feed39bf0beac224c9c",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/build_guide.inputs.json",
+    "sha256": "42ef3ffaab9cbf458e4df51c5f9e7bb4321055638327299ba20a19da9cce2f4c"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "BOM_prototype.csv",
+    "path": "print/BOM_prototype.csv",
+    "sha256": "dfc90cd7a1c6aacbcad7fe44ed3b7019f9dc87a1ad26c20c871edf79c4d7e8d7"
+   },
+   {
+    "id": "steps.tex",
+    "path": "build/steps.tex",
+    "sha256": "5d48a2055f78c9af98a66ad9a1ac551ab3b2a3452188ca1ffde9a38823d60eae"
+   },
+   {
+    "id": "steps.json",
+    "path": "build/steps.json",
+    "sha256": "f0b8d541b205bcbc0652693e7e5903b99fece529ef9eaa592ea38fb51456d1da"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_PRINTED",
+   "time": "2026-12-05T23:21:59",
+   "inputs_hash": "603e55b329e8ba27",
+   "external_copies": []
+  }
+ }
+}

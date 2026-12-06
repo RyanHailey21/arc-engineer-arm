@@ -118,6 +118,8 @@ ASSEMBLY_KNOWN = {
     "SB5x8_Dv2": "head grazes the _L clevis corner (~3 mm3) pulled straight out; tilt it in (2026-11-29)",
     "Washer_Dv2_head": "comes off after SB5x8_Dv2",
     "Washer_PTFE_Dv2": "comes off after SB5x8_Dv2",
+    "BHCS_M5x70_B": "BUILD=PRINTED pivot B: the level rocker's tip covers the head at STOW and PIPE_GRASP; fit it with "
+                    "the forearm swung (clear at the other 10 poses) (2026-12-05)",
 }
 
 

@@ -261,7 +261,9 @@ def _hub_inboard(h, sgn, journal, y_in, y_fl):
         if not journal:
             jp = PR["j1_pilot"]
             sh_d, sh_y0, sh_y1 = jp["shoulder"]
-            h = h.fuse(hexhole(jp["hex_af"], 0, 0, y_in, sgn * sh_y0))
+            hx = hexhole(jp["hex_af"], 0, 0, y_in, sgn * sh_y0)
+            hx.rotate(V(0, 0, 0), V(0, 1, 0), 30)       # flats toward the 3 M3 screws (as UA-L's hole)
+            h = h.fuse(hx)
             h = h.fuse(ycyl(0, 0, sgn * sh_y0, sgn * sh_y1, sh_d / 2))
             h = h.fuse(ycyl(0, 0, sgn * sh_y1, sgn * jp["end_y"], jp["round_d"] / 2))
             for a_ in UA_HUB_SCREWS:

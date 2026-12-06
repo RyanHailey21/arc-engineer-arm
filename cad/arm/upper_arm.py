@@ -25,7 +25,9 @@ def body_upper():
             holes += [(0, 0, 9.0)]
         pl = plate([(0, 0, 22), (L2, 0, 13)], yc, holes, pockets=pk)
         if BUILD == "PRINTED" and side == "L":     # 12 AF hex pilot of the J1 hub drives the plate
-            pl = pl.cut(hexhole(PR["j1_pilot"]["hex_af"] + 0.2, 0, 0, yc - 2, yc + 2)).removeSplitter()
+            hx = hexhole(PR["j1_pilot"]["hex_af"] + 0.2, 0, 0, yc - 2, yc + 2)
+            hx.rotate(V(0, 0, 0), V(0, 1, 0), 30)       # flats toward the 3 M3 screws (UA_HUB_SCREWS)
+            pl = pl.cut(hx).removeSplitter()
         out.append(Part_("Upper_Arm_%s_CF3" % side, pl, pl, "CF", "custom: 3 mm CF plate (DXF)", "cf"))
     out.append(P("Brg_6700_Elbow_UA_L", at(H.bearing(10, 15, 4, -44.0, -1), L2, 0), "CAT", "6700ZZ", "alu"))
     out.append(P("Brg_6700_Elbow_UA_R", at(H.bearing(10, 15, 4, 44.0, 1), L2, 0), "CAT", "6700ZZ", "alu"))
@@ -58,7 +60,7 @@ def _printed_crank(sgn):
     rod-AB bearing's inner race at A. R (sgn +1): 10 AF hex bore on the J2 hub. L (sgn -1): 6701 seat on the J1 hub's
     D12 (it turns with J2 through the yoke bolt at A)."""
     L1, cy = K["L1"], PR["crank_yoke"]
-    p0, p1 = cy["plate_y"]
+    p0, p1 = cy["plate_y"] if sgn > 0 else cy["plate_y_l"]
     b0, b1 = cy["boss_y_r"] if sgn > 0 else cy["boss_y_l"]
     cr = plate([(0, 0, 14), (L1, 0, 8)], sgn * (p0 + p1) / 2, [(L1, 0, 2.6)], t=p1 - p0,
                pockets=[((24, 0, 5), (L1 - 18, 0, 3.5))])
@@ -97,7 +99,8 @@ def body_crank():
         to, tid = cy["pin_tube"]
         out.append(P("Tube_A", at((ring(0, 0, -ti, ti, to / 2, tid / 2),) * 2, L1, 0), "PRINT",
                      "custom: PETG print, D%g/D%g x %g" % (to, tid, 2 * ti), "pla", "clamps both rod-AB inner races"))
-        out.append(P("BHCS_M5x%d_A" % cy["a_bolt"], at(H.screw("BHCS", 5, cy["a_bolt"], -p1, 1), L1, 0), "CAT", "BHCS", "steel"))
+        out.append(P("BHCS_M5x%d_A" % cy["a_bolt"], at(H.screw("BHCS", 5, cy["a_bolt"], -cy["plate_y_l"][1], 1), L1, 0),
+                     "CAT", "BHCS", "steel"))
         out.append(P("Nyloc_M5_A", at(H.nyloc(5, p1, 1), L1, 0), "CAT", "NYLOC", "steel"))
         return out
     cr = plate([(0, 0, 14), (L1, 0, 8)], yc, [(0, 0, 6.075), (L1, 0, 2.5)],

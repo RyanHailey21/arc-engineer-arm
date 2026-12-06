@@ -342,7 +342,7 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1200.8,
+  "arm_g": 1199.7,
   "past_wrist_g": 523.3,
   "head_g": 331.9,
   "worst_static_Nm": {
@@ -535,7 +535,7 @@
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.5
+   "s": 1.9
   },
   {
    "check": "interfaces",
@@ -547,13 +547,13 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 8.6
+   "s": 9.2
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m",
-   "s": 3.0
+   "s": 3.4
   },
   {
    "check": "catalogue",
@@ -571,19 +571,19 @@
    "check": "seating",
    "ok": true,
    "note": "101 fasteners, 0 FAIL",
-   "s": 5.7
+   "s": 6.3
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 90 kept",
-   "s": 3.4
+   "s": 3.6
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 52.3
+   "s": 54.6
   },
   {
    "check": "holes/eng",
@@ -604,5 +604,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 141.4
+ "elapsed_s": 147.2
 }

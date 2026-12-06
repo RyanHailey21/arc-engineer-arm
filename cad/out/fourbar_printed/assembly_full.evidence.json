@@ -1,0 +1,37 @@
+{
+ "status": "pass",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "assembly_full",
+  "status": "pass",
+  "reason": "PASS: 0 stuck part(s) over the build-guide steps",
+  "scope": "0 stuck part(s) over the build-guide steps",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "0635874cf29bb21cde55e3732adb61da58824ae1732ff2df1f81b7e28a480130",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/assembly_full.inputs.json",
+    "sha256": "42ef3ffaab9cbf458e4df51c5f9e7bb4321055638327299ba20a19da9cce2f4c"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "assembly_full.json",
+    "path": "assembly_full.json",
+    "sha256": "3756bb9dd104d836c465c2636373e8b1b00eb8d0a9ba7426f01a36fa658ffea7"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_PRINTED",
+   "time": "2026-12-05T23:56:40",
+   "inputs_hash": "603e55b329e8ba27",
+   "external_copies": []
+  }
+ }
+}
