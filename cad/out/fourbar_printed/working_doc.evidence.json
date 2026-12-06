@@ -1,0 +1,37 @@
+{
+ "status": "pass",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "working_doc",
+  "status": "pass",
+  "reason": "PASS: ARC_Arm_Fourbar_printed.FCStd: 236 parts in 17 body groups at STOW, coloured (10.9 MB)",
+  "scope": "ARC_Arm_Fourbar_printed.FCStd: 236 parts in 17 body groups at STOW, coloured (10.9 MB)",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "unknown",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/working_doc.inputs.json",
+    "sha256": "42ef3ffaab9cbf458e4df51c5f9e7bb4321055638327299ba20a19da9cce2f4c"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "ARC_Arm_Fourbar_printed.FCStd",
+    "path": "ARC_Arm_Fourbar_printed.FCStd",
+    "sha256": "9af7b014e393e7d7de46579d463a2e7d8587ac90f549de6b9358dfbc507c0291"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_PRINTED",
+   "time": "2026-12-06T00:01:34",
+   "inputs_hash": "603e55b329e8ba27",
+   "external_copies": []
+  }
+ }
+}
