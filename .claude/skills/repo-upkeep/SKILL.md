@@ -15,13 +15,22 @@ RyanHailey21/arc-engineer-arm (never put secrets or the user's email anywhere). 
 fast-forward merges, not pull requests. `*.FCStd` files are in Git LFS. Run FreeCAD scripts with
 `python -I cad/tools/run.py SCRIPT` (shows tracebacks). FOURBAR is the only gripper. Rev A (`BASE_DRIVE=DIRECT`) is sidelined: never check, record or update it.
 
-## Unattended: never wait on the user
-This run starts on a schedule, usually with nobody at the computer. Nothing may stop it to wait for an answer:
-- Never call AskUserQuestion, never end a turn on a question, and never set `blocked` in wrap_up. Where a choice
-  comes up, take the conservative default (change less, keep what exists, don't publish), carry on, and say what you
-  chose and why in the report.
-- Anything only the user can decide goes in a **Needs you** list at the end of the report (one line each: the
-  decision, your default, what changes if they pick otherwise) and, for this repo, as a TI row `open: needs the user`.
+## Fully autonomous: decide, apply, report
+This run starts on a schedule with nobody at the computer, and the user wants it fully autonomous (2026-12-06):
+it decides and lands things itself instead of handing decisions back.
+- Never call AskUserQuestion, never end a turn on a question, and never set `blocked` in wrap_up.
+- Where a choice comes up, **make it**: pick what the primary docs recommend (else the option that is easiest to
+  undo), apply it, pass the gates, and say in the report what you chose and why. Don't park a decision as a
+  question, and don't leave a TI row `open: needs the user` for anything you may do yourself.
+- **Close old rows.** Every run, take the oldest TI row `open: needs the user` that is not in the list below, decide
+  it by the same rule and land it (it counts as that phase's one change), or close it as "won't do" with the reason.
+- **Only these stay with the user** (the **Needs you** list, one line each with the exact command or setting, and a
+  TI row `open: needs the user`):
+  1. logins, tokens and other credentials (for example `claude auth login`, TI-054);
+  2. billing and payments (for example GitHub Actions spending, TI-061);
+  3. permissions and security: permission rules and modes, deny rules, hooks that block or ask, sandbox settings,
+     and the "what this run may not touch" limits of this skill and of the scheduled tasks' prompts. Never weaken
+     these, in the repo or at user level.
   The run still finishes everything else.
 - wrap_up gets the recap only, no ask and no actions.
 - A tool call that is refused or would need a permission prompt: don't retry it or work around it. Skip that step,
@@ -69,13 +78,19 @@ new being published.
 - `openai-docs` MCP: Codex CLI changes (config, `AGENTS.md`, MCP, approvals) that affect the Codex hand-off.
 - `gh api repos/anthropics/skills/commits?per_page=10` and its skill list: anything useful for a CAD repo.
 
-**Decide.** *Land* it only if it changes repo-scoped agent tooling: `.claude/skills/`, `.claude/agents/`, hooks and
-`env` in `.claude/settings.json`, the agent sections of `CLAUDE.md`, `cad/tools/hooks/`,
-`cad/tests/test_agent_config.py` and hook tests. Every new hook gets a test feeding it a matching and a
-non-matching event. *Suggest* it, never apply it, when it touches permissions or permission modes, user or machine
-config (`~/.claude.json`, `~/.claude/settings.json`, `~/.codex/config.toml`, MCP registrations), the scheduled
-tasks, plugins and marketplaces, or model and effort defaults. A suggestion becomes a TI row `open: needs the
-user` with the exact change (file, key, value) and the doc URL, unless an open row covers it.
+**Decide and land it.**
+- Repo-scoped agent tooling goes through the worktree and the gates: `.claude/skills/`, `.claude/agents/`, hooks and
+  `env` in `.claude/settings.json`, the agent sections of `CLAUDE.md`, `cad/tools/hooks/`,
+  `cad/tests/test_agent_config.py` and hook tests. Every new hook gets a test feeding it a matching and a
+  non-matching event.
+- User and machine config you may also change yourself, when the docs back it: user-level skills and agents
+  (`~/.claude/skills/`, `~/.claude/agents/`), MCP registrations, plugins and marketplaces, model and effort defaults,
+  `~/.codex/config.toml`, and the wording of the scheduled tasks' prompts. Before each such edit copy the file to
+  `<file>.bak-<YYYY-MM-DD>` beside it, change one thing, check it still loads (`claude mcp list`, the task still
+  listed, the skill's frontmatter parses), and record the file, key, old and new value and the doc URL in a TI row
+  marked fixed. If the check fails, restore the copy and record that instead.
+- Not yours, ever (they go to **Needs you**): credentials, billing, and anything in the permissions and security
+  list above, including the limits in a scheduled task's prompt.
 
 **Bar.** It prevents a class of agent mistake, removes a recurring manual step or permission stall, makes context
 cheaper (for example procedure moved from CLAUDE.md into an on-demand skill), or adopts a documented feature that
@@ -84,8 +99,9 @@ replaces a workaround here.
 ## Phase B: CAD tooling
 Run `python -I cad/tools/bloat_report.py` (read `cad/out/bloat_report.md`) and `cad/tools/quick_check.py`, noting
 each step's time. Choose ONE target, the highest on this list you can finish and verify in this run:
-1. An `open` TI item in `cad/docs/tooling_issues.md` fixable in code in this repo. Skip items whose status says
-   they need the user, a settings change, a plugin or another repo (read the status column; don't trust IDs named here).
+1. An `open` TI item in `cad/docs/tooling_issues.md`, oldest first, `open: needs the user` rows included unless
+   they are credentials, billing or permissions (read the status column; don't trust IDs named here). Items that
+   belong to another repo's agent (the MCP catalog) stay with that agent.
 2. A check gap: a check in `cad/tools/` with no negative test in `cad/tests/` (a test that breaks the geometry in
    memory and proves the check flags it), or a defect class nothing checks.
 3. Speed: `quick_check` keeps its documented budget; make a slow step faster with identical results.
