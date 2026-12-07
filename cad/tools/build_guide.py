@@ -6,8 +6,8 @@ Build guide for the printed prototype of the ACTIVE variant (the servo-driven FO
     in the FreeCAD GUI: exec(open(r"<repo>/cad/render/build_steps.py").read())  (step pictures: views, not renders)
     python -I cad/docs/paper/make_paper.py                                       (the PDF; the guide is its appendix)
 
-Every part of the model is assigned to exactly one build step (STEPS); a part left over, or matched twice, fails the
-run, so the guide cannot forget a screw. For each step it writes:
+Every part of the model is assigned to exactly one build step (STEPS); a part left over fails the run (a part two
+steps match goes to the first), so the guide cannot forget a screw (assign()). For each step it writes:
   - the parts and how many, with what each is made of in the prototype (printed / bought / cut);
   - the stack along each joint axis the step closes: every part within the probe radius of the axis, in order along
     it, from the model at STOW (so washers, shims, bearings and spacers are listed in the order they go on);
@@ -173,6 +173,41 @@ def _group_key(p):
     return p.src
 
 
+def assign(named, steps_list):
+    """(owner, problems) for [(part name, body)] and a STEPS list; sets each step's "names".
+    owner: part name -> key of the first step whose regexes match it. A problem is a part no step takes, a step
+    with no parts, a repeated step key, a mount of something that is not a bench step or is built only later, and
+    a bench step mounted never or more than once (cad/tests/test_build_guide_defects.py)."""
+    owner, problems = {}, []
+    for name, body in named:
+        hits = [s["key"] for s in steps_list if any(re.search(rx, name) for rx in s["parts"])]
+        if not hits:
+            problems.append("no step for %s (%s)" % (name, body))
+        else:
+            owner[name] = hits[0]
+    steps, order = {}, {}
+    for i, s in enumerate(steps_list):
+        if s["key"] in steps:
+            problems.append("step key %s is used twice" % s["key"])
+        steps[s["key"]] = s
+        order.setdefault(s["key"], i)
+    mounts = [m for s in steps_list for m in s.get("mount", [])]
+    for s in steps_list:
+        s["names"] = [n for n, k in owner.items() if k == s["key"]]
+        if not s["names"]:
+            problems.append("step %s has no parts" % s["key"])
+        for m in s.get("mount", []):
+            if m not in steps or not steps[m].get("bench"):
+                problems.append("step %s mounts %s, which is not a bench step" % (s["key"], m))
+            elif order[m] >= order[s["key"]]:
+                problems.append("step %s mounts %s before it is built" % (s["key"], m))
+        if s.get("bench") and s["key"] not in mounts:
+            problems.append("bench step %s is never mounted" % s["key"])
+        if mounts.count(s["key"]) > 1:
+            problems.append("bench step %s is mounted %d times" % (s["key"], mounts.count(s["key"])))
+    return owner, problems
+
+
 def main():
     bodies = M.build_bodies()
     q, jaw = M.pose_q(POSE)
@@ -182,25 +217,8 @@ def main():
     world = {p.name: _world(p, plc[b]) for b, p in parts}
 
     # ---- assign every part to one step
-    owner, problems = {}, []
-    for b, p in parts:
-        hits = [s["key"] for s in STEPS if any(re.search(rx, p.name) for rx in s["parts"])]
-        if not hits:
-            problems.append("no step for %s (%s)" % (p.name, b))
-        else:
-            owner[p.name] = hits[0]
+    owner, problems = assign([(p.name, b) for b, p in parts], STEPS)
     steps = {s["key"]: s for s in STEPS}
-    for s in STEPS:
-        s["names"] = [n for n, k in owner.items() if k == s["key"]]
-        if not s["names"]:
-            problems.append("step %s has no parts" % s["key"])
-        for m in s.get("mount", []):
-            if m not in steps or not steps[m].get("bench"):
-                problems.append("step %s mounts %s, which is not a bench step" % (s["key"], m))
-    mounted = {m for s in STEPS for m in s.get("mount", [])}
-    for s in STEPS:
-        if s.get("bench") and s["key"] not in mounted:
-            problems.append("bench step %s is never mounted" % s["key"])
 
     # ---- printed parts: which STL files (halves) and the print material, from export_print.py's list
     plist = {}
@@ -400,4 +418,5 @@ def main():
     return 0 if not problems else 1
 
 
-sys.exit(main())
+if not os.environ.get("QC_IMPORT"):          # cad/tests/test_build_guide_defects.py imports assign() only
+    sys.exit(main())

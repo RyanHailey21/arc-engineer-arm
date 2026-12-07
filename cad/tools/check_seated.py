@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if "__file__"
     r"C:\Users\ryanh\light_weight_arm\cad"
 sys.path.insert(0, HERE)
 import FreeCAD as App  # noqa: E402
+import Part            # noqa: E402
 import arm_model as M  # noqa: E402
 import params          # noqa: E402
 
@@ -153,6 +154,58 @@ def _touches(pts, others):
     return None
 
 
+def _scan_steps(ring, others):
+    """The seat distance for the report, by stepping: the first g on the 0.25 mm grid past BEAR_GAP at which a ring
+    point is inside another part.  (g, part name), or (the last g tried, None)."""
+    g, hit = BEAR_GAP, None
+    while g < GAP_SCAN and not hit:
+        g += 0.25
+        hit = _touches(ring(g), others)
+    return g, hit
+
+
+def _scan(ring, others):
+    """Same answer as _scan_steps from one cut per nearby part: every ring point moves on a straight line as g
+    grows, so the lines are cut with each solid in one boolean and the first grid g inside a cut piece is read off.
+    Stepping classified up to 80 x 32 points per part, which ran past 10 minutes for one misplaced screw beside a
+    heavy solid (a servo's vendor model, printed build, TI-065); a part whose cut fails is stepped as before."""
+    grid, g = [], BEAR_GAP
+    while g < GAP_SCAN:
+        g += 0.25
+        grid.append(g)
+    a, b = ring(BEAR_GAP), ring(grid[-1])
+    span = grid[-1] - BEAR_GAP
+    if any((pb - pa).Length < 1e-6 for pa, pb in zip(a, b)):
+        return _scan_steps(ring, others)
+    lines = Part.makeCompound([Part.makeLine(pa, pb) for pa, pb in zip(a, b)])
+    best = None                                   # (grid index, point index, order in others, name)
+    for o, (j, bb, sh) in enumerate(others):
+        if not bb.intersect(lines.BoundBox):
+            continue
+        try:
+            cut = sh.common(lines).Edges
+        except Exception:
+            return _scan_steps(ring, others)
+        for e in cut:
+            ends = [v.Point for v in e.Vertexes]
+            for k, (pa, pb) in enumerate(zip(a, b)):
+                d = pb - pa
+                if all((q - pa).cross(d).Length / d.Length < 1e-4 for q in ends):
+                    break
+            else:
+                return _scan_steps(ring, others)
+            f = sorted((q - pa).dot(d) / d.dot(d) for q in ends)
+            g0, g1 = BEAR_GAP + f[0] * span, BEAR_GAP + f[-1] * span
+            for n, gn in enumerate(grid):
+                if gn > g1 - 1e-3:
+                    break
+                if gn > g0 + 1e-3:
+                    if best is None or (n, k, o) < best[:3]:
+                        best = (n, k, o, placed_name(j))
+                    break
+    return (grid[best[0]], best[3]) if best else (grid[-1], None)
+
+
 def placed_name(j):
     return _PLACED[j][1].name
 
@@ -243,10 +296,7 @@ def _bearing_rows(i, p, s, ax, holes):
         others = [(j, hb, _PLACED[j][2]) for j, hb, _h in holes if j != i and hb.intersect(bb)]
         if _touches(pts, others):
             continue
-        g, hit = BEAR_GAP, None
-        while g < GAP_SCAN and not hit:
-            g += 0.25
-            hit = _touches(ring(g), others)
+        g, hit = _scan(ring, others)
         c = sum(pts, V()) * (1.0 / len(pts))
         rows.append("FAIL %-32s %-10s at (%.1f, %.1f, %.1f)  floating: %s" % (
             p.name, label, c.x, c.y, c.z,
