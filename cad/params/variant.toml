@@ -6,6 +6,9 @@ grip = "FOURBAR"     # the gear-synchronised four-bar gripper (rev B and the Fus
 base_drive = "GEARED"  # J1/J2 base drive: "GEARED" (STS3215 + printed m2 18T/54T spur stage on a drive frame per
                        # tower; rev B) | "DIRECT" (Damiao DM-J4340-2EC on each tower driving the hub directly: the Fusion
                        # "Rev A", kept to compare base motors).  Outputs of a DIRECT build go to cad/out/<grip>_direct/
+printed_base_drive = "CYCLOIDAL"   # base drive of the printed build (BUILD=PRINTED) unless BASE_DRIVE is set: "CYCLOIDAL" (5010
+                     # outrunner + printed 30:1 cycloidal reducer + magnetic encoder, params/cycloid.toml; team decision
+                     # 2026-12-07; outputs cad/out/<grip>_cycloidal_printed/) | "GEARED" (the first printed build, STS3215)
 release = "FOURBAR"  # variant behind the released package (rev B, 2026-11-19: fab/, fea/out, render/). There are no
                      # drawings (not required). Release generators pin to it so another variant can't overwrite them
 release_base_drive = "GEARED"   # base drive of the released package (release generators refuse another BASE_DRIVE)

@@ -1,0 +1,37 @@
+{
+ "status": "pass",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "interference_full",
+  "status": "pass",
+  "reason": "PASS: static, 14 task poses, field clearance, donut lift",
+  "scope": "static, 14 task poses, field clearance, donut lift",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "2b89d9f137b295bff5c77a71e21d4091986786acf742d558ac799b4cdd75ba31",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/interference_full.inputs.json",
+    "sha256": "5a00495e634d128e127ad1081d43913c243aeb0f80d0ab2d1696fe9f97028ba8"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "interference_report.txt",
+    "path": "interference_report.txt",
+    "sha256": "7a37055712c4cdb71e7f1244a11266436536c8474ab7b26d209e6c70a9872935"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_CYCLOIDAL_PRINTED",
+   "time": "2026-12-07T16:24:25",
+   "inputs_hash": "df611a8a8bc16443",
+   "external_copies": []
+  }
+ }
+}

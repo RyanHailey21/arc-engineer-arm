@@ -1,0 +1,47 @@
+{
+ "status": "fail",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "build_guide",
+  "status": "fail",
+  "reason": "FAIL: 19 steps; 79 problems",
+  "scope": "19 steps; 79 problems",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "723f6e70de7eaba1fe464e7e3248a2da3f78fe1a6a3adcadd528866e0219d309",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/build_guide.inputs.json",
+    "sha256": "5a00495e634d128e127ad1081d43913c243aeb0f80d0ab2d1696fe9f97028ba8"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "BOM_prototype.csv",
+    "path": "print/BOM_prototype.csv",
+    "sha256": "7b2e67f22e2beadca0c301688dd4a5231a3999e31e4289428026b1338a1e8fc8"
+   },
+   {
+    "id": "steps.tex",
+    "path": "build/steps.tex",
+    "sha256": "b75c8b790b8b4769661068b9e227452b9fa8bb06fb3f09d3ae83915e75fe9c2e"
+   },
+   {
+    "id": "steps.json",
+    "path": "build/steps.json",
+    "sha256": "03e827fdaeed26f1e7cc2ad0cf2281d10e2aeeb49bdb8cad83df258ac36156ab"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_CYCLOIDAL_PRINTED",
+   "time": "2026-12-07T17:05:35",
+   "inputs_hash": "df611a8a8bc16443",
+   "external_copies": []
+  }
+ }
+}

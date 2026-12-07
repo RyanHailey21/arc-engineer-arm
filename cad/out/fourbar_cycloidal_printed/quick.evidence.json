@@ -1,0 +1,37 @@
+{
+ "status": "pass",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "quick",
+  "status": "pass",
+  "reason": "PASS: envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 312 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 205 fasteners, 0 FAIL; bloat 0 findings (none), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
+  "scope": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 312 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 205 fasteners, 0 FAIL; bloat 0 findings (none), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "dbae6c2e894811bb30f8787332fb73f27ead45a2cb2ed29153c0cc198828f918",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/quick.inputs.json",
+    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "quick.json",
+    "path": "quick.json",
+    "sha256": "4c6417a69eb7f53d757430cc50be0704d1ac13fe0d603d2a00f4f565afa90db2"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_CYCLOIDAL_PRINTED",
+   "time": "2026-12-07T17:30:50",
+   "inputs_hash": "c3f0dcb8877ae684",
+   "external_copies": []
+  }
+ }
+}

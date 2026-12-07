@@ -1,0 +1,34 @@
+# Interface: motor can <-> cycloid gearbox housing (both sides), BASE_DRIVE=CYCLOIDAL.
+# Frame: GROUND, origin on the shoulder axis S. mm.  Angles atan2(z, x).  Both parts build from this file
+# (cad/arm/cycloid.py); cad/tools/check_interfaces.py probes both.
+
+[interface]
+name = "motor_can__cycloid_housing"
+summary = "Motor can flange on the housing's outboard face (it keeps the ring pins in): 6x M3x10 BHCS through the 4 mm flange into heat-set inserts in the housing"
+owner = "base (J1/J2 drives)"
+base_drive = "CYCLOIDAL"
+build = "PRINTED"
+
+[frame]
+origin = [-160.0, 0.0, 215.0]          # shoulder axis S = arm.toml K.SX, K.SZ
+normal = [0.0, 1.0, 0.0]
+
+[pattern]
+radius = 42.2                          # 2.1 mm of wall to the ring-pin holes (R36 + 2.05), 1.8 to the body (R46)
+angles_deg = [0.0, 60.0, 120.0, 180.0, 240.0, 300.0]
+
+[side_a]                               # housing: D4 x 5 holes for M3 heat-set inserts
+parts = [["GROUND", "Cycloid_Housing_J1"], ["GROUND", "Cycloid_Housing_J2"]]
+hole = "tapped"
+drill_d = 4.0
+depth = 5.0
+
+[side_b]                               # can flange
+parts = [["GROUND", "Motor_Can_J1"], ["GROUND", "Motor_Can_J2"]]
+hole = "clearance"
+clearance_d = 3.3
+
+[fastener]
+kind = "BHCS"
+size = "M3"
+length = 10.0                          # 4 flange + 6 (insert + its tip hole)

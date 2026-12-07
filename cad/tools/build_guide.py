@@ -128,7 +128,32 @@ if M.BUILD == "PRINTED":
     _PR["forearm"] = dict(STEPS[[s["key"] for s in STEPS].index("forearm")])
     _PR["forearm"]["parts"] = _PR["forearm"]["parts"] + [r"^Tube_B$"]
     STEPS = [_PR.get(s["key"], s) for s in STEPS]
-    PAPER = OUT      # the paper documents the released build (rev B): the printed build's tables stay in its out folder
+    if M.BASE_DRIVE == "CYCLOIDAL":
+        # 5010 + cycloidal reducer per shoulder frame (params/cycloid.toml): frames, gearbox housings and motor units
+        # are built on the bench; everything goes on from outboard, so a drive comes off without touching the arm
+        _CY = dict(
+            drive_frames=dict(key="drive_frames", title="Shoulder frames", bench=True,
+                              parts=[r"^Shoulder_Frame", r"^Insert_M3_wall"], view=(0.6, -1.4, 0.7)),
+            base_drive=dict(key="base_drive", title="Base drive: frames on the base plate and the gearboxes",
+                            mount=["drive_frames", "gearboxes"],
+                            parts=[r"^BHCS_M3x12_foot", r"^BHCS_M3x8_housing", r"^Cycloid_Carrier", r"^BHCS_M4x\d+_hub",
+                                   r"^Pin_D4x\d+_out", r"^Brg_6701_ecc", r"^Pin_D4x\d+_ring", r"^Cycloid_Disc", r"^Brg_670[24]_disc",
+                                   r"^Cycloid_Eccentric", r"^Pin_Ring"],
+                            axes=[("shoulder", "Brg_6804_J1", "y", 24.0, 150.0)], view=(0.7, -1.3, 0.6)))
+        STEPS = [_CY.get(s["key"], s) for s in STEPS]
+        # the motor units close the gearboxes (their flanges keep the ring pins in): a step of their own, after
+        # the gearbox internals (in one step the can trapped them: assembly check, 2026-12-07)
+        _j = [s["key"] for s in STEPS].index("base_drive") + 1
+        STEPS[_j:_j] = [dict(key="motors", title="Motor units onto the gearboxes", mount=["motor_units"],
+                             parts=[r"^BHCS_M3x10_can"], view=(0.7, -1.3, 0.6))]
+        _i = [s["key"] for s in STEPS].index("drive_frames") + 1
+        STEPS[_i:_i] = [
+            dict(key="gearboxes", title="Gearbox housings with the output bearings", bench=True,
+                 parts=[r"^Cycloid_Housing", r"^Brg_6804", r"^Insert_M3_housing"], view=(0.6, -1.4, 0.7)),
+            dict(key="motor_units", title="Motor units: can, 5010 motor, coupler, encoder", bench=True,
+                 parts=[r"^Motor_Can", r"^Insert_M3_can", r"^J[12]_Motor_5010", r"^BHCS_M3x\d+_motor", r"^Motor_Coupler",
+                        r"^BHCS_M3x\d+_coupler", r"^Magnet_", r"^Encoder_", r"^BHCS_M3x\d+_cap"], view=(0.6, -1.4, 0.7))]
+    PAPER = OUT     # the paper documents the released build (rev B): the printed build's tables stay in its out folder
 
 # Prototype-only items (not in the model): consumables and tools. (item, qty, use)
 EXTRAS = [

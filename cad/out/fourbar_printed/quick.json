@@ -526,29 +526,16 @@
   "scratch": 0
  },
  "holes_changed": {
-  "parts": [
-   "CRANK/Crank_L",
-   "CRANK/Crank_R",
-   "GROUND/Base_Plate",
-   "GROUND/Shoulder_Frame_L",
-   "GROUND/Shoulder_Frame_R"
-  ],
+  "parts": [],
   "fails": []
  },
- "assembly_changed": [],
- "changed_step": [
-  "Base_Plate",
-  "Shoulder_Frame_L",
-  "Shoulder_Frame_R",
-  "Crank_R",
-  "Crank_L"
- ],
+ "changed_step": [],
  "summary": [
   {
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 2.0
+   "s": 0.9
   },
   {
    "check": "interfaces",
@@ -560,13 +547,13 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 9.5
+   "s": 4.5
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m",
-   "s": 3.9
+   "s": 1.6
   },
   {
    "check": "catalogue",
@@ -578,44 +565,44 @@
    "check": "level-keep",
    "ok": true,
    "note": "closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits",
-   "s": 0.3
+   "s": 0.2
   },
   {
    "check": "seating",
    "ok": true,
    "note": "101 fasteners, 0 FAIL",
-   "s": 6.6
+   "s": 3.1
   },
   {
    "check": "bloat",
    "ok": null,
    "note": "0 findings (none), 90 kept",
-   "s": 4.0
+   "s": 2.1
   },
   {
    "check": "fingerprint",
    "ok": null,
-   "note": "CHANGED (96 differences; re-record if intended)",
-   "s": 57.8
+   "note": "MATCH",
+   "s": 26.6
   },
   {
    "check": "holes/eng",
    "ok": true,
-   "note": "5 changed parts (5 made): 28 holes, 0 tapped holes; 0 FAIL",
-   "s": 6.5
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "assembly",
    "ok": true,
-   "note": "5 changed parts, 0 stuck",
-   "s": 906.3
+   "note": "no changed parts",
+   "s": 0.0
   },
   {
    "check": "print-step",
    "ok": null,
-   "note": "5 changed printed parts -> out/fourbar_printed/changed_step (verify skill: build123d analyze_printability)",
+   "note": "0 changed printed parts -> out/fourbar_printed/changed_step (verify skill: build123d analyze_printability)",
    "s": 0.0
   }
  ],
- "elapsed_s": 1141.8
+ "elapsed_s": 103.7
 }

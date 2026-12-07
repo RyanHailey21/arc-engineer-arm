@@ -53,6 +53,11 @@ BASE_DRIVE = params.base_drive()
 BUILD = params.build()
 PR = params.load("printed")
 DM_R = dict(_ACT["DM_J4340"])                         # DM-J4340 ratings (N*m)
+# BASE_DRIVE=CYCLOIDAL: 5010 outrunner + printed cycloidal reducer per shoulder frame (params/cycloid.toml, arm/cycloid.py)
+CY = params.load("cycloid")
+M5010_R = dict(_ACT["M5010"])                         # 5010 outrunner ratings
+CYC_R = dict(_ACT["CYCLOID"])                         # reducer ratio and efficiency
+ROTOR_SHARE = {"DM-J4340-2EC": DM_R["rotor_share"], "BLDC-5010-360KV": M5010_R["rotor_share"]}   # motors modelled as stator + rotor parts
 IF_DM_TOWER = iface.load("dm_j4340__tower")           # DM stator <-> tower (probed, DIRECT only)
 IF_DM_HUB = iface.load("dm_j4340__output_hub")        # DM output flange <-> J1/J2 hub (probed, DIRECT only)
 

@@ -1,0 +1,1126 @@
+{
+ "variant": "fourbar_cycloidal_printed",
+ "envelopes": [
+  {
+   "envelope": "donut_plate_floor",
+   "pose": "DONUT_APPROACH",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "donut_plate_floor",
+   "pose": "DONUT_PICK",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "lower_tier",
+   "pose": "DONUT_APPROACH",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "lower_tier",
+   "pose": "DONUT_PICK",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "lower_tier",
+   "pose": "DONUT_LIFT",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "pole_above_fingers",
+   "pose": "DONUT_LIFT",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "pole_below_donut",
+   "pose": "DONUT_LIFT",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "perimeter_wall_at_chute",
+   "pose": "PIPE_CHUTE",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "perimeter_wall_at_chute",
+   "pose": "PIPE_CHUTE_ROLL90",
+   "ok": true,
+   "hits": []
+  },
+  {
+   "envelope": "scoring_platform",
+   "pose": "DONUT_PLACE",
+   "ok": true,
+   "hits": []
+  }
+ ],
+ "interfaces": {
+  "variant": "fourbar_cycloidal_printed",
+  "ok": true,
+  "report": [
+   {
+    "interface": "cycloid_housing__frame",
+    "side": "side_a",
+    "part": "Shoulder_Frame_L",
+    "expected_r": 2.0,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 266.0,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 164.0,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "cycloid_housing__frame",
+    "side": "side_a",
+    "part": "Shoulder_Frame_R",
+    "expected_r": 2.0,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 266.0,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 164.0,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     },
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       2.0
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "cycloid_housing__frame",
+    "side": "side_b",
+    "part": "Cycloid_Housing_J1",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 266.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 164.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "cycloid_housing__frame",
+    "side": "side_b",
+    "part": "Cycloid_Housing_J2",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 266.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 240.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -204.167,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -160.0,
+      "y": 0.0,
+      "z": 164.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -115.833,
+      "y": 0.0,
+      "z": 189.5,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "motor_can__cycloid_housing",
+    "side": "side_a",
+    "part": "Cycloid_Housing_J1",
+    "expected_r": 2.0,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -117.8,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -202.2,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "motor_can__cycloid_housing",
+    "side": "side_a",
+    "part": "Cycloid_Housing_J2",
+    "expected_r": 2.0,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -117.8,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -202.2,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       2.0,
+       1.3
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "motor_can__cycloid_housing",
+    "side": "side_b",
+    "part": "Motor_Can_J1",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -117.8,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -202.2,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "motor_can__cycloid_housing",
+    "side": "side_b",
+    "part": "Motor_Can_J2",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": -117.8,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 251.546,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -202.2,
+      "y": 0.0,
+      "z": 215.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -181.1,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": -138.9,
+      "y": 0.0,
+      "z": 178.454,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "roll_horn__roll_hub",
+    "side": "side_a",
+    "part": "Servo_Horn_25T_roll",
+    "expected_r": null,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 49.0,
+      "y": 7.0,
+      "z": -5.0,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     },
+     {
+      "x": 49.0,
+      "y": 0.0,
+      "z": 2.0,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     },
+     {
+      "x": 49.0,
+      "y": -7.0,
+      "z": -5.0,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     },
+     {
+      "x": 49.0,
+      "y": -0.0,
+      "z": -12.0,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "roll_horn__roll_hub",
+    "side": "side_b",
+    "part": "Roll_Hub",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 49.0,
+      "y": 7.0,
+      "z": -5.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 49.0,
+      "y": 0.0,
+      "z": 2.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 49.0,
+      "y": -7.0,
+      "z": -5.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 49.0,
+      "y": -0.0,
+      "z": -12.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "roll_hub__gripper_palm",
+    "side": "side_a",
+    "part": "Roll_Hub",
+    "expected_r": 1.25,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 65.0,
+      "y": 15.25,
+      "z": -5.0,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     },
+     {
+      "x": 65.0,
+      "y": -15.25,
+      "z": -5.0,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     },
+     {
+      "x": 65.0,
+      "y": -10.783,
+      "z": -15.783,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     },
+     {
+      "x": 65.0,
+      "y": 10.783,
+      "z": -15.783,
+      "radii": [
+       1.25
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "roll_hub__gripper_palm",
+    "side": "side_b",
+    "part": "Gripper_Palm",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 65.0,
+      "y": 15.25,
+      "z": -5.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 65.0,
+      "y": -15.25,
+      "z": -5.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 65.0,
+      "y": -10.783,
+      "z": -15.783,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 65.0,
+      "y": 10.783,
+      "z": -15.783,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "ua_plate__ua_standoff",
+    "side": "side_a",
+    "part": "Upper_Arm_L_CF3",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 85.0,
+      "y": 0.0,
+      "z": 0.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 150.0,
+      "y": 0.0,
+      "z": 0.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "ua_plate__ua_standoff",
+    "side": "side_b",
+    "part": "Upper_Arm_R_CF3",
+    "expected_r": 1.65,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 85.0,
+      "y": 0.0,
+      "z": 0.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     },
+     {
+      "x": 150.0,
+      "y": 0.0,
+      "z": 0.0,
+      "radii": [
+       1.65
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "ua_plate__ua_standoff",
+    "side": "spacer",
+    "part": "UA_Standoff_D8_0",
+    "expected_r": 1.27,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 85.0,
+      "y": 0.0,
+      "z": 0.0,
+      "radii": [
+       4.0,
+       1.27
+      ],
+      "ok": true
+     }
+    ]
+   },
+   {
+    "interface": "ua_plate__ua_standoff",
+    "side": "spacer",
+    "part": "UA_Standoff_D8_1",
+    "expected_r": 1.27,
+    "status": "PASS",
+    "holes": [
+     {
+      "x": 150.0,
+      "y": 0.0,
+      "z": 0.0,
+      "radii": [
+       4.0,
+       1.27
+      ],
+      "ok": true
+     }
+    ]
+   }
+  ]
+ },
+ "self_hit": [],
+ "mass_torque": {
+  "arm_g": 1328.7,
+  "past_wrist_g": 523.3,
+  "head_g": 331.9,
+  "worst_static_Nm": {
+   "J1": 3.31,
+   "J2": 2.76,
+   "J3": 0.83,
+   "J4": 0.05
+  },
+  "rated_utilisation": {
+   "J1": 0.742,
+   "J2": 0.62,
+   "J3": 0.565,
+   "J4": 0.032
+  },
+  "poses": [
+   {
+    "pose": "STOW",
+    "payload_g": 0.0,
+    "tau": [
+     -3.07,
+     2.29,
+     0.39,
+     0.04
+    ]
+   },
+   {
+    "pose": "DONUT_APPROACH",
+    "payload_g": 0.0,
+    "tau": [
+     -1.41,
+     1.9,
+     0.38,
+     0.04
+    ]
+   },
+   {
+    "pose": "DONUT_PICK",
+    "payload_g": 0.0,
+    "tau": [
+     -0.32,
+     1.14,
+     0.39,
+     0.04
+    ]
+   },
+   {
+    "pose": "DONUT_LIFT",
+    "payload_g": 300.0,
+    "tau": [
+     -1.73,
+     2.65,
+     0.83,
+     0.04
+    ]
+   },
+   {
+    "pose": "DONUT_LIFT_ROLL+",
+    "payload_g": 300.0,
+    "tau": [
+     -1.73,
+     2.65,
+     0.83,
+     0.04
+    ]
+   },
+   {
+    "pose": "DONUT_LIFT_ROLL-",
+    "payload_g": 300.0,
+    "tau": [
+     -1.73,
+     2.65,
+     0.83,
+     0.03
+    ]
+   },
+   {
+    "pose": "DONUT_PLACE",
+    "payload_g": 300.0,
+    "tau": [
+     3.31,
+     0.43,
+     0.83,
+     0.04
+    ]
+   },
+   {
+    "pose": "PIPE_APPROACH",
+    "payload_g": 0.0,
+    "tau": [
+     -3.15,
+     2.04,
+     0.39,
+     0.04
+    ]
+   },
+   {
+    "pose": "PIPE_GRASP",
+    "payload_g": 0.0,
+    "tau": [
+     -2.79,
+     2.26,
+     0.39,
+     0.04
+    ]
+   },
+   {
+    "pose": "PIPE_GRASP_ROLL+",
+    "payload_g": 0.0,
+    "tau": [
+     -2.79,
+     2.26,
+     0.39,
+     0.01
+    ]
+   },
+   {
+    "pose": "PIPE_GRASP_ROLL-",
+    "payload_g": 0.0,
+    "tau": [
+     -2.79,
+     2.26,
+     0.39,
+     0.05
+    ]
+   },
+   {
+    "pose": "PIPE_LIFT",
+    "payload_g": 165.0,
+    "tau": [
+     -2.08,
+     1.94,
+     0.63,
+     0.04
+    ]
+   },
+   {
+    "pose": "PIPE_CHUTE",
+    "payload_g": 165.0,
+    "tau": [
+     -0.5,
+     2.76,
+     0.34,
+     0.0
+    ]
+   },
+   {
+    "pose": "PIPE_CHUTE_ROLL90",
+    "payload_g": 165.0,
+    "tau": [
+     -0.5,
+     2.76,
+     -0.02,
+     0.0
+    ]
+   }
+  ]
+ },
+ "catalogue": {
+  "keys": 31,
+  "units": 312,
+  "split": {
+   "BLDC-5010-360KV": "4 parts = 2 units"
+  },
+  "fails": []
+ },
+ "level_keeping": {
+  "closure_mm": 2.5915335619454374e-13,
+  "samples": 47,
+  "margin_deg": 24.7,
+  "margin_at": "DONUT_PLACE",
+  "limit_margin_deg": 21.3
+ },
+ "bloat": {
+  "unused-import": 0,
+  "unused-variable": 0,
+  "dead-def": 0,
+  "duplicate": 0,
+  "orphan-param": 0,
+  "orphan-catalogue": 0,
+  "orphan-interface": 0,
+  "orphan-envelope": 0,
+  "out-unindexed": 0,
+  "scratch": 0
+ },
+ "holes_changed": {
+  "parts": [],
+  "fails": []
+ },
+ "changed_step": [],
+ "summary": [
+  {
+   "check": "envelopes",
+   "ok": true,
+   "note": "10 pose checks",
+   "s": 1.2
+  },
+  {
+   "check": "interfaces",
+   "ok": true,
+   "note": "16 sides",
+   "s": 0.3
+  },
+  {
+   "check": "self-hit",
+   "ok": true,
+   "note": "0 overlaps over the jaw stroke",
+   "s": 4.4
+  },
+  {
+   "check": "mass/torque",
+   "ok": true,
+   "note": "past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m",
+   "s": 2.4
+  },
+  {
+   "check": "catalogue",
+   "ok": true,
+   "note": "31 keys, 312 purchased units match catalogue mass",
+   "s": 0.0
+  },
+  {
+   "check": "level-keep",
+   "ok": true,
+   "note": "closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits",
+   "s": 0.2
+  },
+  {
+   "check": "seating",
+   "ok": true,
+   "note": "205 fasteners, 0 FAIL",
+   "s": 2.5
+  },
+  {
+   "check": "bloat",
+   "ok": null,
+   "note": "0 findings (none), 90 kept",
+   "s": 2.1
+  },
+  {
+   "check": "fingerprint",
+   "ok": null,
+   "note": "MATCH",
+   "s": 19.5
+  },
+  {
+   "check": "holes/eng",
+   "ok": true,
+   "note": "no changed parts",
+   "s": 0.0
+  },
+  {
+   "check": "assembly",
+   "ok": true,
+   "note": "no changed parts",
+   "s": 0.0
+  },
+  {
+   "check": "print-step",
+   "ok": null,
+   "note": "0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
+   "s": 0.0
+  }
+ ],
+ "elapsed_s": 64.4
+}

@@ -25,3 +25,15 @@ J2 = 2                    # elbow (right drive frame, 3:1)
 J3 = 3                    # wrist pitch (cradle on the level member)
 J4 = 4                    # wrist roll (roll housing)
 GRIP = 5                  # four-bar gripper (palm)
+
+[M5010]                   # 5010-360KV multirotor outrunner (BASE_DRIVE=CYCLOIDAL; data/catalogue.toml BLDC-5010-360KV)
+kv = 360.0                # rpm/V -> torque constant 9.55 / kv = 0.0265 N*m/A
+rated_A = 8.0             # ASSUMED continuous phase current at standstill inside the printed can (no datasheet figure for
+                          # this motor; listings give 20-40 A ESCs for prop duty with airflow). Bench-test: hold the arm
+                          # at STOW for 10 min and read the winding temperature. Short-time about 20 A (2.5x)
+hold_frac = 1.0           # holds at its continuous rating
+rotor_share = 0.45        # share of the catalogue mass in the rotor part (bell + magnets + shaft), estimate
+
+[CYCLOID]                 # printed cycloidal reducer, params/cycloid.toml (ratio = ring_pins - 1)
+ratio = 30.0
+efficiency = 0.70         # ASSUMED for printed discs on steel pins; measure it (it sets every torque figure of J1/J2)

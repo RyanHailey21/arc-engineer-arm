@@ -1,10 +1,28 @@
 {
- "findings": [],
+ "findings": [
+  {
+   "kind": "duplicate",
+   "path": "cad/arm/base.py",
+   "line": 262,
+   "name": "d0449b6bb5",
+   "detail": "6 identical lines also at cad/arm/cycloid.py:262",
+   "id": "duplicate:cad/arm/base.py:d0449b6bb5",
+   "other": "cad/arm/cycloid.py"
+  },
+  {
+   "kind": "orphan-param",
+   "path": "cad/params/actuators.toml",
+   "line": 34,
+   "name": "M5010.peak_A",
+   "detail": "params/actuators.toml key `M5010.peak_A` is read by no code",
+   "id": "orphan-param:cad/params/actuators.toml:M5010.peak_A"
+  }
+ ],
  "kept": [
   {
    "kind": "dead-def",
    "path": "cad/params.py",
-   "line": 215,
+   "line": 219,
    "name": "use_release_variant",
    "detail": "function `use_release_variant` is never referenced",
    "id": "dead-def:cad/params.py:use_release_variant",
@@ -92,6 +110,42 @@
    "detail": "catalogue key `PIN-D4x20`: no part uses it as its src",
    "id": "orphan-catalogue:cad/data/catalogue.toml:PIN-D4x20",
    "kept": "used only by frozen/release code: cad/fab/make_procurement.py"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/fea/FEA_fb_drive_link.FCStd",
+   "line": 1,
+   "name": "cad/out/fourbar/fea/FEA_fb_drive_link.FCStd",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/fea/FEA_fb_drive_link.FCStd:cad/out/fourbar/fea/FEA_fb_drive_link.FCStd",
+   "kept": "git-ignored solver/tool output (regenerable, never committed)"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd",
+   "line": 1,
+   "name": "cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd:cad/out/fourbar/fea/FEA_fb_jaw_block.FCStd",
+   "kept": "git-ignored solver/tool output (regenerable, never committed)"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/fea/FEA_fb_palm.FCStd",
+   "line": 1,
+   "name": "cad/out/fourbar/fea/FEA_fb_palm.FCStd",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/fea/FEA_fb_palm.FCStd:cad/out/fourbar/fea/FEA_fb_palm.FCStd",
+   "kept": "git-ignored solver/tool output (regenerable, never committed)"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd",
+   "line": 1,
+   "name": "cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd",
+   "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd:cad/out/fourbar/fea/FEA_jaw_stiffness_final.FCStd",
+   "kept": "git-ignored solver/tool output (regenerable, never committed)"
   },
   {
    "kind": "out-unindexed",
@@ -782,18 +836,19 @@
   "unused-import": 0,
   "unused-variable": 0,
   "dead-def": 0,
-  "duplicate": 0,
-  "orphan-param": 0,
+  "duplicate": 1,
+  "orphan-param": 1,
   "orphan-catalogue": 0,
   "orphan-interface": 0,
   "orphan-envelope": 0,
   "out-unindexed": 0,
   "scratch": 0
  },
- "scanned": 98,
+ "scanned": 101,
  "stale_keep": [],
  "notes": [
   "fourbar/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
+  "fourbar_cycloidal_printed: no map_parts.md (run tools/make_map.py)",
   "fourbar_direct/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
   "fourbar_printed/map_parts.md is older than the model inputs (rerun tools/make_map.py)"
  ],

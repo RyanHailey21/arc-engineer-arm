@@ -31,6 +31,8 @@ ARM_BODY_FUNCS = dict(GROUND=body_ground, UPPER=body_upper, CRANK=body_crank,
                       ROD1=lambda: body_rod("Rod_1", K["L2"], Y["ROD1"]),
                       FOREARM=body_forearm, ROCKER=body_rocker, ROD2=body_rod2, LEVEL=body_level,
                       GRIPPER=body_gripper)
+if BASE_DRIVE == "CYCLOIDAL":       # the cycloid discs and inputs move on their own (arm/cycloid.py cyc_placements)
+    ARM_BODY_FUNCS.update(cyc_bodies())
 BODY_FUNCS = dict(ARM_BODY_FUNCS)
 if GRIP not in GRIPPERS:
     raise SystemExit("GRIP=%s: unknown gripper variant; one of %s (params/variant.toml)" % (GRIP, ", ".join(GRIPPERS)))

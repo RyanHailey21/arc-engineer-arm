@@ -49,6 +49,8 @@ def placements(th1, th2, pitch, roll=0.0, jaw=2 * O_REF):
                ROCKER=_pl(J["E"], 0), ROD2=_pl(add(J["E"], u(K["V2_ANG"], K["V2_LEN"])), th2),
                LEVEL=_pl(J["D"], 0), GRIPPER=G, HEAD=Hd)
     out.update(GRIPPERS[GRIP]["placements"](Hd, jaw))
+    if BASE_DRIVE == "CYCLOIDAL":
+        out.update(cyc_placements(th1, th2))
     return out
 
 
@@ -67,8 +69,8 @@ def placed(bodies, th1, th2, pitch, roll=0.0, jaw=2 * O_REF, which="chk"):
 def part_mass_g(p):
     if p.kind == "CAT":
         m = CAT[p.src]["mass"] if p.src in CAT else 0
-        if p.src == "DM-J4340-2EC":                       # one motor = stator part + rotor part: don't count it twice
-            m *= DM_R["rotor_share"] if "rotor" in p.name else (1.0 - DM_R["rotor_share"])
+        if p.src in ROTOR_SHARE:                          # one motor = stator part + rotor part: don't count it twice
+            m *= ROTOR_SHARE[p.src] if "rotor" in p.name else (1.0 - ROTOR_SHARE[p.src])
         return m
     return p.chk.Volume / 1000.0 * MAT.get(p.kind, 1.0)
 

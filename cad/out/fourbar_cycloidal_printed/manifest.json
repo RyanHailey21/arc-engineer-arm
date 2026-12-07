@@ -1,0 +1,75 @@
+{
+ "assembly_full": {
+  "evidence": "assembly_full.evidence.json",
+  "files": [
+   "assembly_full.json"
+  ],
+  "inputs_hash": "df611a8a8bc16443",
+  "note": "80 stuck part(s) over the build-guide steps",
+  "status": "FAIL",
+  "time": "2026-12-07T17:03:47"
+ },
+ "bloat": {
+  "evidence": "bloat.evidence.json",
+  "files": [
+   "out/bloat_report.md",
+   "out/bloat_report.json"
+  ],
+  "inputs_hash": "df611a8a8bc16443",
+  "note": "BLOAT 2 findings (duplicate 1, orphan-param 1), 90 kept",
+  "status": "WARN",
+  "time": "2026-12-07T17:28:52"
+ },
+ "build_guide": {
+  "evidence": "build_guide.evidence.json",
+  "files": [
+   "print/BOM_prototype.csv",
+   "build/steps.tex",
+   "build/steps.json"
+  ],
+  "inputs_hash": "df611a8a8bc16443",
+  "note": "19 steps; 79 problems",
+  "status": "FAIL",
+  "time": "2026-12-07T17:05:35"
+ },
+ "engagement": {
+  "evidence": "engagement.evidence.json",
+  "files": [
+   "engagement_report.txt"
+  ],
+  "inputs_hash": "df611a8a8bc16443",
+  "note": "Thread engagement: 9 tapped holes, 9 with screws -> 0 FAIL (screw past thread), 0 WARN (< 0.8D)",
+  "status": "PASS",
+  "time": "2026-12-07T16:18:45"
+ },
+ "holes": {
+  "evidence": "holes.evidence.json",
+  "files": [
+   "hole_report.txt"
+  ],
+  "inputs_hash": "df611a8a8bc16443",
+  "note": "Hole edge-distance check (custom parts): 387 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 89 warn (wall < max(1.5 mm, 0.5 d))",
+  "status": "WARN",
+  "time": "2026-12-07T16:18:11"
+ },
+ "interference_full": {
+  "evidence": "interference_full.evidence.json",
+  "files": [
+   "interference_report.txt"
+  ],
+  "inputs_hash": "df611a8a8bc16443",
+  "note": "static, 14 task poses, field clearance, donut lift",
+  "status": "PASS",
+  "time": "2026-12-07T16:24:25"
+ },
+ "quick": {
+  "evidence": "quick.evidence.json",
+  "files": [
+   "quick.json"
+  ],
+  "inputs_hash": "c3f0dcb8877ae684",
+  "note": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 312 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 205 fasteners, 0 FAIL; bloat 0 findings (none), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
+  "status": "PASS",
+  "time": "2026-12-07T17:30:50"
+ }
+}

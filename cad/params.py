@@ -49,12 +49,16 @@ def grip():
     return (os.environ.get("GRIP") or load("variant")["grip"]).upper()
 
 
-BASE_DRIVES = ("GEARED", "DIRECT")
+BASE_DRIVES = ("GEARED", "DIRECT", "CYCLOIDAL")
 
 
 def base_drive():
-    """J1/J2 base drive: GEARED (STS3215 + 3:1 spur stage, rev B) or DIRECT (DM-J4340 on the hubs, the Fusion rev A)."""
-    b = (os.environ.get("BASE_DRIVE") or load("variant")["base_drive"]).upper()
+    """J1/J2 base drive: GEARED (STS3215 + 3:1 spur stage, rev B), DIRECT (DM-J4340 on the hubs, the Fusion rev A) or
+    CYCLOIDAL (5010 outrunner + printed 30:1 cycloid; the printed build's default, variant.toml printed_base_drive)."""
+    v = load("variant")
+    b = (os.environ.get("BASE_DRIVE") or (v["printed_base_drive"] if build() == "PRINTED" else v["base_drive"])).upper()
+    if b == "CYCLOIDAL" and build() != "PRINTED":
+        raise ValueError("BASE_DRIVE=CYCLOIDAL exists only in the printed build (BUILD=PRINTED)")
     if b not in BASE_DRIVES:
         raise ValueError("BASE_DRIVE=%s: expected one of %s" % (b, ", ".join(BASE_DRIVES)))
     return b

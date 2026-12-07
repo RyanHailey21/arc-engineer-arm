@@ -64,7 +64,10 @@ GRIPPER_BODIES = {"GRIPPER", "HEAD", "JAW_L", "JAW_R", "LK_LD", "LK_LI", "LK_RD"
 # report R4); J1/J2: GEARED through the 3:1 spur stage, DIRECT the DM-J4340 at hold_frac of its rated torque
 _HOLD = M.STS_R["hold_frac"] * M.STS_R["stall_Nm"]
 _BASE = M.BASE_R["ratio"] * M.BASE_R["efficiency"]
-_J12 = M.DM_R["hold_frac"] * M.DM_R["rated_Nm"] if M.BASE_DRIVE == "DIRECT" else _HOLD * _BASE
+# CYCLOIDAL: the 5010 at its continuous current (9.55 / kv N*m/A) through the cycloid (ratio x efficiency)
+_CYC = M.M5010_R["hold_frac"] * M.M5010_R["rated_A"] * 9.55 / M.M5010_R["kv"] * M.CYC_R["ratio"] * M.CYC_R["efficiency"]
+_J12 = (M.DM_R["hold_frac"] * M.DM_R["rated_Nm"] if M.BASE_DRIVE == "DIRECT" else _CYC if M.BASE_DRIVE == "CYCLOIDAL"
+        else _HOLD * _BASE)
 RATED = {"J1": round(_J12, 2), "J2": round(_J12, 2), "J3": round(_HOLD, 2), "J4": round(_HOLD, 2)}
 TOL = 0.5                                     # mm^3, same threshold as check_interference.py
 

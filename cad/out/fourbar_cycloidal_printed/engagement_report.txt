@@ -1,0 +1,10 @@
+Thread engagement: 9 tapped holes, 9 with screws -> 0 FAIL (screw past thread), 0 WARN (< 0.8D)
+OK   FA_Standoff_D8_0             M3 THRU drill 33.0 thread 33.0  screw BHCS_M3x6_FA_st_0L           engages 3.0
+OK   FA_Standoff_D8_1             M3 THRU drill 33.0 thread 33.0  screw BHCS_M3x6_FA_st_1L           engages 3.0
+OK   Roll_Hub                     M3 THRU drill 3.0 thread 3.0  screw BHCS_M3x8_palmhub_0          engages 3.0
+OK   Roll_Hub                     M3 THRU drill 3.0 thread 3.0  screw BHCS_M3x8_palmhub_1          engages 3.0
+OK   Roll_Hub                     M3 THRU drill 3.0 thread 3.0  screw BHCS_M3x8_palmhub_2          engages 3.0
+OK   Roll_Hub                     M3 THRU drill 3.0 thread 3.0  screw BHCS_M3x8_palmhub_3          engages 3.0
+OK   Roll_Hub                     M4 THRU drill 4.0 thread 4.0  screw BHCS_M3x10_rollhub           engages 4.0
+OK   UA_Standoff_D8_0             M3 THRU drill 88.0 thread 88.0  screw BHCS_M3x8_UA_st_0L           engages 4.2
+OK   UA_Standoff_D8_1             M3 THRU drill 88.0 thread 88.0  screw BHCS_M3x8_UA_st_1L           engages 4.2

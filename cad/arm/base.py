@@ -8,6 +8,7 @@ Two base drives (params/variant.toml base_drive, $BASE_DRIVE):
          bolted to the hub flange.  Mates: interfaces/dm_j4340__tower.toml, dm_j4340__output_hub.toml.
 """
 from arm.core import *  # noqa: F401,F403
+from arm.cycloid import *  # noqa: F401,F403
 
 
 def drive_layout():
@@ -200,7 +201,8 @@ def body_ground():
                      "CAT", "SHCS", "steel", "M4x12 into chassis", check=False))
     # --- towers + J1/J2 drives
     for side, sgn in (("L", -1), ("R", 1)):
-        out += _dm_tower_side(side, sgn) if BASE_DRIVE == "DIRECT" else _geared_tower_side(side, sgn)
+        out += (_dm_tower_side(side, sgn) if BASE_DRIVE == "DIRECT" else cyc_tower_side(side, sgn) if BASE_DRIVE == "CYCLOIDAL"
+                else _geared_tower_side(side, sgn))
         # printed angle brackets (outboard) tower -> base (the printed build's shoulder frames stand on their own feet)
         for j, bx in enumerate((sx - 45, sx + 45) if BUILD == "MACHINED" else ()):
             yo0, yo1 = sgn * 52.5, sgn * 56.5
@@ -255,14 +257,7 @@ def _geared_tower_side(side, sgn):
     jn = 1 if sgn < 0 else 2
     if BUILD == "PRINTED":
         out.append(shoulder_frame(side, sgn))
-        SF = PR["shoulder_frame"]
-        z0 = K["DECK_Z"] + BASE_PLATE["thickness"]
-        for i, fx in enumerate(SF["foot_screws_x"]):
-            x, y = sx + fx, sgn * SF["foot_screw_y"]
-            out.append(P("BHCS_M3x%d_foot_%s%d" % (SF["bolt_length"], side, i),
-                         to_z(H.screw("BHCS", 3, SF["bolt_length"], 0, -1), x, y, z0 + SF["ledge"][1]), "CAT", "BHCS", "steel"))
-            out.append(P("Insert_M3_base_%s%d" % (side, i), to_z((ring(0, 0, -3.8, 0, 2.0, 1.25),) * 2, x, y, z0),
-                         "CAT", "INSERT", "brass", "heat-set into the base plate"))
+        out += frame_foot_fasteners(side, sgn)
     else:
         out.append(_tower(side, sgn, [(x, z, 7) for (x, z) in legs], [(x, z, LT["side_a"]["clearance_d"] / 2) for (x, z) in legs]))
         fr = drive_frame(sgn)
@@ -311,6 +306,8 @@ def motor_hub(sgn, journal=False):
     BASE_DRIVE=DIRECT: the flange-only hub on the DM-J4340 output flange instead (dm_hub)."""
     if BASE_DRIVE == "DIRECT":
         return dm_hub(sgn, journal)
+    if BASE_DRIVE == "CYCLOIDAL":
+        return cyc_hub(sgn, journal)
     st = IF_HUB_DRIVE["stub"]
     y_fl = sgn * st["collar_y"][0]                                        # flange outboard face (51.5)
     y_in = sgn * 47.0
@@ -379,6 +376,8 @@ def _hub_inboard(h, sgn, journal, y_in, y_fl):
 def joint_drive_parts(sgn, jn):
     """What turns with the J1 (UPPER) / J2 (CRANK) hub besides the hub itself: GEARED the 54T gear + its end screw
     (drive_gear_parts); DIRECT the DM-J4340 output flange (rotor) + the hub screws and dowels (dm_output_parts)."""
+    if BASE_DRIVE == "CYCLOIDAL":
+        return cyc_output_parts(sgn, jn)
     return dm_output_parts(sgn, jn) if BASE_DRIVE == "DIRECT" else drive_gear_parts(sgn, jn)
 
 

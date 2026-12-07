@@ -1,0 +1,34 @@
+# Interface: cycloid gearbox housing <-> printed shoulder frame wall (both sides), BASE_DRIVE=CYCLOIDAL.
+# Frame: GROUND, origin on the shoulder axis S. mm.  Angles atan2(z, x); the same pattern on both frames (the sides
+# mirror in y only).  Both parts build from this file (cad/arm/cycloid.py); cad/tools/check_interfaces.py probes both.
+
+[interface]
+name = "cycloid_housing__frame"
+summary = "Housing flange on the frame wall's outboard face: 6x M3x8 BHCS through the 5 mm flange into heat-set inserts in the wall"
+owner = "base (J1/J2 drives)"
+base_drive = "CYCLOIDAL"
+build = "PRINTED"
+
+[frame]
+origin = [-160.0, 0.0, 215.0]          # shoulder axis S = arm.toml K.SX, K.SZ
+normal = [0.0, 1.0, 0.0]
+
+[pattern]
+radius = 51.0                          # between the housing body (R46) and the flange rim (R56); head D5.7
+angles_deg = [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]
+
+[side_a]                               # frame wall (6 mm): D4 x 4.5 holes for M3 heat-set inserts
+parts = [["GROUND", "Shoulder_Frame_L"], ["GROUND", "Shoulder_Frame_R"]]
+hole = "tapped"
+drill_d = 4.0
+depth = 4.5
+
+[side_b]                               # housing flange
+parts = [["GROUND", "Cycloid_Housing_J1"], ["GROUND", "Cycloid_Housing_J2"]]
+hole = "clearance"
+clearance_d = 3.3
+
+[fastener]
+kind = "BHCS"
+size = "M3"
+length = 8.0                           # 5 flange + 3 in the insert

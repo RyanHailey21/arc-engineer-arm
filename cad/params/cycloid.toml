@@ -1,0 +1,105 @@
+# J1/J2 base drive BASE_DRIVE=CYCLOIDAL (team decision 2026-12-07; the printed prototype's drive): a 5010 outrunner
+# on each shoulder frame drives the joint hub through a printed single-stage cycloidal reducer on the shoulder axis S,
+# with an absolute magnetic encoder behind the motor, inside the motor can.
+# Frame: GROUND for the static parts, the hub's body frame (J1: UPPER, J2: CRANK) for what turns with the joint; all on
+# S. y values are |y| outboard (both sides mirror in y). mm, degrees.  Read by cad/arm/cycloid.py.
+# Stack, inboard to outboard: frame wall | housing (6804 output bearing, carrier cavity, ring pins) | motor can
+# (coupler, motor) | encoder cap.
+
+[motor]                 # Dioche "5010-360KV" multirotor outrunner (Amazon B0FGBW9BR1; data/catalogue.toml BLDC-5010-360KV).
+                        # The listing gives no dimensions: these are the usual 5010 figures (RCTimer 5010: D50 x 26, 4 mm
+                        # shaft, 16/19 mm base holes). MEASURE THE PART and correct them before printing the can and coupler.
+bell_d = 50.0           # rotating can
+length = 26.0           # bell face to base face
+base_d = 36.0           # stator base (static)
+base_t = 5.0
+shaft_d = 4.0
+shaft_tail = 3.0        # shaft stick-out behind the base (carries the encoder magnet)
+base_holes = [[16.0, 0.0], [16.0, 180.0], [19.0, 90.0], [19.0, 270.0]]   # M3 tapped in the base: [PCD, angle]
+base_thread = 4.0       # usable thread depth in the base
+bell_pcd = 12.0         # M3 tapped in the bell face (prop mount)
+bell_angles = [45.0, 135.0, 225.0, 315.0]
+bell_thread = 4.0
+bell_clear = 2.5        # radial gap, bell to the can wall
+
+[gear]                  # cycloid: ring pins fixed in the housing, two discs 180 deg apart, output through the carrier pins
+ring_pins = 31          # D4 x 14 dowels in the housing -> 30 lobes -> 30:1, output reversed (params/actuators.toml CYCLOID)
+ring_r = 36.0           # ring pin circle radius; pin pitch 7.3 mm
+pin_d = 4.0
+ecc = 1.0               # eccentricity (limit ring_r / ring_pins = 1.16: no undercut)
+disc_t = 5.0
+disc_gap = 0.5          # shelf-disc, disc-disc
+mesh_clear = 0.1        # disc profile offset inward (printed fit: tune on a coupon)
+out_pins = 6            # D4 x 20 dowels pressed in the carrier
+out_r = 22.0
+out_hole_clear = 0.2    # disc hole = pin_d + 2 ecc + this
+ring_pin_len = 14.0
+ring_pin_socket = 2.0   # each ring pin stands this deep in a full socket below the shelf
+bore_clear = 0.3        # housing bore over the disc tips (they reach ring_r - pin r + 2 ecc)
+out_pin_len = 20.0
+pin_ring = [2.5, 4.0]   # printed ring on the output pins' free ends (they are no longer cantilevers): thickness, radial half width
+out_pin_seat = 6.0      # press depth in the carrier
+
+[eccentric]             # printed input shaft; both disc bearings go on from the inboard end (spigot < B < A)
+spigot_d = 12.0         # in a 6701 in the carrier; hollow over the hub's end-screw head
+spigot_bore = 8.6
+collar_d = 13.0         # shoulders the 6701 inner race
+brg_b = [15.0, 21.0, 4.0]   # 6702ZZ in disc B (inboard)
+brg_a = [20.0, 27.0, 4.0]   # 6704ZZ in disc A (outboard)
+flange_d = 34.0         # drive flange outboard of bearing A (2.85 mm of wall outside the dog holes)
+flange_t = 3.0
+dogs = [3, 11.5, 5.0, 0.3]  # coupler dogs: count, radius, diameter, hole clearance
+
+[coupler]               # printed disc screwed to the motor bell; three dogs drive the eccentric's flange
+d = 30.0
+t = 5.0
+gap = 2.2               # flange to coupler: room for the four M3 button heads (1.65)
+bore_d = 5.0            # clears the 4 mm shaft
+screw = 8               # M3 BHCS: 5 coupler + 3 into the bell
+
+[y]                     # stations, |y|
+wall = [49.5, 55.5]     # frame wall (inboard face = the old tower's inboard face, 2.5 mm off the UA plate)
+bearing0 = 56.0         # 6804 inboard face (0.5 recessed in the housing); 7 wide
+lip_t = 1.5             # housing lip outboard of the 6804 (bore lip_d)
+flange_t = 5.0          # housing flange on the wall
+carrier_t = 11.0        # carrier disc, outboard of the lip
+cavity_gap = 0.5        # carrier to the ring-pin shelf
+
+[housing]
+lip_d = 27.0
+flange_r = 56.0
+body_r = 46.0
+carrier_clear = 2.0     # radial, carrier to the cavity wall
+wall_bore_d = 30.0      # frame wall bore (hub flange D28 passes it)
+# bolt circles: interfaces/cycloid_housing__frame.toml, interfaces/motor_can__cycloid_housing.toml
+
+[carrier]
+d = 52.0
+boss_d = 22.0           # through the lip, clamps the 6804 inner race
+hex_af = 17.0           # hub hex (corners 19.6, passes the 6804 bore); bore + hex_clear
+hex_clear = 0.2
+hex_len = 6.0
+web_t = 2.5             # under the M4 end-screw head
+end_screw = 8           # M4 BHCS into the hub's end
+
+[can]
+flange_t = 4.0
+wall_t = 3.0
+end_t = 4.0
+vents = [6, 6.0]        # count, width of the slots through the can wall (cooling, wires)
+motor_screw = 8         # M3 BHCS through the end plate into the motor base (4 + 4)
+
+[encoder]               # absolute magnetic encoder on the motor shaft (data/catalogue.toml ENC-MAG, MAG-D6x2.5)
+magnet = [6.0, 2.5]
+holder_d = 9.0
+holder_clear = 0.5      # radial, holder to the hole in the can's end plate
+air_gap = 1.5
+board = [24.0, 24.0, 1.6]
+cap_d = 44.0
+cap_t = 2.0             # cap floor
+cap_screws = [3, 24.5, 60.0]    # count, radius (outside the cup's R20 hollow and the motor base R18), first angle: M3x6 BHCS into heat-set inserts in the can's end plate
+
+[frame]                 # Shoulder_Frame for this drive: a standing wall + foot; foot screws as params/printed.toml
+foot_x = [-63.0, 63.0]
+gusset_t = 5.0
+wall_r = 58.0           # wall outline radius round S
