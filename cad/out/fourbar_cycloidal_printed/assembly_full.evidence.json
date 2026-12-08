@@ -1,12 +1,12 @@
 {
- "status": "fail",
+ "status": "pass",
  "evidence": {
   "schema": "cad-evidence/1",
   "producer": "light_weight_arm/cad/tools",
   "operation": "assembly_full",
-  "status": "fail",
-  "reason": "FAIL: 80 stuck part(s) over the build-guide steps",
-  "scope": "80 stuck part(s) over the build-guide steps",
+  "status": "pass",
+  "reason": "PASS: 0 stuck part(s) over the build-guide steps",
+  "scope": "0 stuck part(s) over the build-guide steps",
   "versions": {
    "python": "3.11.14",
    "platform": "Windows",
@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/assembly_full.inputs.json",
-    "sha256": "5a00495e634d128e127ad1081d43913c243aeb0f80d0ab2d1696fe9f97028ba8"
+    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
    }
   ],
   "artifacts": [
    {
     "id": "assembly_full.json",
     "path": "assembly_full.json",
-    "sha256": "1585b1a5dc335bed8e002d5dc55a523a12135a5405fe879e795579eff3c80af1"
+    "sha256": "266d590d999551d50e1fc28ccc7af4f5c36e9cc01321816667ac23578c8df010"
    }
   ],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-07T17:03:47",
-   "inputs_hash": "df611a8a8bc16443",
+   "time": "2026-12-07T18:09:41",
+   "inputs_hash": "c3f0dcb8877ae684",
    "external_copies": []
   }
  }

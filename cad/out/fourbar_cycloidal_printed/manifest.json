@@ -4,10 +4,10 @@
   "files": [
    "assembly_full.json"
   ],
-  "inputs_hash": "df611a8a8bc16443",
-  "note": "80 stuck part(s) over the build-guide steps",
-  "status": "FAIL",
-  "time": "2026-12-07T17:03:47"
+  "inputs_hash": "c3f0dcb8877ae684",
+  "note": "0 stuck part(s) over the build-guide steps",
+  "status": "PASS",
+  "time": "2026-12-07T18:09:41"
  },
  "bloat": {
   "evidence": "bloat.evidence.json",
@@ -57,10 +57,10 @@
   "files": [
    "interference_report.txt"
   ],
-  "inputs_hash": "df611a8a8bc16443",
+  "inputs_hash": "c3f0dcb8877ae684",
   "note": "static, 14 task poses, field clearance, donut lift",
   "status": "PASS",
-  "time": "2026-12-07T16:24:25"
+  "time": "2026-12-07T17:35:35"
  },
  "quick": {
   "evidence": "quick.evidence.json",
