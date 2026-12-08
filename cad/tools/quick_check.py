@@ -28,6 +28,9 @@ Checks, in fail-fast order of usefulness:
  11. print-step  - informational: the changed printed parts as STEP in cad/out/<variant>/changed_step/ for the
                    build123d MCP's analyze_printability (thin walls with locations, sliver faces, overhangs);
                    the verify skill runs it before a commit (no tooling of our own: the MCP server owns the check)
+ 12. cycloid     - BASE_DRIVE=CYCLOIDAL only (runs after level-keep): each cycloid disc against its ring pins, output
+                   pins and eccentric through one turn of the input, plus the ratio / undercut rules
+                   (tools/check_cycloid.py; the full interference check sees the mesh at the task poses only)
 -> cad/out/<variant>/quick.json, a manifest entry, one summary line per check, and the FRESH/STALE status of
    every recorded check (full interference, holes, engagement ...) against the current design inputs.
 """
@@ -50,6 +53,7 @@ import catalogue_mass      # noqa: E402
 import check_engagement    # noqa: E402
 import check_holes         # noqa: E402
 import check_interfaces    # noqa: E402
+import check_cycloid       # noqa: E402
 import check_level_keeping  # noqa: E402
 os.environ["QC_IMPORT"] = "1"   # import the seating check without running its main()
 import check_seated        # noqa: E402
@@ -245,6 +249,16 @@ def main():
     summary.append(("level-keep", ok, "closure %.0e mm over %d samples; dead-point margin %.1f deg (%s), %.1f at elbow limits"
                     % (lk["closure_mm"], lk["samples"], lk["margin_deg"], lk["margin_at"], lk["limit_margin_deg"]),
                     time.time() - t))
+    if M.BASE_DRIVE == "CYCLOIDAL":
+        t = time.time()
+        ok, cy_lines, data["cycloid"] = check_cycloid.mesh(bodies, steps=12)
+        cy = data["cycloid"]
+        for ln in cy_lines:
+            if ln.endswith("FAIL"):
+                print("  CYCLOID %s" % ln)
+        summary.append(("cycloid", ok, "%d discs x %d steps of an input turn; nearest ring pin %s mm, output pin %s mm"
+                        % (cy["discs"], cy["steps"], cy["ring_gap"][0], cy["out_gap"][0]) if ok
+                        else "%d problem(s); first: %s" % (len(cy["problems"]), cy["problems"][0][:70]), time.time() - t))
     t = time.time()
     n_f, n_pts, rows, _sk = check_seated.run(bodies)
     for r in rows[:8]:

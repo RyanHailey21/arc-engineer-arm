@@ -62,7 +62,9 @@ interrupted ... for tool use" was stopped by a permission prompt); the Codex han
 new being published.
 - Re-read `/en/best-practices` in the `claude-code-docs` MCP and check the repo against it: CLAUDE.md holds only
   what Claude can't find in the repo (exact check commands, decisions, gotchas; no layout tours); procedures are in
-  skills, and skills with side effects have `disable-model-invocation: true`; rules with zero exceptions are hooks or
+  skills, and skills with side effects have `disable-model-invocation: true` (except `fusion-change` and
+  `codex-fusion`, which Claude loads for Fusion work the user asked for: decided in TI-044, don't flag them); rules
+  with zero exceptions are hooks or
   deny rules rather than CLAUDE.md lines; rules for one area are path-scoped in `.claude/rules/`; the unattended run
   answers the five questions under "Let Claude run without you" (done, self-check, what it may touch, what stops
   it, who signs off).

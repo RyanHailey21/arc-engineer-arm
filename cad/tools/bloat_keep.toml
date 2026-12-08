@@ -111,3 +111,9 @@ kind = "dead-def"
 name = "insert_shapes"
 path = "cad/tools/mcp_provider.py"
 reason = "shape provider the FreeCAD MCP interference_check calls by name for assembly insertion paths"
+
+[[item]]
+kind = "out-unindexed"
+name = "cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png"
+path = "cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png"
+reason = "section view of the cycloidal drive, made by hand for the team and committed with the 2026-12-07 milestone checks (736661c); no tool writes it"
