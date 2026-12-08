@@ -153,7 +153,11 @@ if M.BUILD == "PRINTED":
             dict(key="motor_units", title="Motor units: can, 5010 motor, coupler, encoder", bench=True,
                  parts=[r"^Motor_Can", r"^Insert_M3_can", r"^J[12]_Motor_5010", r"^BHCS_M3x\d+_motor", r"^Motor_Coupler",
                         r"^BHCS_M3x\d+_coupler", r"^Magnet_", r"^Encoder_", r"^BHCS_M3x\d+_cap"], view=(0.6, -1.4, 0.7))]
-    PAPER = OUT     # the paper documents the released build (rev B): the printed build's tables stay in its out folder
+CYC = M.BUILD == "PRINTED" and M.BASE_DRIVE == "CYCLOIDAL"
+if not CYC:
+    # the PDF's build guide is the cycloidal printed prototype, the build the team makes (2026-12-08); the tables of
+    # rev B and of the first printed build stay in their out folders
+    PAPER = OUT
 
 # Prototype-only items (not in the model): consumables and tools. (item, qty, use)
 EXTRAS = [
@@ -180,6 +184,11 @@ def _world(p, plc):
     s = p.vis.copy()
     s.Placement = plc.multiply(s.Placement)
     return s
+
+
+def _pieces(p):
+    """Pieces to pick up or buy: a motor is one piece, though its rotor is a body of its own in the model."""
+    return 0 if p.name.endswith("_5010_rotor") else 1
 
 
 def _group_key(p):
@@ -328,7 +337,7 @@ def main():
             b, p = by_name[n]
             g = _group_key(p)
             e = groups.setdefault(g, dict(qty=0, kind=p.kind, src=p.src, proto=proto_of(p), names=[]))
-            e["qty"] += 1
+            e["qty"] += _pieces(p)
             e["names"].append(n)
         rows = []
         for g in sorted(groups, key=lambda g: (groups[g]["kind"] == "CAT", g)):
@@ -372,7 +381,7 @@ def main():
     for b, p in parts:
         if p.kind == "CAT":
             g = cat[p.src].get("cut_stock", _group_key(p))
-            counts[g] = counts.get(g, 0) + 1
+            counts[g] = counts.get(g, 0) + _pieces(p)
     for b, p in parts:
         if p.kind == "CAT":
             continue
@@ -414,8 +423,9 @@ def main():
         f.write("\\newcommand{\\BusTable}{%\n\\begin{center}\\footnotesize\\begin{tabular}{@{}llrrrrp{0.25\\linewidth}@{}}\\toprule\n"
                 "Joint & Servo & ID & Task range (joint) & Ratio & At the servo & Single-turn reach, centred \\\\ \\midrule\n")
         tp = json.load(open(os.path.join(os.path.dirname(CAD), "sim", "arc_arm_fourbar", "task_poses.json")))["poses"]
-        ratio = params.load("actuators")["BASE"]["ratio"]
-        mids = {}
+        act = params.load("actuators")
+        ratio = act["CYCLOID"]["ratio"] if CYC else act["BASE"]["ratio"]
+        mids, drive_rows = {}, []
         for jk, jn, servo, rt in (("J1", "shoulder", "left drive frame", ratio), ("J2", "elbow", "right drive frame", ratio),
                                   ("J3", "wrist_pitch", "level member cradle", 1.0), ("J4", "wrist_roll", "roll housing", 1.0),
                                   ("GRIP", "gripper", "palm", 1.0)):
@@ -423,6 +433,10 @@ def main():
             span = (max(v) - min(v)) * rt
             mid = (max(v) + min(v)) / 2
             mids[jk] = mid
+            if CYC and jk in ("J1", "J2"):      # brushless drives: not on the servo bus
+                drive_rows.append("%s (%s) & shoulder frame %s & %g:1 & %.1f\\,..\\,%.1f$^\\circ$ & %.1f \\\\\n"
+                                  % (jk, jn, "\\_L" if jk == "J1" else "\\_R", rt, min(v), max(v), span / 360.0))
+                continue
             out_ = sorted(k for k in tp if abs(tp[k]["joints_deg"][jn] - mid) * rt > 180.0)
             reach = ("%.1f\\,..\\,%.1f$^\\circ$" % (mid - 180.0 / rt, mid + 180.0 / rt)) if span > 360 else "the whole range"
             if out_:
@@ -432,6 +446,15 @@ def main():
         f.write("\\bottomrule\\end{tabular}\\end{center}}\n")
 
         f.write("\\newcommand{\\MidJOne}{%.1f}\\newcommand{\\MidJTwo}{%.1f}\n" % (mids["J1"], mids["J2"]))
+        if CYC:
+            cy, mo = params.load("cycloid"), act["M5010"]
+            f.write("\\newcommand{\\DriveTable}{%\n\\begin{center}\\footnotesize\\begin{tabular}{@{}llrrr@{}}\\toprule\n"
+                    "Joint & Drive on & Ratio & Task range (joint) & Motor turns over it \\\\ \\midrule\n"
+                    + "".join(drive_rows) + "\\bottomrule\\end{tabular}\\end{center}}\n")
+            f.write("\\newcommand{\\CycRatio}{%g}\\newcommand{\\CycRingPins}{%d}\\newcommand{\\CycOutPins}{%d}"
+                    "\\newcommand{\\MotorKV}{%g}\\newcommand{\\MotorAmps}{%g}\\newcommand{\\EncGap}{%g}\n"
+                    % (ratio, cy["gear"]["ring_pins"], cy["gear"]["out_pins"], mo["kv"], mo["rated_A"],
+                       cy["encoder"]["air_gap"]))
 
     status = "FAIL" if problems else "PASS"
     for pr in problems:
@@ -442,6 +465,14 @@ def main():
                   note="%d steps; %d problems" % (len(STEPS), len(problems)))
     return 0 if not problems else 1
 
+
+if CYC:
+    EXTRAS = [("consumable", "Dry PTFE lubricant", "1", "cycloid discs, ring pins and output pins; the sector gears")
+              if e[1].startswith("Dry PTFE") else
+              ("consumable", e[1], e[2], "metal screws into metal: the servo horns, the motor's base and bell")
+              if e[1].startswith("Medium threadlocker") else
+              (e[0], e[1], e[2], "IDs, mode and calibration of the three servos (J3, J4, gripper)")
+              if e[1].startswith("PC with the Feetech") else e for e in EXTRAS]
 
 if not os.environ.get("QC_IMPORT"):          # cad/tests/test_build_guide_defects.py imports assign() only
     sys.exit(main())

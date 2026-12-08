@@ -1,0 +1,37 @@
+{
+ "status": "pass",
+ "evidence": {
+  "schema": "cad-evidence/1",
+  "producer": "light_weight_arm/cad/tools",
+  "operation": "export_print",
+  "status": "pass",
+  "reason": "PASS: 86 STL (78 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_AB_L_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1447 cm3; failed: none",
+  "scope": "86 STL (78 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_AB_L_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1447 cm3; failed: none",
+  "versions": {
+   "python": "3.11.14",
+   "platform": "Windows",
+   "freecad": "1.1.4"
+  },
+  "implementation_sha256": "447ef6eda6f39ad12a332319a7f011e69fc18e94370326d72dd1a977c259bd07",
+  "inputs": [
+   {
+    "id": "design-inputs",
+    "path": "evidence/export_print.inputs.json",
+    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
+   }
+  ],
+  "artifacts": [
+   {
+    "id": "print_list.csv",
+    "path": "print/print_list.csv",
+    "sha256": "e7f741ee0f9c5f1fbba6b3a0c60dfad2c0ce0d836d194bd0eca6b7884862ceaf"
+   }
+  ],
+  "extensions": {
+   "variant": "FOURBAR_CYCLOIDAL_PRINTED",
+   "time": "2026-12-08T07:36:47",
+   "inputs_hash": "c3f0dcb8877ae684",
+   "external_copies": []
+  }
+ }
+}

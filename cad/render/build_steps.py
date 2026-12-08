@@ -20,9 +20,10 @@ COL = {"new": (0.95, 0.45, 0.10), "mount": (0.25, 0.48, 0.85), "context": (0.82,
 SIZE = (1400, 960)
 
 
-def main(variant="fourbar", only=None):
+def main(variant=None, only=None):
     exec(open(os.path.join(CAD, "tools", "working_doc.py"), encoding="utf-8").read(), {"__name__": "__main__"})
     doc = App.ActiveDocument
+    variant = variant or os.path.basename(os.path.dirname(doc.FileName))     # the working document's own folder
     by_label = {o.Label: o for o in doc.Objects if o.TypeId == "Part::Feature"}
     data = json.load(open(os.path.join(CAD, "out", variant, "build", "steps.json"), encoding="utf-8"))
     fig = os.path.join(CAD, "docs", "paper", "fig")

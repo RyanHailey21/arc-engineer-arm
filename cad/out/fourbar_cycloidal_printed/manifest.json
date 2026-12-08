@@ -18,19 +18,29 @@
   "inputs_hash": "c3f0dcb8877ae684",
   "note": "BLOAT 0 findings (none), 92 kept",
   "status": "PASS",
-  "time": "2026-12-08T07:23:03"
+  "time": "2026-12-08T07:46:18"
  },
  "build_guide": {
   "evidence": "build_guide.evidence.json",
   "files": [
    "print/BOM_prototype.csv",
-   "build/steps.tex",
-   "build/steps.json"
+   "build/steps.json",
+   "docs/paper/build/steps.tex"
   ],
-  "inputs_hash": "df611a8a8bc16443",
-  "note": "19 steps; 79 problems",
-  "status": "FAIL",
-  "time": "2026-12-07T17:05:35"
+  "inputs_hash": "c3f0dcb8877ae684",
+  "note": "19 steps; 0 problems",
+  "status": "PASS",
+  "time": "2026-12-08T07:40:18"
+ },
+ "coupons": {
+  "evidence": "coupons.evidence.json",
+  "files": [
+   "print/coupons/coupons.csv"
+  ],
+  "inputs_hash": "c3f0dcb8877ae684",
+  "note": "98 fit coupons, 2 test pieces",
+  "status": "PASS",
+  "time": "2026-12-08T07:36:47"
  },
  "engagement": {
   "evidence": "engagement.evidence.json",
@@ -41,6 +51,16 @@
   "note": "Thread engagement: 9 tapped holes, 9 with screws -> 0 FAIL (screw past thread), 0 WARN (< 0.8D)",
   "status": "PASS",
   "time": "2026-12-07T16:18:45"
+ },
+ "export_print": {
+  "evidence": "export_print.evidence.json",
+  "files": [
+   "print/print_list.csv"
+  ],
+  "inputs_hash": "c3f0dcb8877ae684",
+  "note": "86 STL (78 parts; split for Ender-3 S1 Pro: Upper_Arm_L_CF3, Upper_Arm_R_CF3, Rod_AB_CF3, Rod_AB_L_CF3, Rod_1_CF3, Forearm_L_CF3, Forearm_R_CF3, Rod_2_CF4; socket wall >= 4.50 mm), 1447 cm3; failed: none",
+  "status": "PASS",
+  "time": "2026-12-08T07:36:47"
  },
  "holes": {
   "evidence": "holes.evidence.json",
@@ -80,6 +100,6 @@
   "inputs_hash": "c3f0dcb8877ae684",
   "note": "ARC_Arm_Fourbar_cycloidal_printed.FCStd: 394 parts in 23 body groups at STOW, coloured (7.3 MB)",
   "status": "PASS",
-  "time": "2026-12-08T07:16:11"
+  "time": "2026-12-08T07:31:40"
  }
 }

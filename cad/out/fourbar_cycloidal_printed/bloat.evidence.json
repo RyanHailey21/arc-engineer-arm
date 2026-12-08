@@ -22,7 +22,7 @@
   "artifacts": [],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-08T07:23:03",
+   "time": "2026-12-08T07:46:18",
    "inputs_hash": "c3f0dcb8877ae684",
    "external_copies": [
     "out/bloat_report.md",

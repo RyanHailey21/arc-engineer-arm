@@ -39,7 +39,8 @@ and a parallelogram keeps the wrist level, so the arm weighs \ArmMass\,g, with \
 joint is driven by a Feetech STS3215 servo, the shoulder and elbow through a 3:1 spur stage. A second revision
 replaces that stage with Damiao DM-J4340 direct-drive motors to compare base drives. We state eight requirements
 derived from the competition manual and verify each from the CAD model, finite-element analysis and a MuJoCo
-simulation of both tasks. Seven pass. The power-off release requirement needs a bench test.
+simulation of both tasks. Seven pass. The power-off release requirement needs a bench test. The appendix is the build
+guide of the printed prototype, which drives the shoulder and elbow with brushless motors and cycloidal gearboxes.
 \end{abstract}
 
 \section{Introduction}
@@ -222,7 +223,7 @@ servo model.
   \item Add a soft landing stop or gas spring: the arm falls when the robot is defeated (this is allowed by the rules).
   \item Design the chassis interface. The arm assumes a deck at 120\,mm, the shoulder 160\,mm behind the bumper, and
   4$\times$M4 into the 150$\times$160\,mm base plate.
-  \item Through the 3:1 stage the J1 and J2 task ranges need more than one servo turn (Appendix~\ref{sec:servo}). Test the
+  \item Through the 3:1 stage the J1 and J2 task ranges need more than one servo turn (120$^\circ$ of the joint per turn). Test the
   STS3215 multi-turn mode on the bench, or trim the task poses to one turn.
 \end{enumerate}
 
@@ -231,86 +232,124 @@ is rebuilt from their latest results with \texttt{python -I cad/docs/paper/make\
 
 \clearpage
 \appendix
-\section{Build guide: printed prototype, rev.~B (servo-driven)}\label{sec:build}
-This appendix takes the printed parts and the purchased hardware to a working arm in \BuildSteps{} steps. The part list,
+\section{Build guide: printed prototype with the cycloidal base drive}\label{sec:build}
+This appendix covers the printed prototype the team is building, not rev.~B. It differs from the arm in the body of
+this document at the base: each shoulder frame stands on the base plate and carries a 5010 brushless motor, a printed
+\CycRatio:1 cycloidal gearbox and a magnetic encoder, in place of a servo and a spur stage. The crank is a yoke with an
+arm on each side. The wrist, the roll joint and the gripper keep their STS3215 servos.
+
+The guide takes the printed parts and the purchased hardware to a working arm in \BuildSteps{} steps. The part list,
 the picture and the stack order along each joint of every step come from the CAD model
 (\texttt{cad/tools/build\_guide.py}). Every one of the model's parts is assigned to exactly one step, so nothing is left
 over. In the pictures, orange is what the step adds, blue is a sub-assembly built earlier on the bench, and grey is what
 is already on the arm. Stacks list each part with its position along the axis at STOW, in mm.
 
+\paragraph{Not settled yet.} Three things in this guide are provisional.
+\begin{itemize}\itemsep0pt
+  \item \textbf{Motor dimensions.} The motor's listing gives none, so the model uses typical 5010 figures. Measure the
+  motor (bell, base, both hole patterns, shaft) and correct \texttt{cad/params/cycloid.toml} before printing the motor
+  can and the coupler. The other parts don't depend on them.
+  \item \textbf{Motor controller and encoder board.} Neither is chosen. The encoder cap takes a board up to
+  24\,mm square. Section~\ref{sec:servo} says what the setup has to achieve, not which software does it.
+  \item \textbf{Torque.} The joint torque assumes \MotorAmps\,A continuous in a printed can and a gearbox efficiency
+  that hasn't been measured. Log the can temperature in the first motion tests.
+\end{itemize}
+
 \paragraph{Names and sides.} Parts carry the model's names (\texttt{\_L} and \texttt{\_R}). The \texttt{\_L} parts sit
-at $-y$: the J1 shoulder drive, the level-keeping rods and the J3 pitch servo are all on that side.
+at $-y$: the J1 shoulder drive, the level-keeping rods and the J3 pitch servo are all on that side. The J2 drive is on
+the \texttt{\_R} side.
 
 \subsection{Prototype bill of materials}
-The prototype differs from the production BOM, so it has its own: \texttt{cad/out/fourbar/print/BOM\_prototype.csv}.
-\ProtoPrinted{} parts are printed. \ProtoSubst{} of them replace carbon-fibre, aluminium, steel, PTFE or shim parts,
-and \ProtoHalves{} are printed in two halves and glued. The neoprene grip faces are cut from sheet. The
-\ProtoBought{} purchased pieces (\ProtoBoughtLines{} kinds) are the production ones; \texttt{amazon\_buy\_list.csv}
-(column \emph{prototype}) is the order. The prototype adds the consumables and tools below.
+The prototype has its own bill of materials: \texttt{cad/out/fourbar\_cycloidal\_printed/print/BOM\_prototype.csv}.
+\ProtoPrinted{} parts are printed, \ProtoHalves{} of them in two halves that are glued. The neoprene grip faces are cut
+from sheet. The same file lists the \ProtoBought{} purchased pieces (\ProtoBoughtLines{} kinds). The prototype adds the
+consumables and tools below.
 \ProtoExtras
 
 \subsection{Prepare the parts}
 \begin{enumerate}\itemsep0pt
   \item \textbf{Fits.} Print the fit coupons in \texttt{print/coupons/} (see \texttt{coupons.csv}) on the same plate as
   the parts they test, one plate per printer. Each one is a small piece of a real part around one fit: a bearing seat,
-  a pin or shaft bore, an insert hole, or the gear's hex. Print each the way its part prints, then try it on the
+  a pin or shaft bore, an insert hole, or a hex. Print each the way its part prints, then try it on the
   bearing, pin or shaft it carries, or on its partner coupon. Adjust the slicer, or plan the drilling and reaming,
-  for that fit and its later reprints. \texttt{Test\_Fit\_Small} gives the oversize steps for the pin, insert and screw holes. Drill or ream each D4
-  pin bore to the size that held a pin. The pins press into one part and run freely in the other, as the catalogue
-  notes for each pin say. The arm's STLs are written only after the whole build has passed the assembly and
+  for that fit and its later reprints. \texttt{Test\_Fit\_Small} gives the oversize steps for the pin, insert and screw
+  holes. The arm's STLs are written only after the whole build has passed the assembly and
   interference checks; \texttt{print/GATE.md} shows which run they come from.
-  \item \textbf{Glue the halves.} Dry-fit each dovetail pair (upper arms, forearms, rods). Glue it flat on glass with CA
-  or epoxy, and check the end holes against the mating plate before the glue sets.
-  \item \textbf{Inserts.} Set every M3 heat-set insert square and flush before assembly: the roll housing, the jaw blocks
-  and the J3 cradle (see the parts table of each step).
-  \item \textbf{Threads.} The production standoffs, base plate, hubs and roll hub are tapped. In the printed parts, cut
-  those threads with a hand tap (M3; the M4 end of the J2 journal; the M5 ends of the J1 and J2 hubs). Don't let the
-  screws form them.
+  \item \textbf{Pin bores.} Drill or ream each D4 bore to the size that held a pin. A pin presses into one part and
+  runs freely in the other, as the catalogue notes for each pin say. In the gearboxes, the \CycRingPins{} ring pins sit
+  in the housing's sockets and the \CycOutPins{} output pins press into the carrier; both run freely against the discs.
+  \item \textbf{Glue the halves.} Dry-fit each dovetail pair (\texttt{print\_list.csv} lists the halves). Glue it flat
+  on glass with CA or epoxy, and check the end holes against the mating part before the glue sets.
+  \item \textbf{Inserts.} Set every M3 heat-set insert square and flush before assembly. The parts table of each step
+  lists them: the base plate, the frame walls, the gearbox housings, the motor cans, the roll housing and the J3 cradle.
+  \item \textbf{Threads.} Cut the threads in the printed parts with a hand tap: M3 in the standoffs and the roll hub,
+  M4 in both ends of the J1 hub and of the J2 journal. Don't let the screws form them.
   \item \textbf{Bearings.} Press each bearing square into its seat with a vice, pushing on the outer race. The steps say
-  which bearing goes where. A seat that is loose in PLA takes a drop of CA on the outer race only.
+  which bearing goes where. A seat that is loose takes a drop of CA on the outer race only.
   \item \textbf{Printed shafts.} The printed D10 elbow and wrist shafts carry the e-clip grooves. If a printed groove
-  doesn't hold its clip, cut the shaft from the D10 steel rod (the optional buy-list line).
+  doesn't hold its clip, cut the shaft from D10 steel rod.
   \item \textbf{Shims.} Measure the printed 0.5\,mm washers and shims. Sand or reprint any that are thicker than 0.55\,mm.
-  \item \textbf{Grip faces.} Cut the neoprene into strips for the R50 arc and both V flanks of each jaw block, and bond them with
-  transfer tape. Their outer face is the grip surface (\texttt{Grip\_Rubber\_L/R}).
+  \item \textbf{Grip faces.} Cut the neoprene into strips for the R50 arc and both V flanks of each jaw block, and bond
+  them with transfer tape. Their outer face is the grip surface (\texttt{Grip\_Rubber\_L/R}).
 \end{enumerate}
 
-\subsection{Servo setup}\label{sec:servo}
-Set up each STS3215 alone on the bench before any horn goes on. Connect it to the FE-URT-1 adapter and the 12\,V
-supply, and use Feetech's FD software. Give it its ID from the table, and leave the baud rate at the factory
-\BusBaud. Then label the servo with its ID.
+\subsection{Servo and motor setup}\label{sec:servo}
+\paragraph{Servos (J3, J4, gripper).} Set up each STS3215 alone on the bench before any horn goes on. Connect it to the
+FE-URT-1 adapter and the 12\,V supply, and use Feetech's FD software. Give it its ID from the table, and leave the baud
+rate at the factory \BusBaud. Then label the servo with its ID.
 \BusTable
-\noindent The horns and pinions can go on at any angle: the calibration below sets each servo's centre electronically.
+\noindent The horns can go on at any angle: the calibration below sets each servo's centre electronically.
 
-\paragraph{J1 and J2 need more than one servo turn.} Through the 3:1 stage, one servo turn moves the joint 120$^\circ$.
-The task poses span more than that (table). In the default position mode a servo moves within one turn, so centre J1 at
-\MidJOne$^\circ$ and J2 at \MidJTwo$^\circ$, the middle of their task ranges. The poses the table lists are then out of
-reach. The STS3215 also has a multi-turn mode (angle limits set to 0, about $\pm$7 turns). It doesn't keep the turn count
-through a power cycle, so the arm would have to start every session at a known pose. Test that mode on the bench before
-relying on it (open item).
+\paragraph{Base motors (J1, J2).} Each base joint has a 5010 motor (\MotorKV\,rpm/V) behind a \CycRatio:1 gearbox.
+The output turns opposite to the motor.
+\DriveTable
+\noindent Before a motor unit goes on its gearbox, run the motor on its controller: check the direction, and run the
+controller's encoder alignment with the rotor free. The magnet on the shaft tail faces the encoder chip across a
+\EncGap\,mm gap; centre the chip on the shaft axis.
 
-\paragraph{Calibration, after assembly.} Move each joint to its reference angle. Then use FD's middle-position
-calibration, which makes the present position read 2048, the centre.
+\paragraph{The joint angle at power-up.} The encoder is on the motor, so it reads one motor turn. That is
+1/\CycRatio{} of a joint turn: at power-up the joint could be at any of \CycRatio{} positions. Start every session with
+the arm at STOW (or drive each joint slowly to a stop) and set the joint angle there. The controller then counts motor
+turns.
+
+\paragraph{Calibration, after assembly.} Move each joint to its reference angle.
 \begin{itemize}\itemsep0pt
-  \item J1 at \MidJOne$^\circ$ and J2 at \MidJTwo$^\circ$, measured with an inclinometer on the plates. J1 is the upper
-  arm's angle from forward-horizontal. J2 is the forearm's absolute angle from forward-horizontal.
-  \item J3 with the gripper level, and J4 with the palm level.
+  \item J1 and J2 at STOW, checked with an inclinometer on the plates: set the controller's joint angles to the STOW
+  values. J1 is the upper arm's angle from forward-horizontal. J2 is the forearm's absolute angle from
+  forward-horizontal.
+  \item J3 with the gripper level, and J4 with the palm level. Use FD's middle-position calibration, which makes the
+  present position read 2048, the centre.
   \item The gripper with the jaws closed on the pipe (joint 0, the 13.8\,mm pipe grip).
 \end{itemize}
-Lower the torque limit in FD for the first motion tests.
+Lower the torque limit of the servos and the current limit of the motors for the first motion tests.
 
 \newcommand{\step}[2]{\subsection{#1}\def\steplater{\buildstep{#2}}}
-\step{Base frame}{base}
-Screw the four tower brackets to the base plate (tap its holes first). Then bolt the towers to the brackets with the
-nyloc nuts outboard. The towers must stand square to the plate and parallel, with their hub bores in line: a D10 rod
-through both bores should turn freely. Stick the two cable-tie mounts on the base plate.
+\step{Base plate}{base}
+Set the six M3 inserts in the base plate, three for each shoulder frame. Stick the two cable-tie mounts on the plate.
 \steplater
 
-\step{Drive frames with the J1 and J2 servos (bench)}{drive_frames}
-Press each 6804 into its drive-frame wall, lip outboard. Put the servo with ID~1 into the frame with the 6804 for J1, and
-the servo with ID~2 into the J2 frame. Fix each servo through the cradle floor with four M2 self-tapping screws into its
-own bottom-cap screw holes. Take the servo's original screws out of those holes first, and tighten the new ones only until
-snug. Press the horn onto the spline and fit its centre screw. Then screw the 18T pinion to the horn with threadlocker.
+\step{Shoulder frames (bench)}{drive_frames}
+Set the six M3 inserts in each frame's wall, from the outboard face. They take the gearbox housing's screws.
+\steplater
+
+\step{Gearbox housings with the output bearings (bench)}{gearboxes}
+Press a 6804 into each housing from the open side, down onto its lip at the wall end. Set the six M3 inserts in the
+housing's outboard flange. They take the motor can's screws.
+\steplater
+
+\step{Motor units: can, 5010 motor, coupler, encoder (bench)}{motor_units}
+Build one unit for each joint.
+\begin{enumerate}\itemsep0pt
+  \item Set the three M3 inserts in the can's end plate.
+  \item Screw the coupler to the motor's bell with four M3$\times$8 button heads, with threadlocker. Check that the
+  screws don't reach the windings.
+  \item Put the motor into the can, base against the end plate and shaft tail through the centre hole. Fix the base
+  with four M3$\times$8 screws from outside the end plate, with threadlocker. Lead the three phase wires out through a
+  vent slot.
+  \item Press the magnet into its holder, and the holder onto the shaft tail. A drop of CA holds each.
+  \item Fix the encoder board in the cap, chip towards the magnet. Screw the cap to the can with three M3$\times$6.
+\end{enumerate}
+The bell must turn freely in the can, and the coupler's three dogs must stand clear of the can's flange.
 \steplater
 
 \step{Upper arm (bench)}{upper_arm}
@@ -318,32 +357,52 @@ Press a 6700 into each plate's elbow bore and the 6701 into the \texttt{\_R} pla
 two standoffs. Use the longer screws on the \texttt{\_L} side, where a P-clip sits under each head for the harness.
 \steplater
 
-\step{Shoulder: upper arm, J1 hub, J2 journal and crank}{shoulder}
-Stand the upper arm between the towers with its shoulder bores in line with the tower bores. The hub flanges pass
-through the tower bores.
+\step{Shoulder: upper arm, J1 hub, J2 journal and crank R}{shoulder}
 \begin{itemize}\itemsep0pt
-  \item \textbf{J1.} From outside the \texttt{\_L} tower, push the J1 hub in until its pilot enters the \texttt{\_L} plate.
+  \item \textbf{J1.} From outside the \texttt{\_L} plate, push the J1 hub in until its pilot enters the plate.
   Fix it with three M3 screws from inside the upper arm.
-  \item \textbf{J2.} From outside the \texttt{\_R} tower, push the J2 journal through the 6701. Inside, fit the crank on
+  \item \textbf{J2.} From outside the \texttt{\_R} plate, push the J2 journal through the 6701. Inside, fit crank R on
   the journal's flat. Clamp it with the M4 screw and washer in the journal end.
 \end{itemize}
-Both hubs now turn by hand.
+The upper arm turns freely on the J2 journal. The frames carry both hubs from the next step on; until then, rest the
+upper arm on the base plate.
 \steplater
 
-\step{Base drive: gears, drive frames and end screws}{base_drive}
-Slide each 54T gear onto its hub's hex until it stops on the collar. Offer each drive
-frame over its hub so the journal enters the 6804 and the pinion meshes with the 54T gear. Then fit the three spacers
-between frame and tower, with the M3$\times$30 screws through from the tower side and nylocs outboard. Fit the M5 screw and
-washer in each hub end: they clamp the inner race against the hex shoulder. The upper arm and the crank now move only
-through their servos. In the next steps, turn them with FD at a low torque limit to line up a pivot.
+\step{Base drive: frames on the base plate and the gearboxes}{base_drive}
+Work on one side at a time, always from outboard.
+\begin{enumerate}\itemsep0pt
+  \item \textbf{Frame.} Slide the frame's wall bore over the hub, and stand the frame on the base plate. Fix its foot
+  with three M3$\times$12 into the plate's inserts.
+  \item \textbf{Housing.} Slide the housing over the hub so the journal enters the 6804. Fix its flange to the wall
+  with six M3$\times$8.
+  \item \textbf{Carrier.} Press the six output pins into the carrier and the 6701 into its centre. Push the carrier
+  onto the hub's hex, against the 6804's inner race, and clamp it with the M4$\times$8 screw in the hub end.
+  \item \textbf{Ring pins.} Stand the \CycRingPins{} ring pins in the housing's sockets. A little grease holds them.
+  \item \textbf{Discs.} Press the 6702 into disc B and the 6704 into disc A. Slide disc B over the output pins into the
+  ring of pins, then disc A, turned half a turn from disc B: the two discs sit opposite each other, off-centre.
+  \item \textbf{Eccentric.} Push the eccentric through both disc bearings until its spigot seats in the carrier's
+  6701. Turn it as it goes in, so each journal finds its disc.
+  \item \textbf{Pin ring.} Fit the pin ring over the free ends of the output pins.
+\end{enumerate}
+Turn the eccentric by its flange: it must turn smoothly through a whole turn of the joint (\CycRatio{} turns of the
+eccentric), and the joint must move the other way. A tight spot is a ring pin that isn't seated, or a pin bore that
+needs reaming.
+\begin{center}\includegraphics[width=\linewidth]{fig/drive_exploded.png}\\[-2pt]{\footnotesize The J1 drive pulled apart along the shoulder axis, outboard on the left: encoder cap and board, magnet, motor and can, coupler, the two discs with the eccentric and the pins, housing, frame and hub on the right.}\end{center}
+\steplater
+
+\step{Motor units onto the gearboxes}{motors}
+Offer each motor unit to its gearbox. Turn the bell by the shaft tail until the coupler's three dogs drop into the
+holes of the eccentric's flange and the can's flange meets the housing. Fix it with six M3$\times$10. The can's flange
+now keeps the ring pins in. A drive comes off the same way, without touching the arm.
 \steplater
 
 \step{Forearm (bench)}{forearm}
-Press a 6700 into each plate's wrist bore and join the plates with the two standoffs.
+Press a 6700 into each plate's wrist bore. Join the plates with the two standoffs, with tube B between the pivot~B
+holes.
 \steplater
 
 \step{Rods (bench)}{rods}
-Press an MR105 into each end of rod AB, rod 1 and rod 2.
+Press an MR105 into each end of both rods AB, rod 1 and rod 2.
 \steplater
 
 \step{Elbow: shaft, forearm and level rocker}{elbow}
@@ -353,16 +412,21 @@ at each end. Tighten the two clamp collars against the inner faces of the forear
 shaft. Then check that the forearm swings freely in the upper-arm bearings, and that the rocker turns freely on the shaft.
 \steplater
 
-\step{Crank rod and level-keeping rods}{linkage}
-Fit the rods in the stack orders below.
+\step{Crank L, crank rods (both sides) and level-keeping rods}{linkage}
+Fit the parts in this order, in the stack orders below.
 \begin{itemize}\itemsep0pt
-  \item \textbf{Rod AB} joins the crank (pivot A) to the forearm (pivot B).
-  \item \textbf{Rod 1} joins the \texttt{\_L} tower (G1) to the rocker (Ev1).
+  \item \textbf{Rod 1 at G1} first: crank L covers this bolt's head at STOW. Rod 1 joins the \texttt{\_L} shoulder
+  frame (G1) to the rocker (Ev1).
+  \item \textbf{Crank L.} Press the 6701 into crank L. Slide it onto the inboard end of the J1 hub, and hold it with
+  the M4 screw and washer. It turns freely on the hub.
+  \item \textbf{Pivot A.} The M5$\times$80 bolt passes crank L, the \texttt{\_L} rod AB, tube A, the \texttt{\_R}
+  rod AB and crank R. The nyloc goes on the \texttt{\_R} side.
+  \item \textbf{Pivot B.} The M5$\times$70 bolt passes the \texttt{\_L} rod AB, the forearm (tube B is already
+  between its plates) and the \texttt{\_R} rod AB.
   \item \textbf{Rod 2} starts at the rocker (Ev2). Its far end waits for the wrist step.
 \end{itemize}
-Each shoulder screw's step carries a bearing's inner race, and the nyloc clamps the stack. Tighten until the stack is
-firm, and check that the rod still turns freely. If the buy list's note applies (no 4\,mm shoulder screw), fit Ev1 with
-the 5\,mm screw and 1.0\,mm of 5$\times$9 shims under the nut.
+Each bolt carries a bearing's inner race, and the nyloc clamps the stack. Tighten until the stack is firm, and check
+that the rod still turns freely.
 \steplater
 
 \step{Clevises, roll housing and the J4 roll servo (bench)}{roll_housing}
@@ -419,19 +483,21 @@ through the hub bore). Then screw the gripper head's palm to the hub's front fla
 \steplater
 
 \step{Mounting on the chassis}{chassis}
-Bolt the base plate to the chassis deck with the four M4 screws.
+Bolt the base plate to the chassis deck with the four M4 screws. The two drives reach 58\,mm past the plate's edges on
+each side: check that the deck leaves them room.
 \steplater
 
 \subsection{Wiring and first motion}
 \begin{enumerate}\itemsep0pt
-  \item \textbf{Harness.} Daisy-chain the five servos on the TTL bus. Run the J3, J4 and gripper cables through the
+  \item \textbf{Harness.} Daisy-chain the three servos on the TTL bus. Run the J3, J4 and gripper cables through the
   P-clips on the upper arm and down to the base clips. Leave a service loop at the elbow and the wrist that covers each
-  joint's whole range.
-  \item \textbf{Calibrate.} Power up, then calibrate each joint as in Section~\ref{sec:servo}.
-  \item \textbf{One joint at a time.} Move each joint alone, slowly and at a low torque limit, from STOW through its task
-  range. Watch for rubbing, the cables, and the gears skipping.
-  \item \textbf{Bench tests.} Then run the open-item tests: the power-off release and the spring choice, the gear-stage
-  backlash and temperature, and the J1/J2 multi-turn mode.
+  joint's whole range. Each base motor has three phase wires and an encoder cable to its controller; tie them to the
+  base clips.
+  \item \textbf{Calibrate.} Power up with the arm at STOW, then calibrate each joint as in Section~\ref{sec:servo}.
+  \item \textbf{One joint at a time.} Move each joint alone, slowly and at a low torque or current limit, from STOW
+  through its task range. Watch for rubbing, the cables, and a gearbox that binds or clicks.
+  \item \textbf{Bench tests.} Then measure what this guide assumes: the gearbox's backlash and efficiency, the motor
+  can's temperature at the worst holding pose, and the power-off release of the gripper with each object.
 \end{enumerate}
 Mark up this guide with whatever didn't go as written, so the next build gets it right.
 
