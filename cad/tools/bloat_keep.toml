@@ -117,3 +117,9 @@ kind = "out-unindexed"
 name = "cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png"
 path = "cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png"
 reason = "section view of the cycloidal drive, made by hand for the team and committed with the 2026-12-07 milestone checks (736661c); no tool writes it"
+
+[[item]]
+kind = "out-unindexed"
+name = "cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png"
+path = "cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png"
+reason = "exploded view of the J1 cycloidal drive, made for the team on 2026-12-08 with the FreeCAD MCP exploded_view tool (catalog PR 19); no repo tool writes it"

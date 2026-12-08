@@ -1,23 +1,5 @@
 {
- "findings": [
-  {
-   "kind": "duplicate",
-   "path": "cad/arm/base.py",
-   "line": 262,
-   "name": "d0449b6bb5",
-   "detail": "6 identical lines also at cad/arm/cycloid.py:262",
-   "id": "duplicate:cad/arm/base.py:d0449b6bb5",
-   "other": "cad/arm/cycloid.py"
-  },
-  {
-   "kind": "orphan-param",
-   "path": "cad/params/actuators.toml",
-   "line": 34,
-   "name": "M5010.peak_A",
-   "detail": "params/actuators.toml key `M5010.peak_A` is read by no code",
-   "id": "orphan-param:cad/params/actuators.toml:M5010.peak_A"
-  }
- ],
+ "findings": [],
  "kept": [
   {
    "kind": "dead-def",
@@ -830,29 +812,48 @@
    "detail": "not in fourbar/manifest.json and no tool writes a file of this name",
    "id": "out-unindexed:cad/out/fourbar/print/gcode/test_pieces_S1Pro_PLA.gcode:cad/out/fourbar/print/gcode/test_pieces_S1Pro_PLA.gcode",
    "kept": "sliced G-code for the team's printers, written by the creality-slicer MCP (not a repo tool); kept for the team to print from"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png",
+   "line": 1,
+   "name": "cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png",
+   "detail": "not in fourbar_cycloidal_printed/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png:cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png",
+   "kept": "exploded view of the J1 cycloidal drive, made for the team on 2026-12-08 with the FreeCAD MCP exploded_view tool (catalog PR 19); no repo tool writes it"
+  },
+  {
+   "kind": "out-unindexed",
+   "path": "cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png",
+   "line": 1,
+   "name": "cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png",
+   "detail": "not in fourbar_cycloidal_printed/manifest.json and no tool writes a file of this name",
+   "id": "out-unindexed:cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png:cad/out/fourbar_cycloidal_printed/cycloid_drive_section.png",
+   "kept": "section view of the cycloidal drive, made by hand for the team and committed with the 2026-12-07 milestone checks (736661c); no tool writes it"
   }
  ],
  "counts": {
   "unused-import": 0,
   "unused-variable": 0,
   "dead-def": 0,
-  "duplicate": 1,
-  "orphan-param": 1,
+  "duplicate": 0,
+  "orphan-param": 0,
   "orphan-catalogue": 0,
   "orphan-interface": 0,
   "orphan-envelope": 0,
   "out-unindexed": 0,
   "scratch": 0
  },
- "scanned": 101,
+ "scanned": 103,
  "stale_keep": [],
  "notes": [
   "fourbar/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
-  "fourbar_cycloidal_printed: no map_parts.md (run tools/make_map.py)",
   "fourbar_direct/map_parts.md is older than the model inputs (rerun tools/make_map.py)",
   "fourbar_printed/map_parts.md is older than the model inputs (rerun tools/make_map.py)"
  ],
  "new": [],
- "resolved": [],
+ "resolved": [
+  "out-unindexed:cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png:cad/out/fourbar_cycloidal_printed/cycloid_drive_exploded.png"
+ ],
  "keep_file": "cad/tools/bloat_keep.toml"
 }
