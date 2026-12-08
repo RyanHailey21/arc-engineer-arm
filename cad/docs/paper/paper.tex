@@ -2,6 +2,7 @@
 % Every number is a macro from numbers.tex, which make_paper.py writes from the check results.
 % Pictures: fig/render_*.png from cad/render (blender -b -P cad/render/blender_render.py -- --stills);
 %           fig/sim_*.png from cad/sim/tasks.py --snap;
+%           fig/proto_stow.png: FreeCAD GUI view of the working document (make_paper.py crops it);
 %           fig/build_*.png: FreeCAD GUI views from cad/render/build_steps.py (after cad/tools/build_guide.py, which also writes build/*.tex).
 \documentclass[10pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -25,7 +26,7 @@
 \newcommand{\Nm}{\,N\,m}
 \newcommand{\render}[2]{\IfFileExists{fig/#1}{\includegraphics[width=#2]{fig/#1}}{\fbox{\parbox[c][0.18\textheight][c]{#2}{\centering\small render pending: \detokenize{#1}}}}}
 
-\title{A Lightweight Four-Axis Arm for the ARC S2 Engineer Robot:\\ Design and Requirements Verification}
+\title{A Lightweight Four-Axis Arm for the ARC S2 Engineer Robot:\\ Printed Prototype with Cycloidal Base Drives}
 \author{UTA RoboMasters --- ARC S2 Engineer team\\ \small University of Texas at Arlington}
 \date{\today}
 
@@ -34,13 +35,15 @@
 
 \begin{abstract}
 We present the manipulator for the ARC Season 2 Engineer robot. It must lift a donut onto a zig-zag pole and
-drive a PVC pipe into a chute. The arm has four joints and a parallel-jaw gripper. It uses carbon-fibre plates,
-and a parallelogram keeps the wrist level, so the arm weighs \ArmMass\,g, with \PastWrist\,g beyond the wrist. Every
-joint is driven by a Feetech STS3215 servo, the shoulder and elbow through a 3:1 spur stage. A second revision
-replaces that stage with Damiao DM-J4340 direct-drive motors to compare base drives. We state eight requirements
-derived from the competition manual and verify each from the CAD model, finite-element analysis and a MuJoCo
-simulation of both tasks. Seven pass. The power-off release requirement needs a bench test. The appendix is the build
-guide of the printed prototype, which drives the shoulder and elbow with brushless motors and cycloidal gearboxes.
+drive a PVC pipe into a chute. The arm has four joints and a parallel-jaw gripper, and a parallelogram keeps the wrist
+level. This document describes the printed prototype the team is building. Its structure is printed. A 5010 brushless
+motor drives the shoulder and another the elbow, each through a printed \CycRatio:1 cycloidal gearbox with a magnetic
+encoder; the wrist and the gripper use Feetech STS3215 servos. The moving arm weighs \ProtoArmMass\,g, with
+\ProtoPastWrist\,g beyond the wrist. We state eight requirements derived from the competition manual. For the prototype,
+the CAD checks verify the holding torque and the collisions, and the grip analysis of the machined revision applies to
+its unchanged gripper. The task simulation and the strength analysis exist only for the machined revision (rev.~B), so
+those two requirements are open for the prototype, as is the power-off release, which needs a bench test. The appendix
+is the prototype's build guide.
 \end{abstract}
 
 \section{Introduction}
@@ -49,182 +52,246 @@ $\varnothing$100\,mm donut off a pole base, carries it up a zig-zag pole while t
 rolls up to 50$^\circ$, and places it flat. In Objective~B it lifts a 500\,mm $\varnothing$26.7\,mm pipe out of a
 bucket, swings it horizontal and drives it 300\,mm into a $\varnothing$52.5\,mm chute. The arm stows inside the
 robot's footprint, must clear the field keep-outs at every pose, and its claw must open by itself when the robot is
-powered off (\S3.2.4.5). This note summarises the design and the evidence that it meets these needs.
+powered off (\S3.2.4.5).
+
+The arm exists in two revisions. Rev.~B is the machined arm: carbon-fibre plates, aluminium hubs, and an STS3215 servo
+on every joint. Its analysis is complete and its fabrication package is released. The printed prototype is a revision of
+its own, made to be built now on the lab's printers, and since December 2026 the team's work goes into it. This note
+describes the prototype, says which of the evidence was produced for it, and which is rev.~B's.
 
 \section{Design}
 \begin{figure}[t]
   \centering
-  \render{render_stow.jpg}{0.32\linewidth}\hfill
-  \render{render_donut_lift.jpg}{0.32\linewidth}\hfill
-  \render{render_pipe_chute.jpg}{0.32\linewidth}
-  \caption{The arm at STOW, lifting the donut, and driving the pipe into the chute (rev~B). Black: 3\,mm carbon-fibre
-  plates; orange: PETG-CF prints; silver: 6061 aluminium; blue: rubber grip faces.}
-  \label{fig:renders}
+  \begin{minipage}[c]{0.50\linewidth}\centering\render{proto_stow_c.png}{\linewidth}\end{minipage}\hfill
+  \begin{minipage}[c]{0.46\linewidth}\centering\render{drive_section_c.png}{\linewidth}\end{minipage}
+  \caption{Left: the prototype at STOW, with a base drive on each side of the shoulder (CAD view; the colours follow
+  rev.~B's materials, and in the prototype the black plates are printed too). Right: section through one base drive,
+  the shoulder axis vertical and outboard at the top: frame wall (grey), housing (orange), carrier (red), two discs
+  (green), eccentric (yellow), coupler (pink), motor (black) in its can (blue), magnet and encoder board under the cap.}
+  \label{fig:proto}
 \end{figure}
 
 \paragraph{Kinematics.} The shoulder J1 and the elbow J2 are coaxial at the base. J2 drives the forearm through an
 80\,mm crank and a rod, so neither motor rides on the arm. The upper arm is 340\,mm long and the forearm 350\,mm.
 A parallelogram of two rods and a rocker keeps the wrist level through the whole workspace. Wrist pitch J3 and roll
-J4 then orient the gripper (Fig.~\ref{fig:renders}).
+J4 then orient the gripper. In the prototype the crank is a yoke: one arm on each side of the upper arm, joined at the
+rod pivot, with a rod on each side, so the forearm is driven from both sides.
 
-\paragraph{Gripper.} A parallel four-bar moves each jaw; meshed acetal sector gears synchronise the two jaws, so the
+\paragraph{Gripper.} A parallel four-bar moves each jaw; meshed sector gears synchronise the two jaws, so the
 pads stay parallel and centred. Each jaw is a C-frame held by link layers at its top and bottom, so a grip load low
 on the pad does not tilt it. One STS3215 closes the jaws. A torsion spring opens them when the servo is unpowered.
 Each printed jaw block has a V-notch for the pipe and an R50 arc for the donut, faced with 1.6\,mm neoprene sheet.
+The gripper is the same design in both revisions.
 
-\paragraph{Actuators and revisions.} Table~\ref{tab:specs} lists the main figures. Revision~B drives J1 and J2 with
-an STS3215 through a printed m2 18T/54T stage. Revision~A is identical except for the base: a DM-J4340 is bolted
-directly to each joint hub (Section~\ref{sec:base}).
+\paragraph{Base drives.} A printed frame stands on the base plate at each side of the shoulder and carries one drive
+on the shoulder axis (Fig.~\ref{fig:proto}). A 5010 outrunner (\MotorKV\,rpm/V) sits in a printed can. A dog coupler
+on its bell turns an eccentric that carries two cycloid discs, half a turn apart. The discs roll inside a ring of
+\CycRingPins{} steel pins in the housing, and \CycOutPins{} pins through the discs turn the carrier, which sits on the
+joint hub's hex. The hub runs in a 6804 bearing in the housing. The ratio is \CycRatio:1, and the output turns
+opposite to the motor. A magnet on the motor's shaft tail faces an encoder board under the end cap. Every part of a
+drive fits from outboard, so a drive comes off without touching the arm. Each drive reaches \DriveReach\,mm from the
+centreline, \DriveOverhang\,mm past the base plate, which makes the base \DriveWidth\,mm wide.
+
+\paragraph{Revisions.} Table~\ref{tab:specs} compares the prototype with rev.~B. A third arrangement, a Damiao
+DM-J4340 bolted directly to each hub (rev.~A), was compared earlier and is no longer developed.
 
 \begin{table}[h]
   \centering\small
   \begin{tabular}{@{}lll@{}}
     \toprule
-    & Rev.~B (geared) & Rev.~A (direct) \\
+    & Printed prototype & Rev.~B (machined) \\
     \midrule
-    Arm mass (incl.\ base drive) & \ArmMass\,g & \ArmMassDirect\,g \\
-    Mass beyond the wrist / gripper head & \multicolumn{2}{l}{\PastWrist\,g / \HeadMass\,g} \\
-    J1, J2 drive & STS3215 + \Ratio:1 spur stage & DM-J4340-2EC, direct \\
-    J1, J2 holding limit at the joint & \HoldSTS\Nm{} (50\,\% of stall) & \HoldDM\Nm{} (rated) \\
+    Structure & printed (PLA / PETG) & carbon-fibre plates, 6061, prints \\
+    Total mass / parts in the model & \ProtoTotalMass\,g / \ProtoParts & \RevBTotalMass\,g / \RevBParts \\
+    Moving arm mass & \ProtoArmMass\,g & \ArmMass\,g \\
+    Mass beyond the wrist / gripper head & \ProtoPastWrist\,g / \ProtoHeadMass\,g & \PastWrist\,g / \HeadMass\,g \\
+    J1, J2 drive & 5010 + \CycRatio:1 cycloidal, encoder & STS3215 + \Ratio:1 spur stage \\
+    J1, J2 holding limit at the joint & \HoldCyc\Nm{} (continuous, assumed) & \HoldSTS\Nm{} (50\,\% of stall) \\
     J3, J4, gripper & \multicolumn{2}{l}{STS3215 (0.98\Nm{} rated, 2.94\Nm{} stall)} \\
     Upper arm / forearm & \multicolumn{2}{l}{340\,mm / 350\,mm, parallelogram level keeping} \\
     \bottomrule
   \end{tabular}
-  \caption{Main figures of the two revisions.}
+  \caption{Main figures of the prototype and of the machined revision.}
   \label{tab:specs}
 \end{table}
 
 \section{Requirements}
 Table~\ref{tab:req} lists the requirements. R1, R2, R7 and R8 come from the manual; the others make sure the arm can
-do the job with margin. Each has an acceptance criterion that a check in the repository tests.
+do the job with margin. Each has an acceptance criterion that a check in the repository tests. The table gives the
+result for the prototype and, beside it, for rev.~B.
 
 \begin{table}[!htb]
   \centering\small
-  \begin{tabular}{@{}llp{0.42\linewidth}p{0.18\linewidth}l@{}}
+  \begin{tabular}{@{}llp{0.33\linewidth}p{0.17\linewidth}ll@{}}
     \toprule
-    & Source & Requirement & Acceptance & Result \\
+    & Source & Requirement & Acceptance & Prototype & Rev.~B \\
     \midrule
-    R1 & \S3.2.4 C & Hold the donut through the whole task & clamp margin $\ge$1.5 at rated torque & \pass{} (\DonutRated) \\
-    R2 & \S3.2.4 B & Hold the pipe through the whole task & as R1 & \pass{}$^*$ (\PipeRated) \\
-    R3 & derived & The grip does not tilt the pad & tilt $\le$0.5$^\circ$, SF $\ge$1.5 & \pass{} \\
-    R4 & derived & The motors hold the arm still at every task pose & static torque $\le$ holding limit & \pass{} (\JOneUtilG\,\%) \\
-    R5 & derived & The arm completes both tasks with real actuators & peak $\le$ stall, RMS $\le$ rated & \pass{} \\
-    R6 & derived & No part yields & SF $\ge$1.5 on factored loads & \pass{} (\MinSF) \\
-    R7 & \S3.2 & No collisions; keep-outs met; wrist level & 0 overlaps & \pass{} \\
-    R8 & \S3.2.4.5 & The claw opens within 1\,s of power loss & bench test & \open{} \\
+    R1 & \S3.2.4 C & Hold the donut through the whole task & clamp margin $\ge$1.5 at rated torque & \pass{}$^\dagger$ (\DonutRated) & \pass{} \\
+    R2 & \S3.2.4 B & Hold the pipe through the whole task & as R1 & \pass{}$^{*\dagger}$ (\PipeRated) & \pass{}$^*$ \\
+    R3 & derived & The grip does not tilt the pad & tilt $\le$0.5$^\circ$, SF $\ge$1.5 & \open{} & \pass{} \\
+    R4 & derived & The motors hold the arm still at every task pose & static torque $\le$ holding limit & \pass{}$^\ddagger$ (\PJOneUtil\,\%) & \pass{} (\JOneUtilG\,\%) \\
+    R5 & derived & The arm completes both tasks with real actuators & peak $\le$ stall, RMS $\le$ rated & \open{} & \pass{} \\
+    R6 & derived & No part yields & SF $\ge$1.5 on factored loads & \open{} & \pass{} (\MinSF) \\
+    R7 & \S3.2 & No collisions; keep-outs met; wrist level & 0 overlaps & \pass{} & \pass{} \\
+    R8 & \S3.2.4.5 & The claw opens within 1\,s of power loss & bench test & \open{} & \open{} \\
     \bottomrule
   \end{tabular}
-  \caption{Requirements and verification results (rev.~B). $^*$Within the rated torque, but the margin is below the
-  1.5 target; see Section~\ref{sec:grip}.}
+  \caption{Requirements and verification results. $^*$Within the rated torque, but the margin is below the 1.5 target;
+  see Section~\ref{sec:grip}. $^\dagger$From rev.~B's grip analysis: the pads, the linkage, the servo and the spring
+  are the same. $^\ddagger$Against an assumed motor current and gearbox efficiency; see Section~\ref{sec:hold}.}
   \label{tab:req}
 \end{table}
 
 \section{Verification}
 
 \subsection{Grip (R1--R3)}\label{sec:grip}
-The simulation records the wrench the jaws must supply while each object is carried: gravity plus inertia, at the
+The gripper's pads, linkage geometry, servo and spring are those of rev.~B, and the objects and the motions are the
+same, so rev.~B's grip analysis applies to the prototype. The simulation records the wrench the jaws must supply while
+each object is carried: gravity plus inertia, at the
 50$^\circ$ roll on the pole and with the pipe horizontal. From the pad geometry and the four-bar's mechanical
 advantage, the check finds the clamp needed and the clamp the servo can supply, after the opening spring
 (Fig.~\ref{fig:grip}). At friction 0.5 the donut holds with margin \DonutRated{} at rated torque and \DonutStall{} at
 stall. The pipe holds within the rated torque, but with margin \PipeRated, below the 1.5 target, because the spring
 takes about half of the servo's torque at the pipe's jaw width. A weaker spring raises the margin; the choice depends
-on the R8 bench test. A multi-material FEA of the jaw under 1.25$\times$ the stall grip moves the pad bottom by
-0.0006\,mm relative to its top (R3).
+on the R8 bench test.
+
+R3 is open for the prototype. A multi-material FEA of rev.~B's jaw under 1.25$\times$ the stall grip moves the pad
+bottom by 0.0006\,mm relative to its top, but that jaw hangs on carbon-fibre links. The prototype's links are printed
+and have not been analysed.
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.48\linewidth]{fig/grip_margin.pdf}\hfill
   \includegraphics[width=0.48\linewidth]{fig/sim_donut_roll.png}
   \caption{Left: clamp margin for each object and pad friction, at the servo's rated and stall torque.
-  Right: the donut carried up the pole with the wrist rolled (MuJoCo).}
+  Right: the donut carried up the pole with the wrist rolled (MuJoCo, rev.~B model).}
   \label{fig:grip}
 \end{figure}
 
-\subsection{Holding torque (R4)}
-The static joint torques at all 14 task poses, with the object in the jaws, are compared with each actuator's
-holding limit (Fig.~\ref{fig:static}). The worst case is J1 at the donut place, \JOneTau\Nm. That is \JOneUtilG\,\% of
-the geared limit and \JOneUtilD\,\% of the DM-J4340's rated torque. The wrist uses at most \JThreeUtil\,\% of its limit.
+\subsection{Holding torque (R4)}\label{sec:hold}
+The static joint torques of the prototype at all 14 task poses, with the object in the jaws, are compared with each
+actuator's holding limit (Fig.~\ref{fig:static}). The worst case is J1 at the donut place, \PJOneTau\Nm; J2 peaks at
+\PJTwoTau\Nm{} with the pipe in the chute. The wrist uses at most \PJThreeUtil\,\% of the servo's limit, which is half
+its stall torque.
+
+The limit of a base drive is the motor's continuous torque through the gearbox: \MotorAmps\,A $\times$
+\MotorKt\,mN\,m/A $\times$ \CycRatio{} $\times$ \CycEff\,\% $=$ \HoldCyc\Nm{} at the joint. J1 then holds its worst pose
+at \PJOneUtil\,\% of the limit, about \PJOneAmps\,A, and J2 at \PJTwoUtil\,\%. Two of those four numbers are
+assumptions: the listing gives no continuous current for the motor, least of all inside a printed can, and the
+efficiency of a printed cycloidal stage has to be measured. R4 passes on them and must be confirmed on the bench.
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=\linewidth]{fig/static_torque.pdf}
-  \caption{Static torque at each task pose against the holding limits of both base drives.}
+  \caption{Static torque of the prototype at each task pose against the holding limits. For J1 and J2 the limit of
+  rev.~B's geared servo is shown for comparison.}
   \label{fig:static}
 \end{figure}
 
-\subsection{Task simulation (R5)}
-A MuJoCo model built from the CAD meshes runs both tasks end to end in \SimTime\,s, with position servos and
-acceleration-limited moves. The donut lands flat on the platform, and the pipe ends \PipeDepth\,mm into the chute. The peak
-joint torque is at most \PeakFrac\,\% of stall, and the RMS torque at most \RmsFrac\,\% of the continuous rating
-(the elbow, Fig.~\ref{fig:sim}). A video of both tasks with every joint at its rated speed, played in real time, is
-in the repository (\texttt{sim/media/arc\_arm\_tasks\_realtime.mp4}).
+\subsection{Collisions, keep-outs, level keeping and assembly (R7)}
+A full interference check of every pair of the prototype's \ProtoParts{} parts found \ProtoOverlaps{} overlaps at STOW
+and at the 14 task poses. The discs and the motor rotors are placed from the joint angles, so the gearboxes are checked
+in each pose\CycMeshText. The arm clears the field keep-outs at every pose. The level-keeping parallelogram closes
+exactly, and stays at least \ProtoDeadPoint$^\circ$ from its dead point.
+
+Three further checks cover what a build needs. Every hole keeps its wall, with none broken out. Every screw has its
+thread engagement. And every part can be put in, in the order of the build guide: the assembly check moves each part
+to its place along a free path, over the guide's \BuildSteps{} steps. It was this check that split the gearbox
+internals and the motor units into separate steps.
+
+\subsection{Task simulation and strength (R5, R6): rev.~B only}
+These two requirements were verified for rev.~B and are open for the prototype.
+
+\paragraph{Task simulation.} A MuJoCo model built from rev.~B's CAD meshes runs both tasks end to end in \SimTime\,s,
+with position servos and acceleration-limited moves. The donut lands flat on the platform, and the pipe ends
+\PipeDepth\,mm into the chute. The peak joint torque is at most \PeakFrac\,\% of stall, and the RMS torque at most
+\RmsFrac\,\% of the continuous rating (the elbow, Fig.~\ref{fig:sim}). A video is in the repository
+(\texttt{sim/media/arc\_arm\_tasks\_realtime.mp4}). The kinematics, the task poses and the objects are the
+prototype's too, and its static joint torques are within a few percent of rev.~B's (\PJOneTau{} against
+\JOneTau\Nm{} at J1). The base actuators are not: a \CycRatio:1 gearbox reflects far more motor inertia to the joint
+than a 3:1 stage, and its speed and torque limits are different. The prototype has not been simulated.
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=\linewidth]{fig/sim_torque.pdf}
-  \caption{Joint torque through the donut task and then the pipe task, against the continuous rating and stall.}
+  \caption{Rev.~B: joint torque through the donut task and then the pipe task, against the servos' continuous rating
+  and stall.}
   \label{fig:sim}
 \end{figure}
 
-\subsection{Strength (R6)}
-Every load-bearing part was analysed with second-order tetrahedral FEA (gmsh and CalculiX). Gravity and impact loads
-were factored by 2.5 and actuator-limited loads by 1.25. The lowest safety factor is \MinSF, for the carbon-fibre
-gripper drive link at servo stall; everything else is higher (Fig.~\ref{fig:fea}).
+\paragraph{Strength.} Every load-bearing part of rev.~B was analysed with second-order tetrahedral FEA (gmsh and
+CalculiX). Gravity and impact loads were factored by 2.5 and actuator-limited loads by 1.25. The lowest safety factor
+is \MinSF, for the carbon-fibre gripper drive link at servo stall (Fig.~\ref{fig:fea}). None of this carries over: the
+prototype's plates and links are printed, and the gearbox parts are new. The printed eccentric, discs, carrier and
+frames are the parts to analyse first.
 
 \begin{figure}[h]
   \centering
   \begin{minipage}[c]{0.48\linewidth}\centering\includegraphics[width=\linewidth]{fig/fea_sf.pdf}\end{minipage}\hfill
   \begin{minipage}[c]{0.48\linewidth}\centering\includegraphics[width=\linewidth]{fig/sim_pipe_chute.png}\end{minipage}
-  \caption{Left: safety factor of each analysed part; the dashed line is the 1.5 requirement. Right: the pipe driven
-  into the chute (MuJoCo).}
+  \caption{Rev.~B. Left: safety factor of each analysed part; the dashed line is the 1.5 requirement. Right: the pipe
+  driven into the chute (MuJoCo).}
   \label{fig:fea}
 \end{figure}
-
-\subsection{Collisions, keep-outs and level keeping (R7)}
-A full interference check of every pair of parts found \Overlaps{} overlaps at STOW, at the 14 task poses and along
-the moves between them. The arm also clears the field keep-outs at every pose and along the donut's path up the pole.
-The level-keeping parallelogram closes exactly, and stays at least \DeadPoint$^\circ$ from its dead point.
 
 \subsection{Power-off release (R8)}
 In simulation the spring opens the jaws 10\,mm within \ReleaseTime\,s of power loss. The result depends on the servo's
 unpowered back-drive torque, which has not been measured, so R8 stays open until the bench test.
 
-\section{Base drive comparison}\label{sec:base}
-Both revisions see the same joint torques: the base motors sit on the robot, not on the arm. The difference is
-margin. The geared STS3215 holds the worst pose at \JOneUtilG\,\% of its limit and runs up to \JOneOverRated\,\% above its
-continuous rating on long holds. The DM-J4340 holds the same pose at \JOneUtilD\,\% of its rated torque, with no
-printed gear stage to wear or add backlash. It costs \DirectExtra\,g more at the base and
-needs a 24\,V CAN bus.
+\section{Base drives compared}\label{sec:base}
+All three base drives see nearly the same joint torques: the motors sit on the robot, not on the arm. The difference
+is margin, and what each drive asks of the rest of the robot.
+\begin{itemize}\itemsep0pt
+  \item \textbf{Geared servo (rev.~B).} The STS3215 through its 3:1 stage holds the worst pose at \JOneUtilG\,\% of
+  its holding limit, but runs up to \JOneOverRated\,\% above its continuous rating on long holds. One bus serves every
+  joint, and the servo knows its angle at power-up, within one turn.
+  \item \textbf{Brushless motor and cycloidal gearbox (prototype).} It holds the same pose at \PJOneUtil\,\% of its
+  assumed continuous torque. It needs a motor controller for each base joint, and a start from a known pose, because
+  the encoder reads the motor and not the joint (Section~\ref{sec:servo}). It makes the base \DriveWidth\,mm wide.
+  Its gearbox is printed: efficiency, backlash and wear are unmeasured.
+  \item \textbf{Direct drive (rev.~A, not developed).} A DM-J4340 holds the pose at \JOneUtilD\,\% of its rated torque
+  with no printed gear stage. It costs \DirectExtra\,g more at the base than rev.~B and needs a 24\,V CAN bus.
+\end{itemize}
 
 \section{Design master}\label{sec:fusion}
-The team designs the arm in Autodesk Fusion: a parametric assembly per revision, with a shared gripper and purchased
-parts at their catalogue mass. Each Fusion version is exported to the repository as text: every part's placement,
-mass and centre of mass, the joints and the parameters. The same checks then run on it. The code-CAD model that
-produced the results above is the reference. At the checked versions (rev.~B v\FusionVerB, \FusionMassB\,g; rev.~A
-v\FusionVerA, \FusionMassA\,g) the static joint torques agree with it within \FusionTqDiffB\,\% (rev.~B) and
-\FusionTqDiffA\,\% (rev.~A) at every task pose. The interference check of the full rev.~B Fusion geometry
-(\FusionSolids{} solids) finds one unintended overlap: the opening spring's rigid vendor leg touches the palm by
-0.6\,mm$^3$, and that leg is bent to fit at assembly. The others are fasteners, inserts and contacts inside the vendor
-servo model.
+The prototype's master is the code-CAD model in the repository: parameter files and a FreeCAD model generated from
+them, with the checks above run on it. The print files are written only after the quick check, the full interference
+check and the assembly check have passed on the current design inputs. The prototype has no Autodesk Fusion document.
+
+Rev.~B and rev.~A are also kept in Fusion, where each version is exported to the repository as text and the same
+checks run on it. At the checked versions (rev.~B v\FusionVerB, \FusionMassB\,g; rev.~A v\FusionVerA, \FusionMassA\,g)
+the static joint torques agree with the code-CAD model within \FusionTqDiffB\,\% (rev.~B) and \FusionTqDiffA\,\%
+(rev.~A) at every task pose.
 
 \section{Open items}
+For the prototype's base drives:
 \begin{enumerate}\itemsep0pt
+  \item Measure the motor (bell, base, both hole patterns, shaft) and correct the model. Its dimensions are typical
+  5010 figures, not this motor's.
+  \item Choose the motor controller and the encoder board. The end cap takes a board up to 24\,mm square.
+  \item Measure the gearbox's efficiency and backlash, and log the motor can's temperature while J1 holds its worst
+  pose (about \PJOneAmps\,A). R4 rests on these.
+  \item Decide how the joints find their angle at power-up: a start from STOW, a stop to drive against, or an encoder
+  on the output.
+  \item Analyse the printed load-bearing parts (R6, R3): eccentric, discs, carrier, frames, crank yoke and gripper
+  links.
+  \item Simulate both tasks with the brushless drives (R5).
+  \item Check the \DriveWidth\,mm base width against the chassis and the Robot Building Specifications. No size or
+  weight limit has been applied yet. The stowed arm top is about 420\,mm.
+\end{enumerate}
+For the gripper, the field and the chassis, as for rev.~B:
+\begin{enumerate}\itemsep0pt\setcounter{enumi}{7}
   \item Measure the STS3215's unpowered back-drive torque, time the power-off release with each object, and choose
   the gripper spring (R8, R2).
   \item Hold the pipe horizontal for 30\,s and log the gripper servo's temperature.
   \item Measure the rubber pad friction on PVC and on a printed donut (the margins assume 0.5).
-  \item Bench-test the printed 18T/54T stage for backlash and wear, and log the J1/J2 temperature (rev.~B).
   \item Update the zig-zag pole when its drawing is published (the manual marks it TBA). The donut path is generated
   from a placeholder S-curve, so re-run the interference check.
-  \item Review the Robot Building Specifications: no size or weight limit has been applied yet. The stowed arm top is
-  about 420\,mm.
   \item Check on a real STS3215 that its four bottom-cap screws take the 12\,mm length and that the cradle floor
   bosses meet the case.
   \item Add a soft landing stop or gas spring: the arm falls when the robot is defeated (this is allowed by the rules).
   \item Design the chassis interface. The arm assumes a deck at 120\,mm, the shoulder 160\,mm behind the bumper, and
   4$\times$M4 into the 150$\times$160\,mm base plate.
-  \item Through the 3:1 stage the J1 and J2 task ranges need more than one servo turn (120$^\circ$ of the joint per turn). Test the
-  STS3215 multi-turn mode on the bench, or trim the task poses to one turn.
 \end{enumerate}
 
 \paragraph{Reproducibility.} The CAD model, checks, FEA and simulation are in the project repository. This document
@@ -260,7 +327,8 @@ at $-y$: the J1 shoulder drive, the level-keeping rods and the J3 pitch servo ar
 the \texttt{\_R} side.
 
 \subsection{Prototype bill of materials}
-The prototype has its own bill of materials: \texttt{cad/out/fourbar\_cycloidal\_printed/print/BOM\_prototype.csv}.
+The prototype has its own bill of materials, \texttt{BOM\_prototype.csv}, written beside its print
+files.\footnote{\texttt{cad/out/fourbar\_cycloidal\_printed/print/}}
 \ProtoPrinted{} parts are printed, \ProtoHalves{} of them in two halves that are glued. The neoprene grip faces are cut
 from sheet. The same file lists the \ProtoBought{} purchased pieces (\ProtoBoughtLines{} kinds). The prototype adds the
 consumables and tools below.
@@ -362,7 +430,7 @@ two standoffs. Use the longer screws on the \texttt{\_L} side, where a P-clip si
   \item \textbf{J1.} From outside the \texttt{\_L} plate, push the J1 hub in until its pilot enters the plate.
   Fix it with three M3 screws from inside the upper arm.
   \item \textbf{J2.} From outside the \texttt{\_R} plate, push the J2 journal through the 6701. Inside, fit crank R on
-  the journal's flat. Clamp it with the M4 screw and washer in the journal end.
+  the journal's hex. Clamp it with the M4 screw and washer in the journal end.
 \end{itemize}
 The upper arm turns freely on the J2 journal. The frames carry both hubs from the next step on; until then, rest the
 upper arm on the base plate.
@@ -483,8 +551,8 @@ through the hub bore). Then screw the gripper head's palm to the hub's front fla
 \steplater
 
 \step{Mounting on the chassis}{chassis}
-Bolt the base plate to the chassis deck with the four M4 screws. The two drives reach 58\,mm past the plate's edges on
-each side: check that the deck leaves them room.
+Bolt the base plate to the chassis deck with the four M4 screws. Each drive reaches \DriveOverhang\,mm past the plate's edge, so the
+base is \DriveWidth\,mm wide: check that the deck leaves it room.
 \steplater
 
 \subsection{Wiring and first motion}

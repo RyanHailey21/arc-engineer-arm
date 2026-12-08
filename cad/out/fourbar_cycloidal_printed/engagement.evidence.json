@@ -17,7 +17,7 @@
    {
     "id": "design-inputs",
     "path": "evidence/engagement.inputs.json",
-    "sha256": "5a00495e634d128e127ad1081d43913c243aeb0f80d0ab2d1696fe9f97028ba8"
+    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
    }
   ],
   "artifacts": [
@@ -29,8 +29,8 @@
   ],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-07T16:18:45",
-   "inputs_hash": "df611a8a8bc16443",
+   "time": "2026-12-08T07:55:25",
+   "inputs_hash": "c3f0dcb8877ae684",
    "external_copies": []
   }
  }

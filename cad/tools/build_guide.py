@@ -366,7 +366,7 @@ def main():
             for (base, mn, mx), ns in sorted(seen.items(), key=lambda kv: (kv[0][1], kv[0][2])):
                 lbl = ns[0] if len(ns) == 1 else "%d x %s" % (len(ns), base)
                 items.append(r"\texttt{%s} {\scriptsize(%s %.1f\,..\,%.1f)}" % (_esc(lbl), axis, mn, mx))
-            t.append(r"\paragraph{Stack on the %s axis,} %s: %s." % (_esc(an), side, "; ".join(items)))
+            t.append(r"\begingroup\raggedright\paragraph{Stack on the %s axis,} %s: %s.\par\endgroup" % (_esc(an), side, "; ".join(items)))
         tex.append((s["key"], "\n".join(t)))
 
     with open(os.path.join(PAPER, "steps.tex"), "w", encoding="utf-8", newline="\n") as f:
@@ -455,6 +455,10 @@ def main():
                     "\\newcommand{\\MotorKV}{%g}\\newcommand{\\MotorAmps}{%g}\\newcommand{\\EncGap}{%g}\n"
                     % (ratio, cy["gear"]["ring_pins"], cy["gear"]["out_pins"], mo["kv"], mo["rated_A"],
                        cy["encoder"]["air_gap"]))
+            reach = max(max(abs(s.BoundBox.YMin), abs(s.BoundBox.YMax)) for s in world.values())
+            half = world["Base_Plate"].BoundBox.YMax
+            f.write("\\newcommand{\\DriveReach}{%.0f}\\newcommand{\\DriveOverhang}{%.0f}\\newcommand{\\DriveWidth}{%.0f}\n"
+                    % (reach, reach - half, 2 * reach))
 
     status = "FAIL" if problems else "PASS"
     for pr in problems:

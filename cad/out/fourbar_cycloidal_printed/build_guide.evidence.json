@@ -12,7 +12,7 @@
    "platform": "Windows",
    "freecad": "1.1.4"
   },
-  "implementation_sha256": "1c6cbb47db7cfdc8df7db352130cdc3ef3c0a5e3afdc5a327c7cb03fe9cb4c4c",
+  "implementation_sha256": "21763bc162e1821adbbb07b08c0d84e164eb016582c821b6ce67f9ffa806725a",
   "inputs": [
    {
     "id": "design-inputs",
@@ -34,7 +34,7 @@
   ],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-08T07:40:18",
+   "time": "2026-12-08T08:00:02",
    "inputs_hash": "c3f0dcb8877ae684",
    "external_copies": [
     "docs/paper/build/steps.tex"

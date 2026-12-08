@@ -1031,6 +1031,19 @@
   "margin_at": "DONUT_PLACE",
   "limit_margin_deg": 21.3
  },
+ "cycloid": {
+  "steps": 12,
+  "ring_gap": [
+   0.0464,
+   0.0944
+  ],
+  "out_gap": [
+   0.1,
+   0.1
+  ],
+  "discs": 4,
+  "problems": []
+ },
  "bloat": {
   "unused-import": 0,
   "unused-variable": 0,
@@ -1041,7 +1054,7 @@
   "orphan-interface": 0,
   "orphan-envelope": 0,
   "out-unindexed": 0,
-  "scratch": 0
+  "scratch": 1
  },
  "holes_changed": {
   "parts": [],
@@ -1065,13 +1078,13 @@
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 4.4
+   "s": 4.5
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m",
-   "s": 2.4
+   "s": 2.5
   },
   {
    "check": "catalogue",
@@ -1086,22 +1099,28 @@
    "s": 0.2
   },
   {
+   "check": "cycloid",
+   "ok": true,
+   "note": "4 discs x 12 steps of an input turn; nearest ring pin 0.0464 mm, output pin 0.1 mm",
+   "s": 12.8
+  },
+  {
    "check": "seating",
    "ok": true,
    "note": "205 fasteners, 0 FAIL",
-   "s": 2.5
+   "s": 2.7
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "0 findings (none), 90 kept",
-   "s": 2.1
+   "note": "1 findings (scratch 1), 91 kept",
+   "s": 2.9
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 19.5
+   "s": 35.6
   },
   {
    "check": "holes/eng",
@@ -1122,5 +1141,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 64.4
+ "elapsed_s": 104.4
 }

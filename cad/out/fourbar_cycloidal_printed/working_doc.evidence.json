@@ -24,12 +24,12 @@
    {
     "id": "ARC_Arm_Fourbar_cycloidal_printed.FCStd",
     "path": "ARC_Arm_Fourbar_cycloidal_printed.FCStd",
-    "sha256": "1975e32a7a347b2c5266f87a8b95360b6ec9200ae6415f322086f5f88319cbf5"
+    "sha256": "95144bef8e52689b92d168a21fabca9293175ee362cef584ae122299ff080090"
    }
   ],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-08T07:31:40",
+   "time": "2026-12-08T07:50:08",
    "inputs_hash": "c3f0dcb8877ae684",
    "external_copies": []
   }

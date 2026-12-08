@@ -30,7 +30,7 @@
   "inputs_hash": "c3f0dcb8877ae684",
   "note": "19 steps; 0 problems",
   "status": "PASS",
-  "time": "2026-12-08T07:40:18"
+  "time": "2026-12-08T08:00:02"
  },
  "coupons": {
   "evidence": "coupons.evidence.json",
@@ -47,10 +47,10 @@
   "files": [
    "engagement_report.txt"
   ],
-  "inputs_hash": "df611a8a8bc16443",
+  "inputs_hash": "c3f0dcb8877ae684",
   "note": "Thread engagement: 9 tapped holes, 9 with screws -> 0 FAIL (screw past thread), 0 WARN (< 0.8D)",
   "status": "PASS",
-  "time": "2026-12-07T16:18:45"
+  "time": "2026-12-08T07:55:25"
  },
  "export_print": {
   "evidence": "export_print.evidence.json",
@@ -67,10 +67,10 @@
   "files": [
    "hole_report.txt"
   ],
-  "inputs_hash": "df611a8a8bc16443",
+  "inputs_hash": "c3f0dcb8877ae684",
   "note": "Hole edge-distance check (custom parts): 387 holes -> 0 broken-out, 0 fail (wall < 1.0 mm), 89 warn (wall < max(1.5 mm, 0.5 d))",
   "status": "WARN",
-  "time": "2026-12-07T16:18:11"
+  "time": "2026-12-08T07:54:12"
  },
  "interference_full": {
   "evidence": "interference_full.evidence.json",
@@ -88,9 +88,9 @@
    "quick.json"
   ],
   "inputs_hash": "c3f0dcb8877ae684",
-  "note": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 312 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; seating 205 fasteners, 0 FAIL; bloat 0 findings (none), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
+  "note": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 312 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; cycloid 4 discs x 12 steps of an input turn; nearest ring pin 0.0464 mm, output pin 0.1 mm; seating 205 fasteners, 0 FAIL; bloat 1 findings (scratch 1), 91 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
   "status": "PASS",
-  "time": "2026-12-07T17:30:50"
+  "time": "2026-12-08T07:52:06"
  },
  "working_doc": {
   "evidence": "working_doc.evidence.json",
@@ -100,6 +100,6 @@
   "inputs_hash": "c3f0dcb8877ae684",
   "note": "ARC_Arm_Fourbar_cycloidal_printed.FCStd: 394 parts in 23 body groups at STOW, coloured (7.3 MB)",
   "status": "PASS",
-  "time": "2026-12-08T07:31:40"
+  "time": "2026-12-08T07:50:08"
  }
 }
