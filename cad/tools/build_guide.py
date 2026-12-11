@@ -152,7 +152,8 @@ if M.BUILD == "PRINTED":
                  parts=[r"^Cycloid_Housing", r"^Brg_6804", r"^Insert_M3_housing"], view=(0.6, -1.4, 0.7)),
             dict(key="motor_units", title="Motor units: can, 5010 motor, coupler, encoder", bench=True,
                  parts=[r"^Motor_Can", r"^Insert_M3_can", r"^J[12]_Motor_5010", r"^BHCS_M3x\d+_motor", r"^Motor_Coupler",
-                        r"^BHCS_M3x\d+_coupler", r"^Magnet_", r"^Encoder_", r"^BHCS_M3x\d+_cap"], view=(0.6, -1.4, 0.7))]
+                        r"^BHCS_M3x\d+_coupler", r"^Magnet_", r"^Encoder_", r"^BHCS_M3x\d+_cap", r"^Insert_M3_post",
+                        r"^BHCS_M3x\d+_board"], view=(0.6, -1.4, 0.7))]
 CYC = M.BUILD == "PRINTED" and M.BASE_DRIVE == "CYCLOIDAL"
 if not CYC:
     # the PDF's build guide is the cycloidal printed prototype, the build the team makes (2026-12-08); the tables of

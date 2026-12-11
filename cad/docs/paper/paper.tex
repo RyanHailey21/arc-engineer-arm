@@ -88,7 +88,7 @@ on the shoulder axis (Fig.~\ref{fig:proto}). A 5010 outrunner (\MotorKV\,rpm/V) 
 on its bell turns an eccentric that carries two cycloid discs, half a turn apart. The discs roll inside a ring of
 \CycRingPins{} steel pins in the housing, and \CycOutPins{} pins through the discs turn the carrier, which sits on the
 joint hub's hex. The hub runs in a 6804 bearing in the housing. The ratio is \CycRatio:1, and the output turns
-opposite to the motor. A magnet on the motor's shaft tail faces an encoder board under the end cap. Every part of a
+opposite to the motor. A magnet on the motor's shaft tail faces an AS5600 encoder board under the end cap. Every part of a
 drive fits from outboard, so a drive comes off without touching the arm. Each drive reaches \DriveReach\,mm from the
 centreline, \DriveOverhang\,mm past the base plate, which makes the base \DriveWidth\,mm wide.
 
@@ -266,9 +266,10 @@ the static joint torques agree with the code-CAD model within \FusionTqDiffB\,\%
 \section{Open items}
 For the prototype's base drives:
 \begin{enumerate}\itemsep0pt
-  \item Measure the motor (bell, base, both hole patterns, shaft) and correct the model. Its dimensions are typical
-  5010 figures, not this motor's.
-  \item Choose the motor controller and the encoder board. The end cap takes a board up to 24\,mm square.
+  \item Check the motor against the model. No CAD model of it was found, so its bell length, base flange and rear
+  shaft end are scaled from the seller's drawing; the hole patterns and the overall size are from its spec sheet.
+  \item Choose the motor controller. The encoders are AS5600 boards; all have the same I$^2$C address, so each
+  needs its own bus or an analogue or PWM input.
   \item Measure the gearbox's efficiency and backlash, and log the motor can's temperature while J1 holds its worst
   pose (about \PJOneAmps\,A). R4 rests on these.
   \item Decide how the joints find their angle at power-up: a start from STOW, a stop to drive against, or an encoder
@@ -313,11 +314,12 @@ is already on the arm. Stacks list each part with its position along the axis at
 
 \paragraph{Not settled yet.} Three things in this guide are provisional.
 \begin{itemize}\itemsep0pt
-  \item \textbf{Motor dimensions.} The motor's listing gives none, so the model uses typical 5010 figures. Measure the
-  motor (bell, base, both hole patterns, shaft) and correct \texttt{cad/params/cycloid.toml} before printing the motor
+  \item \textbf{Motor dimensions.} The size, the shaft and both hole patterns come from the motor's spec sheet
+  (\texttt{cad/vendor/bldc\_5010/}). The bell length, the base flange and the rear shaft end are scaled from its
+  drawing. Check them on the motor, and correct \texttt{cad/params/cycloid.toml} if needed, before printing the motor
   can and the coupler. The other parts don't depend on them.
-  \item \textbf{Motor controller and encoder board.} Neither is chosen. The encoder cap takes a board up to
-  24\,mm square. Section~\ref{sec:servo} says what the setup has to achieve, not which software does it.
+  \item \textbf{Motor controller.} Not chosen yet. The encoders are AS5600 boards (23\,mm square, 12-bit).
+  Section~\ref{sec:servo} says what the setup has to achieve, not which software does it.
   \item \textbf{Torque.} The joint torque assumes \MotorAmps\,A continuous in a printed can and a gearbox efficiency
   that hasn't been measured. Log the can temperature in the first motion tests.
 \end{itemize}
@@ -408,14 +410,15 @@ housing's outboard flange. They take the motor can's screws.
 \step{Motor units: can, 5010 motor, coupler, encoder (bench)}{motor_units}
 Build one unit for each joint.
 \begin{enumerate}\itemsep0pt
-  \item Set the three M3 inserts in the can's end plate.
+  \item Set the three M3 inserts in the can's end plate, and one in each of the cap's two board posts.
   \item Screw the coupler to the motor's bell with four M3$\times$8 button heads, with threadlocker. Check that the
   screws don't reach the windings.
   \item Put the motor into the can, base against the end plate and shaft tail through the centre hole. Fix the base
   with four M3$\times$8 screws from outside the end plate, with threadlocker. Lead the three phase wires out through a
   vent slot.
   \item Press the magnet into its holder, and the holder onto the shaft tail. A drop of CA holds each.
-  \item Fix the encoder board in the cap, chip towards the magnet. Screw the cap to the can with three M3$\times$6.
+  \item Solder the encoder wires straight to the AS5600 board's pads (no header). Screw the board to the cap's two
+  posts through its corner holes with M3$\times$6, chip towards the magnet. Screw the cap to the can with three M3$\times$6.
 \end{enumerate}
 The bell must turn freely in the can, and the coupler's three dogs must stand clear of the can's flange.
 \steplater

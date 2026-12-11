@@ -7,14 +7,22 @@
 # (coupler, motor) | encoder cap.
 
 [motor]                 # Dioche "5010-360KV" multirotor outrunner (Amazon B0FGBW9BR1; data/catalogue.toml BLDC-5010-360KV).
-                        # The listing gives no dimensions: these are the usual 5010 figures (RCTimer 5010: D50 x 26, 4 mm
-                        # shaft, 16/19 mm base holes). MEASURE THE PART and correct them before printing the can and coupler.
+                        # From the seller's spec sheet, vendor/bldc_5010/5010-360KV_spec.pdf: D50 x 26 over the front
+                        # shaft, 21.3 base face to the bell's hub face, 4 mm shaft out of the bell (5 mm inside), 4x M3 on
+                        # D12 in the bell, 4x M3 on D16 / D19 in the base, 92 g. The bell and base proportions are scaled
+                        # from its side view (bell 13.4 long, neck D15, base flange D25 x 3, rear shaft end D5 x 1.7).
+                        # Check them on the motor before printing the can and coupler.
 bell_d = 50.0           # rotating can
-length = 26.0           # bell face to base face
-base_d = 36.0           # stator base (static)
-base_t = 5.0
-shaft_d = 4.0
-shaft_tail = 3.0        # shaft stick-out behind the base (carries the encoder magnet)
+length = 21.3           # bell hub face to base face
+bell_len = 13.4         # bell, hub face to its open rear rim (the front is a cone: rim 4.1 behind the hub face)
+hub_d = 16.0            # flat hub on the bell face, round the D12 screw circle
+base_d = 25.0           # stator mounting flange (static)
+base_t = 3.0
+neck_d = 15.0           # stator tube between the flange and the bell
+shaft_d = 4.0           # shaft stub out of the bell face (into the coupler's bore)
+front_shaft = 4.7       # its length past the hub face
+tail_d = 5.0            # shaft end behind the base (carries the encoder magnet holder)
+shaft_tail = 1.7
 base_holes = [[16.0, 0.0], [16.0, 180.0], [19.0, 90.0], [19.0, 270.0]]   # M3 tapped in the base: [PCD, angle]
 base_thread = 4.0       # usable thread depth in the base
 bell_pcd = 12.0         # M3 tapped in the bell face (prop mount)
@@ -89,15 +97,19 @@ end_t = 4.0
 vents = [6, 6.0]        # count, width of the slots through the can wall (cooling, wires)
 motor_screw = 8         # M3 BHCS through the end plate into the motor base (4 + 4)
 
-[encoder]               # absolute magnetic encoder on the motor shaft (data/catalogue.toml ENC-MAG, MAG-D6x2.5)
-magnet = [6.0, 2.5]
+[encoder]               # AS5600 breakout on the motor shaft (data/catalogue.toml ENC-MAG; model vendor/as5600/AS5600.step)
+magnet = [6.0, 2.5]     # diametric disc, data/catalogue.toml MAG-D6x2.5
 holder_d = 9.0
 holder_clear = 0.5      # radial, holder to the hole in the can's end plate
-air_gap = 1.5
-board = [24.0, 24.0, 1.6]
+air_gap = 1.5           # magnet to the chip's top face (AS5600: 0.5-3)
+board = [22.9, 22.9, 1.6]
+chip_h = 1.75           # SOIC-8 height over the board; the chip is on the axis
+board_holes = [[-8.06, 7.88], [7.94, -8.12]]   # two of the board's four D3.5 corner holes, about the chip (x, z)
+board_gap = 4.5         # board back to the cap floor: the posts take M3 heat-set inserts, room for the soldered wires
+post_r = 3.5
 cap_d = 44.0
 cap_t = 2.0             # cap floor
-cap_screws = [3, 24.5, 60.0]    # count, radius (outside the cup's R20 hollow and the motor base R18), first angle: M3x6 BHCS into heat-set inserts in the can's end plate
+cap_screws = [3, 24.5, 60.0]    # count, radius (outside the cup's R20 hollow and the motor base), first angle: M3x6 BHCS into heat-set inserts in the can's end plate
 
 [frame]                 # Shoulder_Frame for this drive: a standing wall + foot; foot screws as params/printed.toml
 foot_x = [-63.0, 63.0]

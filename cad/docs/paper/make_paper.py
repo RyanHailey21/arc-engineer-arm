@@ -261,11 +261,12 @@ def build_pdf():
 
 
 def crop_views():
-    """FreeCAD views of the prototype (cad/docs/paper/fig/proto_stow.png, the drive section from cad/out): cut the
+    """FreeCAD views of the prototype (cad/docs/paper/fig/proto_stow.png, the drive section and exploded view from cad/out): cut the
     white margin, so the figure is the model."""
     from PIL import Image, ImageChops
     for src, name in ((os.path.join(FIG, "proto_stow.png"), "proto_stow_c.png"),
-                      (os.path.join(CAD, "out", PROTO_V, "cycloid_drive_section.png"), "drive_section_c.png")):
+                      (os.path.join(CAD, "out", PROTO_V, "cycloid_drive_section.png"), "drive_section_c.png"),
+                      (os.path.join(CAD, "out", PROTO_V, "cycloid_drive_exploded.png"), "drive_exploded.png")):
         if os.path.exists(src):
             im = Image.open(src).convert("RGB")
             box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).getbbox()

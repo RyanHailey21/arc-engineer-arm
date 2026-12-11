@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "bloat",
   "status": "pass",
-  "reason": "PASS: BLOAT 0 findings (none), 92 kept",
-  "scope": "BLOAT 0 findings (none), 92 kept",
+  "reason": "WARN: BLOAT 1 findings (scratch 1), 90 kept",
+  "scope": "BLOAT 1 findings (scratch 1), 90 kept",
   "versions": {
    "python": "3.14.10",
    "platform": "Windows"
@@ -16,14 +16,14 @@
    {
     "id": "design-inputs",
     "path": "evidence/bloat.inputs.json",
-    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
+    "sha256": "58a5d25da82092f801fe641fa77086c1eaeecaec874426927b96b08998064f07"
    }
   ],
   "artifacts": [],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-08T07:46:18",
-   "inputs_hash": "c3f0dcb8877ae684",
+   "time": "2026-12-11T13:59:28",
+   "inputs_hash": "c1b0c8a9abf98ca1",
    "external_copies": [
     "out/bloat_report.md",
     "out/bloat_report.json"

@@ -48,6 +48,7 @@ _VCACHE = {}
 def vendor(name):
     """Return the vendor shape in canonical frame (copy).  Canonical frames:
     STS3215: output spline on +Y through the origin, horn seat at y=0, body to -y, long axis +x (horns removed).
+    AS5600: encoder breakout, chip on the +Y axis, component face at y=0 (parts to -y), board y 0..1.6.
     DM4340: Damiao DM-J4340-2EC (BASE_DRIVE=DIRECT): axis +Y, OUTPUT face at y=0, housing extends to y=+53.25."""
     if name in _VCACHE:
         return _VCACHE[name].copy()
@@ -68,6 +69,15 @@ def vendor(name):
                     if not (abs(x.BoundBox.Center.x + 25.5) < 0.6 and abs(x.BoundBox.XLength - 19.95) < 0.3)]
             s = Part.makeCompound(keep)
             s.translate(V(25.5, -4.7, 0))             # output axis -> x=0, horn seat -> y=0 (canonical frame above)
+        elif name == "AS5600":
+            # 23 x 23 AS5600 breakout (kicad-board-collection AS5600.step): pin headers dropped (wires are soldered
+            # straight to the pads); chip on +Y's axis, components face -y, board's component face at y=0, pcb y 0..1.6
+            raw = Part.Shape()
+            raw.read(os.path.join(VENDOR, "as5600", "AS5600.step"))
+            keep = [x.copy() for x in raw.Solids if x.BoundBox.ZLength < 3.0]
+            s = Part.makeCompound(keep)
+            s.translate(V(-26.67, 26.67, 0))         # chip centre -> origin
+            s.rotate(V(0, 0, 0), V(1, 0, 0), 90)       # board normal z -> -y: components to -y
         s.exportBrep(cache)
     _VCACHE[name] = s
     return s.copy()

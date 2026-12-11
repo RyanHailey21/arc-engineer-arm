@@ -145,9 +145,9 @@ verify = "bench-test against the STS3215 unpowered back-drive torque; alternate 
 
 ["BLDC-5010-360KV"]
 desc = "5010-360KV multirotor outrunner (Dioche): J1/J2 drive through the printed 30:1 cycloidal reducer (BASE_DRIVE=CYCLOIDAL)"
-mass = 100
-src = "Amazon ASIN B0FGBW9BR1"
-verify = "the listing gives no dimensions: measure bell D and length, base D, base and bell hole patterns, shaft D and tail length, weigh it, and correct params/cycloid.toml [motor] before printing the can and coupler"
+mass = 92
+src = "Amazon ASIN B0FGBW9BR1; spec sheet vendor/bldc_5010/5010-360KV_spec.pdf (D50 x 26, 4 mm shaft, M3 on D12 bell / D16 + D19 base, 92 g)"
+verify = "no CAD model found (GrabCAD has a 750 KV 5010 STEP, not this motor): the bell length, base flange and rear shaft end are scaled from the spec sheet side view; check them on the motor before printing the can and coupler"
 
 ["6702ZZ"]
 desc = "Thin-section bearing 6702ZZ 15x21x4 (cycloid disc B on the eccentric)"
@@ -156,9 +156,10 @@ src = "standard size: Amazon / VXB 6702ZZ"
 verify = "estimate; weigh on receipt"
 
 ["ENC-MAG"]
-desc = "Absolute magnetic encoder breakout (AS5600 / MT6701 / AS5047 class), board up to 24 x 24 mm, chip on the motor axis"
+desc = "AS5600 magnetic encoder breakout, 23 x 23 mm, 12 bit, 3.3 V (Teyleten Robot, 5 pcs), chip on the motor axis"
 mass = 2
-verify = "choose with the motor controller (interface, resolution); check the board size and hole positions against the encoder cap"
+src = "Amazon (Teyleten Robot AS5600 5 pcs); model vendor/as5600/AS5600.step (kicad-board-collection, 22.9 x 22.9, 4x D3.5 corner holes)"
+verify = "check the board outline, the corner hole positions and that the chip is centred against the model; solder the wires straight to the pads (no header)"
 
 ["MAG-D6x2.5"]
 desc = "Diametrically magnetised disc magnet D6 x 2.5 (usually supplied with the encoder board)"

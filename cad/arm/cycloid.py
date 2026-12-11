@@ -45,14 +45,15 @@ def _st():
     s["fl1"] = s["fl0"] + EC["flange_t"]
     s["cp0"] = s["fl1"] + CP["gap"]
     s["bell"] = s["cp0"] + CP["t"]                            # motor bell face
+    s["rim"] = s["bell"] + MO["bell_len"]                     # bell's open rear rim
     s["base0"] = s["bell"] + MO["length"] - MO["base_t"]
     s["base1"] = s["bell"] + MO["length"]                     # motor base face = can end plate inboard face
     s["end1"] = s["base1"] + CN["end_t"]
     s["mag0"] = s["base1"] + MO["shaft_tail"] + 0.8
     s["mag1"] = s["mag0"] + EN["magnet"][1]
-    s["pcb0"] = s["mag1"] + EN["air_gap"]
+    s["pcb0"] = s["mag1"] + EN["air_gap"] + EN["chip_h"]        # board's component face (chip toward the magnet)
     s["pcb1"] = s["pcb0"] + EN["board"][2]
-    s["cap1"] = s["pcb1"] + 2.5 + EN["cap_t"]
+    s["cap1"] = s["pcb1"] + EN["board_gap"] + EN["cap_t"]
     return s
 
 
@@ -199,7 +200,7 @@ def cyc_can():
     c = c.cut(ycyl(0, 0, s["base1"] - 1, s["end1"] + 1, EN["holder_d"] / 2 + EN["holder_clear"]))   # shaft tail + magnet holder
     n, w = CN["vents"]
     for k in range(int(n)):
-        v = box(ri - 1, s["bell"] + 3, -w / 2, ro + 1, s["base0"] - 2, w / 2)
+        v = box(ri - 1, s["bell"] + 3, -w / 2, ro + 1, s["rim"], w / 2)
         v.rotate(V(0, 0, 0), V(0, 1, 0), 30 + 360.0 * k / n)
         c = c.cut(v)
     for pcd, a in MO["base_holes"]:
@@ -228,18 +229,19 @@ def cyc_cap():
         notch = box(rr - 3.2, y0 + 2.5, -3.2, r1 + 5, y1 + 1, 3.2)
         notch.rotate(V(0, 0, 0), V(0, 1, 0), -(a0 + 360.0 * k / n))
         c = c.cut(ycyl(px, pz, y0 - 1, y1 + 1, 1.65)).cut(notch)
-    bw = EN["board"][0] / 2
-    for px, pz in ((bw - 3, bw - 3), (-(bw - 3), -(bw - 3))):
-        c = c.fuse(ycyl(px, pz, s["pcb1"], y1 - EN["cap_t"] + 0.1, 2.5))
+    for px, pz in EN["board_holes"]:                                                         # board posts, M3 inserts
+        c = c.fuse(ycyl(px, pz, s["pcb1"], y1 - EN["cap_t"] + 0.1, EN["post_r"]))
+        c = c.cut(ycyl(px, pz, s["pcb1"] - 1, s["pcb1"] + 5.0, 2.0))
     c = c.cut(box(-4, y0 - 1, -r1 - 1, 4, s["pcb1"] + 1, 0))                                   # cable slot (down)
     return c.removeSplitter()
 
 
 def _motor_stator():
     s = _st()
-    st = ycyl(0, 0, s["base0"], s["base1"], MO["base_d"] / 2)
-    st = st.fuse(ring(0, 0, s["bell"] + 5, s["base0"], MO["bell_d"] / 2 - 4.5, MO["shaft_d"] / 2 + 0.6))
-    st = st.cut(ycyl(0, 0, s["base0"] - 1, s["base1"] + 1, MO["shaft_d"] / 2 + 0.6))
+    st = ycyl(0, 0, s["base0"], s["base1"], MO["base_d"] / 2)                      # mounting flange
+    st = st.fuse(ycyl(0, 0, s["rim"] - 1.0, s["base0"], MO["neck_d"] / 2))             # tube into the bell
+    st = st.fuse(ring(0, 0, s["bell"] + 5, s["rim"] - 1.0, MO["bell_d"] / 2 - 4.5, MO["tail_d"] / 2 + 0.6))   # windings
+    st = st.cut(ycyl(0, 0, s["bell"], s["base1"] + 1, MO["tail_d"] / 2 + 0.6))
     for pcd, a in MO["base_holes"]:
         px, pz = u(a, pcd / 2)
         st = st.cut(ycyl(px, pz, s["base1"] - MO["base_thread"], s["base1"] + 1, 1.25))
@@ -249,12 +251,15 @@ def _motor_stator():
 def _motor_rotor():
     s = _st()
     rb = MO["bell_d"] / 2
-    r = ring(0, 0, s["bell"], s["base0"] - 0.5, rb, rb - 3.0).fuse(ycyl(0, 0, s["bell"], s["bell"] + 3.5, rb))
+    hub = MO["hub_d"] / 2
+    cone = Part.makeCone(hub, rb, 4.1, V(0, s["bell"], 0), V(0, 1, 0))                # fan-spoked front, rim 4.1 behind the hub
+    r = ring(0, 0, s["bell"] + 4.1, s["rim"], rb, rb - 3.0).fuse(cone)
     pcd, angs = MO["bell_pcd"], MO["bell_angles"]
     for a in angs:
         px, pz = u(a, pcd / 2)
         r = r.cut(ycyl(px, pz, s["bell"] - 1, s["bell"] + MO["bell_thread"], 1.25))
-    r = r.fuse(ycyl(0, 0, s["bell"] + 3.5, s["base1"] + MO["shaft_tail"], MO["shaft_d"] / 2))
+    r = r.fuse(ycyl(0, 0, s["bell"] - MO["front_shaft"], s["bell"] + 1, MO["shaft_d"] / 2))   # stub into the coupler
+    r = r.fuse(ycyl(0, 0, s["bell"] + 1, s["base1"] + MO["shaft_tail"], MO["tail_d"] / 2))
     return r.removeSplitter()
 
 
@@ -299,8 +304,16 @@ def cyc_tower_side(side, sgn):
         out.append(P("BHCS_M3x%d_motor_J%d_%d" % (CN["motor_screw"], jn, k), here(at(H.screw("BHCS", 3, CN["motor_screw"], s["end1"], -1), px, pz)),
                      "CAT", "BHCS", "steel"))
     bw, bh, bt = EN["board"]
-    pcb = box(-bw / 2, s["pcb0"], -bh / 2, bw / 2, s["pcb1"], bh / 2)
-    out.append(P("Encoder_Board_J%d" % jn, here((pcb, pcb)), "CAT", "ENC-MAG", "pom", "absolute magnetic encoder, chip on the axis"))
+    pcb = H.vendor("AS5600")
+    pcb.translate(V(0, s["pcb0"], 0))
+    chk = box(-bw / 2, s["pcb0"], -bh / 2, bw / 2, s["pcb1"], bh / 2).fuse(box(-3, s["pcb0"] - EN["chip_h"], -2.5, 3, s["pcb0"], 2.5))
+    for px, pz in EN["board_holes"]:                                       # its D3.5 corner holes
+        chk = chk.cut(ycyl(px, pz, s["pcb0"] - 1, s["pcb1"] + 1, 1.75))
+    out.append(P("Encoder_Board_J%d" % jn, here((pcb, chk)), "CAT", "ENC-MAG", "pom", "AS5600 breakout, chip on the axis, wires soldered to its pads"))
+    for k, (px, pz) in enumerate(EN["board_holes"]):
+        out.append(P("BHCS_M3x6_board_J%d_%d" % (jn, k), here(at(H.screw("BHCS", 3, 6, s["pcb0"], 1), px, pz)), "CAT", "BHCS", "steel"))
+        out.append(P("Insert_M3_post_J%d_%d" % (jn, k), here(at((ring(0, 0, s["pcb1"], s["pcb1"] + 3.8, 2.0, 1.25),) * 2, px, pz)),
+                     "CAT", "INSERT", "brass", "heat-set into the cap's board post"))
     cap = cyc_cap()
     out.append(P("Encoder_Cap_J%d" % jn, here((cap, cap)), "PRINT", "custom: PETG print, floor down", "pla", "covers the magnet and encoder board"))
     n, rr, a0 = EN["cap_screws"]
@@ -416,7 +429,7 @@ def _input_body(sgn, jn):
         ec, cp = ec.removeSplitter(), cp.removeSplitter()
         rot = _motor_rotor()
         md, mt = EN["magnet"]
-        hold = ring(0, 0, s["base1"] + 0.5, s["mag1"], EN["holder_d"] / 2, MO["shaft_d"] / 2)
+        hold = ring(0, 0, s["base1"] + 0.5, s["mag1"], EN["holder_d"] / 2, MO["tail_d"] / 2)
         hold = hold.fuse(ycyl(0, 0, s["base1"] + MO["shaft_tail"], s["mag0"], EN["holder_d"] / 2))
         hold = hold.cut(ycyl(0, 0, s["mag0"], s["mag1"] + 1, md / 2)).removeSplitter()
         mag = ycyl(0, 0, s["mag0"], s["mag1"], md / 2)
@@ -425,7 +438,7 @@ def _input_body(sgn, jn):
                   "gearbox input; both disc bearings go on from the spigot end"),
                 P("Motor_Coupler_J%d" % jn, _mp((cp, cp), sgn), "PRINT", "custom: PETG print, flat: 4x M3 to the bell, 3 drive dogs", "pla"),
                 P("J%d_Motor_5010_rotor" % jn, _mp((rot, rot), sgn), "CAT", "BLDC-5010-360KV", "motor", "bell and shaft"),
-                P("Magnet_Holder_J%d" % jn, _mp((hold, hold), sgn), "PRINT", "custom: PETG print, press on the shaft tail", "pla"),
+                P("Magnet_Holder_J%d" % jn, _mp((hold, hold), sgn), "PRINT", "custom: PETG print, pressed and glued on the shaft end", "pla"),
                 P("Magnet_D6x2.5_J%d" % jn, _mp((mag, mag), sgn), "CAT", "MAG-D6x2.5", "steel", "diametric, glued in the holder")] + scr
     return f
 

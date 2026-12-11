@@ -728,13 +728,13 @@
   "unused-import": 0,
   "unused-variable": 0,
   "dead-def": 0,
-  "duplicate": 1,
-  "orphan-param": 1,
+  "duplicate": 0,
+  "orphan-param": 0,
   "orphan-catalogue": 0,
   "orphan-interface": 0,
   "orphan-envelope": 0,
   "out-unindexed": 0,
-  "scratch": 0
+  "scratch": 1
  },
  "holes_changed": {
   "parts": [],
@@ -746,25 +746,25 @@
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.0
+   "s": 2.1
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "15 sides",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 4.6
+   "s": 12.0
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 524 g (head 332 g); worst static J1 3.29 J2 2.78 J3 0.83 N*m",
-   "s": 1.5
+   "s": 3.9
   },
   {
    "check": "catalogue",
@@ -776,25 +776,25 @@
    "check": "level-keep",
    "ok": true,
    "note": "closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits",
-   "s": 0.2
+   "s": 0.4
   },
   {
    "check": "seating",
    "ok": true,
    "note": "107 fasteners, 0 FAIL",
-   "s": 3.0
+   "s": 8.1
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "2 findings (duplicate 1, orphan-param 1), 90 kept",
-   "s": 4.9
+   "note": "1 findings (scratch 1), 91 kept",
+   "s": 6.1
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 26.9
+   "s": 66.2
   },
   {
    "check": "holes/eng",
@@ -815,5 +815,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 79.7
+ "elapsed_s": 175.9
 }

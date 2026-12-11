@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/interference_full.inputs.json",
-    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
+    "sha256": "58a5d25da82092f801fe641fa77086c1eaeecaec874426927b96b08998064f07"
    }
   ],
   "artifacts": [
    {
     "id": "interference_report.txt",
     "path": "interference_report.txt",
-    "sha256": "87ce484ec528c9a5b8c07cec00af1fd8728eaef2230858d07945e6426286d8b4"
+    "sha256": "0ca550e6d48eda36bf4d2f92b187fea8472537c514c9eaf74a9c40ac22fa638c"
    }
   ],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-07T17:35:35",
-   "inputs_hash": "c3f0dcb8877ae684",
+   "time": "2026-12-11T13:55:00",
+   "inputs_hash": "c1b0c8a9abf98ca1",
    "external_copies": []
   }
  }

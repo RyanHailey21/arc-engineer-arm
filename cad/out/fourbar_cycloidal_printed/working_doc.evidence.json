@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "working_doc",
   "status": "pass",
-  "reason": "PASS: ARC_Arm_Fourbar_cycloidal_printed.FCStd: 394 parts in 23 body groups at STOW, coloured (7.3 MB)",
-  "scope": "ARC_Arm_Fourbar_cycloidal_printed.FCStd: 394 parts in 23 body groups at STOW, coloured (7.3 MB)",
+  "reason": "PASS: ARC_Arm_Fourbar_cycloidal_printed.FCStd: 402 parts in 23 body groups at STOW, coloured (7.5 MB)",
+  "scope": "ARC_Arm_Fourbar_cycloidal_printed.FCStd: 402 parts in 23 body groups at STOW, coloured (7.5 MB)",
   "versions": {
    "python": "3.11.14",
    "platform": "Windows",
@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/working_doc.inputs.json",
-    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
+    "sha256": "58a5d25da82092f801fe641fa77086c1eaeecaec874426927b96b08998064f07"
    }
   ],
   "artifacts": [
    {
     "id": "ARC_Arm_Fourbar_cycloidal_printed.FCStd",
     "path": "ARC_Arm_Fourbar_cycloidal_printed.FCStd",
-    "sha256": "95144bef8e52689b92d168a21fabca9293175ee362cef584ae122299ff080090"
+    "sha256": "48239c689807169e980f15962d914fde6c473533be31a025cf23591c8854a9e6"
    }
   ],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-08T07:50:08",
-   "inputs_hash": "c3f0dcb8877ae684",
+   "time": "2026-12-11T13:52:22",
+   "inputs_hash": "c1b0c8a9abf98ca1",
    "external_copies": []
   }
  }

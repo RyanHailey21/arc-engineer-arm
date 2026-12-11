@@ -858,7 +858,7 @@
  },
  "self_hit": [],
  "mass_torque": {
-  "arm_g": 1328.7,
+  "arm_g": 1321.4,
   "past_wrist_g": 523.3,
   "head_g": 331.9,
   "worst_static_Nm": {
@@ -1018,7 +1018,7 @@
  },
  "catalogue": {
   "keys": 31,
-  "units": 312,
+  "units": 320,
   "split": {
    "BLDC-5010-360KV": "4 parts = 2 units"
   },
@@ -1066,30 +1066,30 @@
    "check": "envelopes",
    "ok": true,
    "note": "10 pose checks",
-   "s": 1.2
+   "s": 2.0
   },
   {
    "check": "interfaces",
    "ok": true,
    "note": "16 sides",
-   "s": 0.3
+   "s": 0.5
   },
   {
    "check": "self-hit",
    "ok": true,
    "note": "0 overlaps over the jaw stroke",
-   "s": 4.5
+   "s": 6.9
   },
   {
    "check": "mass/torque",
    "ok": true,
    "note": "past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m",
-   "s": 2.5
+   "s": 3.9
   },
   {
    "check": "catalogue",
    "ok": true,
-   "note": "31 keys, 312 purchased units match catalogue mass",
+   "note": "31 keys, 320 purchased units match catalogue mass",
    "s": 0.0
   },
   {
@@ -1102,25 +1102,25 @@
    "check": "cycloid",
    "ok": true,
    "note": "4 discs x 12 steps of an input turn; nearest ring pin 0.0464 mm, output pin 0.1 mm",
-   "s": 12.8
+   "s": 17.6
   },
   {
    "check": "seating",
    "ok": true,
-   "note": "205 fasteners, 0 FAIL",
-   "s": 2.7
+   "note": "209 fasteners, 0 FAIL",
+   "s": 4.5
   },
   {
    "check": "bloat",
    "ok": null,
-   "note": "1 findings (scratch 1), 91 kept",
-   "s": 2.9
+   "note": "1 findings (scratch 1), 90 kept",
+   "s": 3.5
   },
   {
    "check": "fingerprint",
    "ok": null,
    "note": "MATCH",
-   "s": 35.6
+   "s": 28.7
   },
   {
    "check": "holes/eng",
@@ -1141,5 +1141,5 @@
    "s": 0.0
   }
  ],
- "elapsed_s": 104.4
+ "elapsed_s": 120.5
 }

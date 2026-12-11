@@ -5,8 +5,8 @@
   "producer": "light_weight_arm/cad/tools",
   "operation": "quick",
   "status": "pass",
-  "reason": "PASS: envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 312 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; cycloid 4 discs x 12 steps of an input turn; nearest ring pin 0.0464 mm, output pin 0.1 mm; seating 205 fasteners, 0 FAIL; bloat 1 findings (scratch 1), 91 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
-  "scope": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 312 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; cycloid 4 discs x 12 steps of an input turn; nearest ring pin 0.0464 mm, output pin 0.1 mm; seating 205 fasteners, 0 FAIL; bloat 1 findings (scratch 1), 91 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
+  "reason": "PASS: envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 320 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; cycloid 4 discs x 12 steps of an input turn; nearest ring pin 0.0464 mm, output pin 0.1 mm; seating 209 fasteners, 0 FAIL; bloat 1 findings (scratch 1), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
+  "scope": "envelopes 10 pose checks; interfaces 16 sides; self-hit 0 overlaps over the jaw stroke; mass/torque past wrist 523 g (head 332 g); worst static J1 3.31 J2 2.76 J3 0.83 N*m; catalogue 31 keys, 320 purchased units match catalogue mass; level-keep closure 3e-13 mm over 47 samples; dead-point margin 24.7 deg (DONUT_PLACE), 21.3 at elbow limits; cycloid 4 discs x 12 steps of an input turn; nearest ring pin 0.0464 mm, output pin 0.1 mm; seating 209 fasteners, 0 FAIL; bloat 1 findings (scratch 1), 90 kept; fingerprint MATCH; holes/eng no changed parts; assembly no changed parts; print-step 0 changed printed parts -> out/fourbar_cycloidal_printed/changed_step (verify skill: build123d analyze_printability)",
   "versions": {
    "python": "3.11.14",
    "platform": "Windows",
@@ -17,20 +17,20 @@
    {
     "id": "design-inputs",
     "path": "evidence/quick.inputs.json",
-    "sha256": "17ac528e0d7a2fc1ba207ae66a6846f63c42dade15bcdf31adfd47d31915dc94"
+    "sha256": "58a5d25da82092f801fe641fa77086c1eaeecaec874426927b96b08998064f07"
    }
   ],
   "artifacts": [
    {
     "id": "quick.json",
     "path": "quick.json",
-    "sha256": "b802e58289361db99f591487733d1f34c4662e04d7ce03b9423067d97b04b8ea"
+    "sha256": "bb89aa5b115d19443dc705c4b13291a2d3942bf745ccc8fee1f40f2b5ede636a"
    }
   ],
   "extensions": {
    "variant": "FOURBAR_CYCLOIDAL_PRINTED",
-   "time": "2026-12-08T07:52:06",
-   "inputs_hash": "c3f0dcb8877ae684",
+   "time": "2026-12-11T13:59:02",
+   "inputs_hash": "c1b0c8a9abf98ca1",
    "external_copies": []
   }
  }

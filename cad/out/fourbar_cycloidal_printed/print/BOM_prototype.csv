@@ -53,12 +53,12 @@ printed,Cycloid_Disc_A_J1,1,J1_DISC_A,PETG (or PLA),Cycloid_Disc_A_J1.stl,"PETG 
 printed,Cycloid_Disc_B_J1,1,J1_DISC_B,PETG (or PLA),Cycloid_Disc_B_J1.stl,"PETG / nylon print, flat: 30 lobes, 6 output holes",
 printed,Cycloid_Eccentric_J1,1,J1_INPUT,PETG (or PLA),Cycloid_Eccentric_J1.stl,"PETG print, flange down: D15 and D20 journals 1 off axis, 180 deg apart",
 printed,Motor_Coupler_J1,1,J1_INPUT,PETG (or PLA),Motor_Coupler_J1.stl,"PETG print, flat: 4x M3 to the bell, 3 drive dogs",
-printed,Magnet_Holder_J1,1,J1_INPUT,PETG (or PLA),Magnet_Holder_J1.stl,"PETG print, press on the shaft tail",
+printed,Magnet_Holder_J1,1,J1_INPUT,PETG (or PLA),Magnet_Holder_J1.stl,"PETG print, pressed and glued on the shaft end",
 printed,Cycloid_Disc_A_J2,1,J2_DISC_A,PETG (or PLA),Cycloid_Disc_A_J2.stl,"PETG / nylon print, flat: 30 lobes, 6 output holes",
 printed,Cycloid_Disc_B_J2,1,J2_DISC_B,PETG (or PLA),Cycloid_Disc_B_J2.stl,"PETG / nylon print, flat: 30 lobes, 6 output holes",
 printed,Cycloid_Eccentric_J2,1,J2_INPUT,PETG (or PLA),Cycloid_Eccentric_J2.stl,"PETG print, flange down: D15 and D20 journals 1 off axis, 180 deg apart",
 printed,Motor_Coupler_J2,1,J2_INPUT,PETG (or PLA),Motor_Coupler_J2.stl,"PETG print, flat: 4x M3 to the bell, 3 drive dogs",
-printed,Magnet_Holder_J2,1,J2_INPUT,PETG (or PLA),Magnet_Holder_J2.stl,"PETG print, press on the shaft tail",
+printed,Magnet_Holder_J2,1,J2_INPUT,PETG (or PLA),Magnet_Holder_J2.stl,"PETG print, pressed and glued on the shaft end",
 printed,Roll_Hub,1,HEAD,PETG (or PLA),Roll_Hub.stl,"6061 turned, D20 journal in 6704",printed in place of the production part
 printed,Gripper_Palm,1,HEAD,PETG (or PLA),Gripper_Palm.stl,PETG-CF print (concept),
 printed,Jaw_Block_L,1,JAW_L,PETG (or PLA),Jaw_Block_L.stl,PETG-CF print (concept),
@@ -88,7 +88,7 @@ purchased,9271K56,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column
 purchased,BHCS M3x10,13,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x12,6,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x5,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,BHCS M3x6,20,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,BHCS M3x6,24,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M3x8,34,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M4x8,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,BHCS M5x70,1,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
@@ -101,7 +101,7 @@ purchased,DOWEL,74,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,ECLIP,3,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,ENC-MAG,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,HORN-25T,3,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
-purchased,Insert M3,48,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
+purchased,Insert M3,52,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,MAG-D6x2.5,2,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,MR105ZZ,8,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
 purchased,Nyloc M4,4,,,,same as BOM.csv,see amazon_buy_list.csv (prototype column)
