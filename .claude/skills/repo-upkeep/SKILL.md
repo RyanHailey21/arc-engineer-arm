@@ -1,6 +1,6 @@
 ---
 name: repo-upkeep
-description: Daily upkeep of this repo's tooling in two phases. (A) Audit the agent harness (CLAUDE.md, .claude/ skills, agents, hooks and settings, MCP servers, scheduled agents, the Codex hand-off) against the latest Claude Code, Claude platform and OpenAI docs. (B) Land one CAD-tooling improvement (open tooling issues, check gaps, check speed, real dead code). Use for the scheduled daily run, or when asked to bring the tooling up to date.
+description: Daily upkeep of this repo's tooling in two phases. (A) Audit the agent harness (AGENTS.md, CLAUDE.md, .claude/ and .agents/ skills, .codex/hooks.json, agents, hooks and settings, MCP servers, scheduled agents, the Codex hand-off) against the latest Claude Code, Claude platform and OpenAI docs. (B) Land one CAD-tooling improvement (open tooling issues, check gaps, check speed, real dead code). Use for the scheduled daily run, or when asked to bring the tooling up to date.
 disable-model-invocation: true
 ---
 
@@ -47,7 +47,7 @@ it decides and lands things itself instead of handing decisions back.
    report it and stop.
 2. The post-commit hook auto-pushes every commit, and the worktree shares it: make EVERY commit with
    `GIT_NO_AUTOPUSH=1`. Only the fast-forward in step 3 publishes anything.
-3. Read `CLAUDE.md`, `cad/MAP.md`, `cad/tools/bloat_keep.toml` (deliberate survivors; never touch them) and
+3. Read `AGENTS.md`, `CLAUDE.md`, `cad/MAP.md`, `cad/tools/bloat_keep.toml` (deliberate survivors; never touch them) and
    `cad/docs/tooling_issues.md`: the open TI items and the last 10 rows of its "Upkeep runs" table at the end.
    Don't redo or undo what those rows record.
 

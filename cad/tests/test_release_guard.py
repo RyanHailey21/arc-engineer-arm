@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""The release-guard hook asks before hand edits to the released package and stays silent elsewhere.
+"""The release-guard hook stops hand edits to the released package (Claude: ask; Codex apply_patch: deny) and stays
+silent elsewhere.
 
     python -I cad/tests/test_release_guard.py
 """
@@ -30,12 +31,23 @@ def main():
         ({"tool_input": {}}, False),
         ({}, False),
     ]
+    patch = lambda *lines: {"tool_name": "apply_patch", "tool_input": {"command": "\n".join(
+        ("*** Begin Patch",) + lines + ("*** End Patch",))}}
+    codex = [                                                                  # Codex: deny (no "ask" there)
+        (patch("*** Update File: cad/fab/bom.csv", "@@", "-a", "+b"), True),
+        (patch("*** Add File: cad/arm/x.py", "+x", "*** Delete File: cad/fea/out/report.md"), True),
+        (patch("*** Update File: cad/arm/x.py", "*** Move to: cad/render/out/x.png"), True),
+        (patch("*** Update File: cad/params/arm.toml", "@@", "-a", "+b"), False),
+        (patch("*** Update File: cad/fabric/x.py"), False),
+    ]
     bad = []
-    for ev, expect in cases:
-        out = run(ev)
-        asked = bool(out) and out["hookSpecificOutput"]["permissionDecision"] == "ask"
-        if asked != expect:
-            bad.append((ev, out))
+    for group, decision in ((cases, "ask"), (codex, "deny")):
+        for ev, expect in group:
+            out = run(ev)
+            hit = bool(out) and out["hookSpecificOutput"]["permissionDecision"] == decision
+            if hit != expect:
+                bad.append((ev, out))
+    cases = cases + codex
     r = subprocess.run([sys.executable, "-I", HOOK], input="not json", capture_output=True, text=True, timeout=30)
     if r.returncode != 0 or r.stdout.strip():
         bad.append(("garbage input", r.stdout))

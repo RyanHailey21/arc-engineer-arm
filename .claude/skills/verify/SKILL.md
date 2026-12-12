@@ -23,8 +23,8 @@ git -C "${CLAUDE_PROJECT_DIR}" diff --stat HEAD
 | a printed part changed (quick check line `print-step`, N > 0) | for each STEP in `cad/out/<variant>/changed_step/`: build123d MCP `import_cad_file`, rotate it onto its print face (the part's note in `print_list.csv`; default as modelled), `analyze_printability` | no `thin_wall` and no `sliver_face`; each `overhang` is one the part's print note accepts. Fix the geometry otherwise: a warning without a location is not a pass |
 | `fusion/snapshot/` | `SNAP_REV=rev_b python -I cad/tools/run.py fusion/checks/mass_torque.py` (rev A / `BASE_DRIVE=DIRECT` is sidelined: never) | the 5 % torque agreement still holds |
 | `cad/docs/paper/` or any check result the paper reads | `python -I cad/docs/paper/make_paper.py` | the PDF rebuilds; look at the pages that changed |
-| `cad/tools/`, `cad/tests/`, `.claude/` | each test in `cad/tests/` that covers the file (its docstring gives the command), `python -I cad/tools/validate_data.py`, `python -I cad/tools/bloat_report.py --counts` | 0 FAIL, no new bloat findings |
-| `cad/fab/`, `cad/fea/out/`, `cad/render/out/` | stop: the released package changes only on request (CLAUDE.md Guard rails) | |
+| `cad/tools/`, `cad/tests/`, `.claude/`, `.agents/`, `.codex/` | each test in `cad/tests/` that covers the file (its docstring gives the command), `python -I cad/tools/validate_data.py`, `python -I cad/tools/bloat_report.py --counts` | 0 FAIL, no new bloat findings |
+| `cad/fab/`, `cad/fea/out/`, `cad/render/out/` | stop: the released package changes only on request (AGENTS.md Guard rails) | |
 
 Milestones (a design step, not every commit) also need `cad/check_interference.py` (about 4 min, background).
 

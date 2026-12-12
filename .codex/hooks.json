@@ -1,0 +1,41 @@
+{
+  "description": "ARC arm project hooks for Codex: the same scripts as .claude/settings.json. Start Codex in the repo root (paths are relative to it).",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {"type": "command", "command": "python -I cad/tools/sync_on_open.py", "timeout": 60, "statusMessage": "Syncing with GitHub"}
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python -I cad/tools/sync_on_open.py --prompt", "timeout": 30}
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {"type": "command", "command": "python -I cad/tools/hooks/commit_reminder.py", "timeout": 30}
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__creality-slicer__(slice_3d_model|slice_plate)$",
+        "hooks": [
+          {"type": "command", "command": "python -I cad/tools/hooks/print_gate_hook.py", "timeout": 30, "statusMessage": "Checking the print gate"}
+        ]
+      },
+      {
+        "matcher": "apply_patch",
+        "hooks": [
+          {"type": "command", "command": "python -I cad/tools/hooks/release_guard.py", "timeout": 15}
+        ]
+      }
+    ]
+  }
+}
